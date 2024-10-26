@@ -1,0 +1,390 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguagePack>
+  <BarOptimize>
+    <MessageInfo Index="1" TitleCN="请确认" TitleEN="please confirm" ContentCN="确认删除选中的{0}条记录吗？" ContentEN="do you confirm the deletion of the selected {0} records? "/>
+    <MessageInfo Index="2" TitleCN="请确认" TitleEN="please confirm" ContentCN="确认删除所有记录吗？" ContentEN="do you makesure that all records are deleted ?"/>
+    <MessageInfo Index="3" TitleCN="" TitleEN="" ContentCN="序号" ContentEN="NO"/>
+    <MessageInfo Index="4" TitleCN="" TitleEN="" ContentCN="板材规格" ContentEN="Specifications"/>
+    <MessageInfo Index="5" TitleCN="" TitleEN="" ContentCN="余料面积" ContentEN="RemainderArea"/>
+    <MessageInfo Index="6" TitleCN="" TitleEN="" ContentCN="用量" ContentEN="Consumption"/>
+    <MessageInfo Index="7" TitleCN="" TitleEN="" ContentCN="利用率" ContentEN="Utilization ratio"/>
+    <MessageInfo Index="8" TitleCN="" TitleEN="" ContentCN="计划用料量" ContentEN="Planned amount of material"/>
+    <MessageInfo Index="9" TitleCN="" TitleEN="" ContentCN="开料量" ContentEN="The amount of process"/>
+    <MessageInfo Index="10" TitleCN="" TitleEN="" ContentCN="领料量" ContentEN="The amount of materials requisition"/>
+    <MessageInfo Index="11" TitleCN="" TitleEN="" ContentCN="锯缝宽度" ContentEN="Saw width"/>
+    <MessageInfo Index="12" TitleCN="" TitleEN="" ContentCN="总利用率" ContentEN="Total utilization rate"/>
+    <MessageInfo Index="13" TitleCN="" TitleEN="" ContentCN="排样方式" ContentEN="Layout method"/>
+    <MessageInfo Index="14" TitleCN="请确认" TitleEN="please confirm" ContentCN="确认丢弃当前排样方案，重新优化吗？" ContentEN="Are you sure to discard the current layout plan and re optimize it?"/>
+    <MessageInfo Index="15" TitleCN="" TitleEN="" ContentCN="颜色" ContentEN="Color"/>
+    <MessageInfo Index="16" TitleCN="系统提示" TitleEN="System hints" ContentCN="没有检测到加密锁，请插入加密锁。" ContentEN="No encryption lock was detected. Please insert the encryption lock."/>
+    <MessageInfo Index="17" TitleCN="请检查" TitleEN="Please check" ContentCN="原材-第{0}行,{1}列数据输入不完整!" ContentEN="Raw material - line {0}, {1} column data input is incomplete!"/>
+    <MessageInfo Index="18" TitleCN="请确认" TitleEN="Please confirm" ContentCN="原材-第{0}行,{1}列数据输入不符合规范!" ContentEN="Raw material - line {0}, {1} column data input is not up to specification!"/>
+    <MessageInfo Index="19" TitleCN="请确认" TitleEN="Please confirm" ContentCN="原材-第{0}行,{1}列数据输入不符合规范!" ContentEN="Raw material - line {0}, {1} column data input is not up to specification!"/>
+    <MessageInfo Index="20" TitleCN="请检查" TitleEN="Please confirm" ContentCN="板件-第{0}行,{1}列数据输入不完整!" ContentEN="Board - line {0}, {1} column data input is incomplete!"/>
+    <MessageInfo Index="21" TitleCN="请确认" TitleEN="Please confirm" ContentCN="板件-第{0}行,{1}数据输入不符合规范!" ContentEN="Plate - line {0}, {1} data input is not up to specification!"/>
+    <MessageInfo Index="22" TitleCN="请确认" TitleEN="Please confirm" ContentCN="板件-第{0}行,{1}数据输入不符合规范!" ContentEN="Plate - line {0}, {1} data input is not up to specification!"/>
+    <MessageInfo Index="23" TitleCN="请确认" TitleEN="Please confirm" ContentCN="板件-第{0}行,{1}在异形库中不存在，&#x000A;请修改异形名称!" ContentEN="Plate - line {0}, {1} does not exist in the special library. &#x000A;, please modify the alias name!"/>
+    <MessageInfo Index="24" TitleCN="请检查" TitleEN="Please check" ContentCN="缺少厚度: {0}  颜色: {1} 的原材" ContentEN="Plate - thickness:{0},color:{1} does not exist!"/>
+    <MessageInfo Index="25" TitleCN="请检查" TitleEN="Please check" ContentCN="板件-第{0}行,勾选纹理后板件长度要小于原材长度!" ContentEN="Plate - line {0}, the length of the plate shouble be smaller than width of the original material!"/>
+    <MessageInfo Index="26" TitleCN="请检查" TitleEN="Please check" ContentCN="板件-第{0}行,勾选纹理后板件宽度要小于原材宽度!" ContentEN="Plate - line {0}, the width of the plate shouble be smaller than the width of the original material."/>
+    <MessageInfo Index="27" TitleCN="请检查" TitleEN="Please check" ContentCN="板件-第{0}行,板件的尺寸超出原材尺寸!" ContentEN="Plate - line {0}, the size of the panel exceeds the original size."/>
+    <MessageInfo Index="28" TitleCN="优化失败" TitleEN="Optimization failure" ContentCN="请检查原材数量是否足够下料！！&#x000A;板件长宽是否超过原材长宽！！" ContentEN="Please check if the quantity of raw materials is enough. &#x000A; Is the length and width of plate longer than that of the original material?"/>
+    <MessageInfo Index="29" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查原材数据和部件数据是否输入完整！" ContentEN="Please check whether raw data and component data are input intact."/>
+    <MessageInfo Index="30" TitleCN="系统提示" TitleEN="System hints" ContentCN="共尝试连接 24 次，当前是第 {0} 次。" ContentEN="A total of 24 attempts were made. The current time is {0}."/>
+    <MessageInfo Index="31" TitleCN="系统提示" TitleEN="System hints" ContentCN="重置下刀点失败！" ContentEN="Reset tool point failed!"/>
+    <MessageInfo Index="32" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查圆弧起点、终点、圆弧半径不符合画圆弧规范！" ContentEN="Please check the arc starting point, end point and arc radius do not conform to the specification of drawing circle."/>
+    <MessageInfo Index="33" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有排版图可预览，请先优化计算！" ContentEN="At present, no typesetting can be printed. Please optimize the calculation first."/>
+    <MessageInfo Index="34" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有排版图可打印，请先优化计算！" ContentEN="At present, no typesetting can be printed. Please optimize the calculation first."/>
+    <MessageInfo Index="35" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Printing time:"/>
+    <MessageInfo Index="36" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN="Contract number:"/>
+    <MessageInfo Index="37" TitleCN="" TitleEN="" ContentCN="板材使用合计：" ContentEN="Total board usage:"/>
+    <MessageInfo Index="38" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有优化结果可导出，请先优化计算！" ContentEN="No optimization results can be exported at the moment, please optimize the calculation first."/>
+    <MessageInfo Index="39" TitleCN="" TitleEN="" ContentCN="板材规格：" ContentEN="Sheet specification:"/>
+    <MessageInfo Index="40" TitleCN="" TitleEN="" ContentCN="使用张数：" ContentEN="Number of sheets used:"/>
+    <MessageInfo Index="41" TitleCN="" TitleEN="" ContentCN="利用率：" ContentEN="Utilization ratio:"/>
+    <MessageInfo Index="42" TitleCN="" TitleEN="" ContentCN="余料：" ContentEN="Remainder:"/>
+    <MessageInfo Index="43" TitleCN="" TitleEN="" ContentCN="排样图" ContentEN="layout"/>
+    <MessageInfo Index="44" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Printing time:"/>
+    <MessageInfo Index="45" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN="Contract number:"/>
+    <MessageInfo Index="46" TitleCN="系统提示" TitleEN="System hints" ContentCN="是否清除本次优化方案所有数据？" ContentEN="Do you want to clear all the data of this optimization plan?"/>
+    <MessageInfo Index="47" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有G代码可以导出，请先优化计算！" ContentEN="No G code can be exported at the moment, please optimize the calculation first."/>
+    <MessageInfo Index="48" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有标签可以打印，请先优化计算！" ContentEN="No labels can be printed at the moment, please optimize the calculation first."/>
+    <MessageInfo Index="49" TitleCN="系统提示" TitleEN="System hints" ContentCN="共有{0}余料不能进行余料入库操作，&#x000A;原因可能是您未从原材库选择原材，&#x000A;而是直接输入或者修改的原材颜色!" ContentEN="A total of {0} leftovers can not be warehoused operation, r n n may be the reason you did not select the raw material from the library, r n but directly input or modify the raw material color!"/>
+    <MessageInfo Index="50" TitleCN="系统提示" TitleEN="System hints" ContentCN="部分余料入库成功，请勿重复操作!" ContentEN="Part of the stock is successful, do not repeat operation!"/>
+    <MessageInfo Index="51" TitleCN="系统提示" TitleEN="System hints" ContentCN="余料入库成功，请勿重复操作!" ContentEN="The storage is successful. Do not repeat the operation."/>
+    <MessageInfo Index="52" TitleCN="系统提示" TitleEN="System hints" ContentCN="余料入库失败，请勿重复操作!" ContentEN="Do not repeat the operation if the stock is failed."/>
+    <MessageInfo Index="53" TitleCN="系统提示" TitleEN="System hints" ContentCN="已经点击过余料入库或者无余料可入库，请确认操作!" ContentEN="It has been clicked or saved for storage. Please confirm the operation."/>
+    <MessageInfo Index="54" TitleCN="系统提示" TitleEN="System hints" ContentCN="库存冲减成功，请勿重复操作!" ContentEN="Inventory reduction is successful, do not repeat operation!"/>
+    <MessageInfo Index="55" TitleCN="系统提示" TitleEN="System hints" ContentCN="库存冲减失败，请勿重复操作" ContentEN="Inventory failure failed. Do not repeat operation."/>
+    <MessageInfo Index="56" TitleCN="系统提示" TitleEN="System hints" ContentCN="请选择要导入的Excel文件" ContentEN="Please select excel file you want to import"/>
+    <MessageInfo Index="57" TitleCN="系统提示" TitleEN="System hints" ContentCN="您没有选中移动行！" ContentEN="You did not select the mobile line!"/>
+    <MessageInfo Index="58" TitleCN="系统提示" TitleEN="System hints" ContentCN="您没有选中移动行！" ContentEN="You did not select the mobile line!"/>
+    <MessageInfo Index="59" TitleCN="系统提示" TitleEN="System hints" ContentCN="您没有选中移动行！" ContentEN="You did not select the mobile line!"/>
+    <MessageInfo Index="60" TitleCN="系统提示" TitleEN="System hints" ContentCN="您没有选中移动行！" ContentEN="You did not select the mobile line!"/>
+    <MessageInfo Index="61" TitleCN="系统提示" TitleEN="System hints" ContentCN="不存在相对应的板件，请检查条码是否输入正确!" ContentEN="There is no corresponding plate. Please check whether the bar code is input correctly."/>
+    <MessageInfo Index="62" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中需要补的板件！" ContentEN="Please check the boards that need to be filled first."/>
+    <MessageInfo Index="63" TitleCN="" TitleEN="" ContentCN="选择保存路径" ContentEN="Select save path"/>
+    <MessageInfo Index="64" TitleCN="系统提示" TitleEN="System hints" ContentCN="导出补板信息成功！" ContentEN="Export patch information is successful!"/>
+    <MessageInfo Index="65" TitleCN="系统提示" TitleEN="System hints" ContentCN="导出补板信息失败！" ContentEN="Failed to export patch information!"/>
+    <MessageInfo Index="66" TitleCN="系统提示" TitleEN="System hints" ContentCN="请选择空白区域绘制余料！" ContentEN="Please select blank area to draw the rest."/>
+    <MessageInfo Index="67" TitleCN="系统提示" TitleEN="System hints" ContentCN="非绘制的余料不允许删除！" ContentEN="No drawing is allowed to be deleted."/>
+    <MessageInfo Index="68" TitleCN="系统提示" TitleEN="System hints" ContentCN="请选择绘制的余料！" ContentEN="Please select the remaining material for drawing!"/>
+    <MessageInfo Index="69" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中要调整的板件!" ContentEN="Please select the panel to be adjusted first."/>
+    <MessageInfo Index="70" TitleCN="系统提示" TitleEN="System hints" ContentCN="输入页数，不符合规范!" ContentEN="The number of input pages is not up to specification."/>
+    <MessageInfo Index="71" TitleCN="系统提示" TitleEN="System hints" ContentCN="最大可输入页数为 {0} 。" ContentEN="The maximum number of input pages is {0}。"/>
+    <MessageInfo Index="72" TitleCN="系统提示" TitleEN="System hints" ContentCN="重置下刀点失败！" ContentEN="Reset tool point failed!"/>
+    <MessageInfo Index="73" TitleCN="系统提示" TitleEN="System hints" ContentCN="设置成功！" ContentEN="Set up successfully!"/>
+    <MessageInfo Index="74" TitleCN="请确认" TitleEN="" ContentCN="是否撤销当前页面设置，重新设置吗？" ContentEN="Do you want to revoke the current page settings and reset them?"/>
+    <MessageInfo Index="75" TitleCN="系统提示" TitleEN="System hints" ContentCN="没有检测到加密锁，请插入加密锁。" ContentEN="No encryption lock was detected. Please insert the encryption lock."/>
+    <MessageInfo Index="76" TitleCN="系统提示" TitleEN="System hints" ContentCN="没有检测到加密锁，请插入加密锁。" ContentEN="No encryption lock was detected. Please insert the encryption lock."/>
+    <MessageInfo Index="77" TitleCN="系统提示" TitleEN="System hints" ContentCN="加密狗未注册，请点击帮助正版授权。" ContentEN="The encrypted dog is not registered, please click to help authorized authorized."/>
+    <MessageInfo Index="78" TitleCN="" TitleEN="" ContentCN="请选择要导入的订单文件" ContentEN="Please select the order file you want to import."/>
+    <MessageInfo Index="79" TitleCN="系统提示" TitleEN="System hints" ContentCN="连接板件信息转换服务失败！" ContentEN="Connection plate information conversion service failed!"/>
+    <MessageInfo Index="80" TitleCN="" TitleEN="" ContentCN="请选择要追加的订单文件" ContentEN="Please select the order file to be appended."/>
+    <MessageInfo Index="81" TitleCN="系统提示" TitleEN="System hints" ContentCN="连接板件信息转换服务失败！" ContentEN="Connection plate information conversion service failed!"/>
+    <MessageInfo Index="82" TitleCN="系统提示" TitleEN="System hints" ContentCN="{0} 与 {1}，&#x000A;同一个订单号下面柜子编号重复都为 " ContentEN="{0} and {1}, &#x000A; the same order number below cabinet number is repeated."/>
+    <MessageInfo Index="83" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中两个或者两个以上的板件！" ContentEN="Please select two or more than two plates first."/>
+    <MessageInfo Index="84" TitleCN="系统提示" TitleEN="System hints" ContentCN="输入上间距，不符合规范!" ContentEN="Input spacing is not up to specification."/>
+    <MessageInfo Index="85" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中两个或者两个以上的板件！" ContentEN="Please select two or more than two plates first."/>
+    <MessageInfo Index="86" TitleCN="" TitleEN="" ContentCN="选择保存路径" ContentEN="Select save path"/>
+    <MessageInfo Index="87" TitleCN="删除失败" TitleEN="System hints" ContentCN="" ContentEN=""/>
+    <MessageInfo Index="88" TitleCN="系统提示" TitleEN="System hints" ContentCN="1.数据库文件备份失败：" ContentEN="1. database file backup failed:"/>
+    <MessageInfo Index="89" TitleCN="" TitleEN="" ContentCN="删除失败" ContentEN="Delete failure"/>
+    <MessageInfo Index="90" TitleCN="系统提示" TitleEN="System hints" ContentCN="2.钻头设置文件备份失败：" ContentEN="2. failed to set up file backup."/>
+    <MessageInfo Index="91" TitleCN="" TitleEN="" ContentCN="删除失败" ContentEN="Delete failure"/>
+    <MessageInfo Index="92" TitleCN="系统提示" TitleEN="System hints" ContentCN="3.机器指令设置文件备份失败：" ContentEN="3. machine instruction settings file backup failed:"/>
+    <MessageInfo Index="93" TitleCN="系统提示" TitleEN="System hints" ContentCN="4.刀具指令和标签信息备份失败：" ContentEN="4. tool instruction and label information backup failed:"/>
+    <MessageInfo Index="94" TitleCN="" TitleEN="" ContentCN="删除失败" ContentEN="Delete failure"/>
+    <MessageInfo Index="95" TitleCN="系统提示" TitleEN="System hints" ContentCN="5.批次数据库文件备份失败：" ContentEN="5. batch database file backup failed:"/>
+    <MessageInfo Index="96" TitleCN="系统提示" TitleEN="System hints" ContentCN="配置文件备份成功!" ContentEN="Configuration file backup succeeded!"/>
+    <MessageInfo Index="97" TitleCN="" TitleEN="" ContentCN="请选择要还原的升级文件" ContentEN="Please select the upgrade file to restore."/>
+    <MessageInfo Index="98" TitleCN="系统提示" TitleEN="System hints" ContentCN=".机器指令设置文件还原失败：" ContentEN="Machine instruction settings file restore failed:"/>
+    <MessageInfo Index="99" TitleCN="" TitleEN="" ContentCN="删除失败" ContentEN="Delete failure"/>
+    <MessageInfo Index="100" TitleCN="系统提示" TitleEN="System hints" ContentCN=".数据库文件还原失败：" ContentEN="Database file recovery failed:"/>
+    <MessageInfo Index="101" TitleCN="提示消息" TitleEN="Prompt message" ContentCN="配置文件还原成功，系统需要重新&#x000A;启动才能生效，是否重新启动？" ContentEN="The configuration file is successfully restored. The system needs to be restarted to take effect. Do you want to restart it?"/>
+    <MessageInfo Index="102" TitleCN="系统提示" TitleEN="System hints" ContentCN="输入下间距，不符合规范!!" ContentEN="Input spacing is not down to specification."/>
+    <MessageInfo Index="103" TitleCN="系统提示" TitleEN="System hints" ContentCN="输入左间距，不符合规范!" ContentEN="Input spacing is not left to specification."/>
+    <MessageInfo Index="104" TitleCN="系统提示" TitleEN="System hints" ContentCN="输入右间距，不符合规范!" ContentEN="Input spacing is not right to specification."/>
+	<MessageInfo Index="105" TitleCN="系统提示" TitleEN="System hints" ContentCN="导入的文件，此版本不支持！请选择该版本匹配的文件!" ContentEN="Please check the file version!"/>
+	<MessageInfo Index="106" TitleCN="请确认" TitleEN="please confirm" ContentCN="未点击“设置完成”，是否继续？" ContentEN="Are you sure to discard the current layout plan and continue?"/>
+	<MessageInfo Index="107" TitleCN="系统提示" TitleEN="System hints" ContentCN="批次数据库文件还原失败：" ContentEN="Batch database file recovery failed:"/>
+    <MessageInfo Index="108" TitleCN="系统提示" TitleEN="System hints" ContentCN="刀具指令和标签信息备份失败：" ContentEN="tool instruction and label information recovery failed:"/>
+	<MessageInfo Index="109" TitleCN="系统提示" TitleEN="System hints" ContentCN="机器指令设置文件备份失败：" ContentEN="machine instruction settings file recovery failed:"/>
+	<MessageInfo Index="110" TitleCN="系统提示" TitleEN="System hints" ContentCN="钻头设置文件备份失败：" ContentEN="failed to config file recovery."/>
+	<MessageInfo Index="111" TitleCN="提示" TitleEN="System hints" ContentCN="导出完毕！ " ContentEN="Complete the export!"/>
+	<MessageInfo Index="112" TitleCN="提示" TitleEN="System hints" ContentCN="没有数据可供保存 " ContentEN="There is no data!"/>
+	<MessageInfo Index="113" TitleCN="提示" TitleEN="System hints" ContentCN="数据记录数太多，不能保存 " ContentEN="The number of row sor columns exceed the specified limit!"/>
+	<MessageInfo Index="114" TitleCN="提示" TitleEN="System hints" ContentCN="半径过小，构不成圆弧！ " ContentEN="Arc data is not up to specification!"/>
+	<MessageInfo Index="115" TitleCN="提示" TitleEN="System hints" ContentCN="公司信息获取失败！ " ContentEN="Corporation info geted failure!"/>
+	<MessageInfo Index="116" TitleCN="提示" TitleEN="System hints" ContentCN="异形处理异常！ " ContentEN="Exception exists when nesting irregular plates!"/>
+	<MessageInfo Index="117" TitleCN="" TitleEN="" ContentCN="颜色：" ContentEN="Color:"/>
+	<MessageInfo Index="118" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件厚度{0}与调整至板材厚度{1}不一致，请检查！" ContentEN="The thickness of plate is {0}, the thickness of raw material is {1},please check!"/>
+	<MessageInfo Index="119" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件颜色{0}与调整至板材颜色{1}不一致，是否调整？" ContentEN="The color of plate is {0}, the color of raw material is {1},continue?"/>
+	<MessageInfo Index="120" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件尺寸{0}与调整至板材尺寸{1}不符，请检查！" ContentEN="The thickness of plate is {0}, the thickness of raw material is {1},please check!"/>
+	<MessageInfo Index="121" TitleCN="系统提示" TitleEN="System hints" ContentCN="上传备份失败!" ContentEN=" upload failed!"/>
+	<MessageInfo Index="122" TitleCN="系统提示" TitleEN="System hints" ContentCN="上传成功!" ContentEN="upload succeeded!"/>
+	<MessageInfo Index="123" TitleCN="系统提示" TitleEN="System hints" ContentCN="下载还原失败!" ContentEN="recovery failed!"/>
+	<MessageInfo Index="124" TitleCN="系统提示" TitleEN="System hints" ContentCN="无备份数据!" ContentEN="No data!"/>
+	<MessageInfo Index="125" TitleCN="系统提示" TitleEN="System hints" ContentCN="撤销当前页设置将同时撤销{0}页，是否继续？" ContentEN="{0} will be reset,Continue?"/>
+	<MessageInfo Index="126" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件编号({0})重复！" ContentEN="Board number ({0}) is repeated"/>
+	<MessageInfo Index="134" TitleCN="系统提示" TitleEN="System hints" ContentCN="第{0}张大板，{1}(序号:{2})与{3}(序号:{4})!" ContentEN="PageNO. {0},{1}(seqNO. {2}) and {3}(seqNO. {4})!"/>
+	<MessageInfo Index="135" TitleCN="系统提示" TitleEN="System hints" ContentCN="存在重叠板件,是否继续？" ContentEN="some plates overlay,Continue?"/>
+	<MessageInfo Index="136" TitleCN="系统提示" TitleEN="System hints" ContentCN="确定退出系统吗（退出前请确认是否已保存批次数据）？" ContentEN="Are you sure to exit (please confirm whether the batch data has been saved before exiting)?"/>
+	<MessageInfo Index="137" TitleCN="请确认" TitleEN="Please confirm" ContentCN="原材-第{0}行,{1}列数据含空白字符!" ContentEN="Raw material - line {0}, {1} column data includes whitespace character!"/>
+	<MessageInfo Index="138" TitleCN="请确认" TitleEN="Please confirm" ContentCN="板件-第{0}行,{1}列数据含空白字符!" ContentEN="Plate - line {0}, {1} data includes whitespace character!"/>
+	<MessageInfo Index="139" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件编号({0})重复！" ContentEN="Board number ({0}) is repeated"/>
+	<MessageInfo Index="140" TitleCN="系统提示" TitleEN="System hints" ContentCN="第{0}张大板，请检查是否存在未设置加工顺序的板件！" ContentEN="PageNO. {0},Please check seq"/>
+	<MessageInfo Index="141" TitleCN="系统提示" TitleEN="System hints" ContentCN="存在未选板件,是否继续？" ContentEN="Some plates aren't selected,Continue?"/>
+	<MessageInfo Index="142" TitleCN="系统提示" TitleEN="System hints" ContentCN="设置完成后不可再撤销当前页设置！" ContentEN="Current page setting's cancel is not allowed!"/>
+	<MessageInfo Index="143" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})存在重复孔！" ContentEN="Hole repeate in board ({0})"/>
+	<MessageInfo Index="144" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})存在重复槽！" ContentEN="Slot repeate in board ({0})"/>
+	<MessageInfo Index="145" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})存在重复拉米诺！" ContentEN="Lmo repeate in board ({0})"/>
+	<MessageInfo Index="146" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})数量不一致！" ContentEN="Board quantity ({0}) is inconsistent"/>
+	<MessageInfo Index="147" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})孔数量不一致！" ContentEN="Hole quantity is inconsistent in Board ({0})"/>
+	<MessageInfo Index="148" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})槽数量不一致！" ContentEN="Slot quantity is inconsistent in Board ({0})"/>
+	<MessageInfo Index="149" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})拉米诺数量不一致！" ContentEN="Lmo quantity is inconsistent in Board ({0})"/>
+	<MessageInfo Index="150" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件数量不一致！" ContentEN="Board quantity is inconsistent!"/>
+	<MessageInfo Index="151" TitleCN="请确认" TitleEN="Please confirm" ContentCN="板件-第{0}行,板件编号未输入!" ContentEN="Plate - line {0}, board number is empty!"/>
+	<MessageInfo Index="152" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查板件({0})的加工造型！" ContentEN="Please check work design of board ({0})"/>
+	<MessageInfo Index="153" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查板件({0})的轮廓数据！" ContentEN="Please check outline data of board ({0})"/>
+	<MessageInfo Index="154" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查板件({0})的内部数据！" ContentEN="Please check inner data of board ({0})"/>
+	<MessageInfo Index="155" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0}){1}数量不一致！" ContentEN="{1} quantity is inconsistent in Board ({0})"/>
+	<MessageInfo Index="171" TitleCN="" TitleEN="" ContentCN="标签打印" ContentEN="LabelPrint"/>
+	<MessageInfo Index="172" TitleCN="系统提示" TitleEN="System hints" ContentCN="请插入加密锁后，再退出系统！" ContentEN="Please exist after insert the encryption lock"/>
+  </BarOptimize>
+  <FrmGCode>
+    <MessageInfo Index="1" TitleCN="提示" TitleEN="System hints" ContentCN="导出完毕！ " ContentEN="Complete the export!"/>
+    <MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="抬刀高度输入不符合规范！" ContentEN="Lifting knife height input does not conform to specifications."/>
+    <MessageInfo Index="3" TitleCN="系统提示" TitleEN="System hints" ContentCN="切割速度输入不符合规范！" ContentEN="Cutting speed input is not up to specification."/>
+    <MessageInfo Index="4" TitleCN="系统提示" TitleEN="System hints" ContentCN="圆弧切割速度输入不符合规范！" ContentEN="Arc cutting speed input is not up to specification."/>
+    <MessageInfo Index="5" TitleCN="系统提示" TitleEN="System hints" ContentCN="开槽速度输入不符合规范！" ContentEN="Slotting speed input is not up to specification."/>
+    <MessageInfo Index="6" TitleCN="系统提示" TitleEN="System hints" ContentCN="落刀速度输入不符合规范！" ContentEN="Input speed is not up to specification."/>
+    <MessageInfo Index="7" TitleCN="系统提示" TitleEN="System hints" ContentCN="末尾速度输入不符合规范！" ContentEN="Speed input at the end does not conform to specifications."/>
+    <MessageInfo Index="8" TitleCN="系统提示" TitleEN="System hints" ContentCN="切割深度输入不符合规范！" ContentEN="Cutting depth input is not up to specification."/>
+    <MessageInfo Index="9" TitleCN="系统提示" TitleEN="System hints" ContentCN="面积小于输入不符合规范！" ContentEN="The area is smaller than the input non conformity standard."/>
+    <MessageInfo Index="10" TitleCN="系统提示" TitleEN="System hints" ContentCN="面积小于速度输入不符合规范！" ContentEN="Area less than speed input does not meet the specifications!"/>
+    <MessageInfo Index="11" TitleCN="系统提示" TitleEN="System hints" ContentCN="斜向下刀距离输入不符合规范！" ContentEN="Oblique downward knife distance input does not conform to specifications."/>
+    <MessageInfo Index="12" TitleCN="系统提示" TitleEN="System hints" ContentCN="刀具提升高度输入不符合规范！" ContentEN="Tool lifting height input is not up to specification."/>
+    <MessageInfo Index="13" TitleCN="系统提示" TitleEN="System hints" ContentCN="刀具提升切割速度入不符合规范！" ContentEN="Cutting tool speeds up cutting speed."/>
+    <MessageInfo Index="14" TitleCN="系统提示" TitleEN="System hints" ContentCN="回刀X轴偏向距离输入不符合规范！" ContentEN="Return X axis deviation distance input inconformity!"/>
+    <MessageInfo Index="15" TitleCN="系统提示" TitleEN="System hints" ContentCN="斜向下刀前的切割深度输入不符合规范！" ContentEN="The depth of cutting before oblique cutting is not up to specification."/>
+    <MessageInfo Index="16" TitleCN="系统提示" TitleEN="System hints" ContentCN="下刀边最短长度输入不符合规范！" ContentEN="The minimum length input of the knife edge does not conform to the specification."/>
+    <MessageInfo Index="17" TitleCN="系统提示" TitleEN="System hints" ContentCN="仅有一边附着板件切割速度输入不符合规范！" ContentEN="Only one side attachment plate cutting speed input is not up to specification."/>
+    <MessageInfo Index="18" TitleCN="系统提示" TitleEN="System hints" ContentCN="最后一张切割板件面积小于输入不符合规范！" ContentEN="The last cutting area is less than the input specification."/>
+    <MessageInfo Index="19" TitleCN="系统提示" TitleEN="System hints" ContentCN="最后一张切割板件小于速度输入不符合规范！" ContentEN="最后一张切割板件小于速度输入不符合规范！"/>
+    <MessageInfo Index="20" TitleCN="系统提示" TitleEN="System hints" ContentCN="切割板件刀头直径输入不符合规范！" ContentEN="Cutting plate head diameter input is not up to specification!"/>
+    <MessageInfo Index="21" TitleCN="系统提示" TitleEN="System hints" ContentCN="开槽刀头直径输入不符合规范！" ContentEN="Slotting cutter head diameter input is not up to specification."/>
+    <MessageInfo Index="22" TitleCN="系统提示" TitleEN="System hints" ContentCN="X轴修边距离输入不符合规范！" ContentEN="X axis trimming distance input is not up to specification!"/>
+    <MessageInfo Index="23" TitleCN="系统提示" TitleEN="System hints" ContentCN="Y轴修边距离输入不符合规范！" ContentEN="Y axis trimming distance input is not up to specification!"/>
+    <MessageInfo Index="24" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查数据格式是否符合规范！" ContentEN="Please check if the data format is up to specification."/>
+    <MessageInfo Index="25" TitleCN="提示" TitleEN="Tips" ContentCN="在柜体 {0} 中，名称为 {1} 板件&#x000A;存在小于开槽刀具直径的背板槽" ContentEN="In the cabinet {0},Name is {1} The plate &#x000A; has a backplane slot smaller than the slotted tool diameter. "/>
+    <MessageInfo Index="26" TitleCN="提示" TitleEN="Tips" ContentCN="在柜体 {0} 中，名称为 {1} 板件&#x000A;存在小于刀具直径的孔或者槽" ContentEN="In the cabinet {0},Name is {1} Plate &#x000A; has holes or troughs smaller than tool diameters."/>
+    <MessageInfo Index="27" TitleCN="提示" TitleEN="Tips" ContentCN="尝试连接服务器失败!" ContentEN="Failed to attempt to connect to server!"/>
+    <MessageInfo Index="28" TitleCN="" TitleEN="" ContentCN="选择保存路径" ContentEN="Select save path"/>
+    <MessageInfo Index="29" TitleCN="错误提示" TitleEN="False hints" ContentCN="请检查刀具管理中是否存在刀具 {0} !" ContentEN="Please check whether there are tools in tool management {0} !"/>
+    <MessageInfo Index="30" TitleCN="系统提示" TitleEN="System hints" ContentCN="未找到用户后台配置项设定的指定刀具 " ContentEN="No specified tool for user background configuration was found."/>
+    <MessageInfo Index="31" TitleCN="系统提示" TitleEN="System hints" ContentCN="钻号排序:" ContentEN="Drill number sorting:"/>
+    <MessageInfo Index="32" TitleCN="提示" TitleEN="Tips" ContentCN="尝试连接服务器2失败!" ContentEN="Trying to connect to server 2 failed!"/>
+    <MessageInfo Index="33" TitleCN="系统提示" TitleEN="System hints" ContentCN="钻号排序:" ContentEN="Drill number sorting:"/>
+    <MessageInfo Index="34" TitleCN="参数设置失败" TitleEN="Parameter settings failed" ContentCN="PixelScale需要设置为小于的1小数！" ContentEN="PixelScale needs to be set to less than 1 decimal."/>
+    <MessageInfo Index="35" TitleCN="系统提示" TitleEN="System hints" ContentCN="标签条码分隔符不能为空！" ContentEN="Label bar code separator can not be empty!"/>
+    <MessageInfo Index="36" TitleCN="提示" TitleEN="Tips" ContentCN="存在小于开槽刀具直径的背板槽" ContentEN="Backplane slot smaller than the slotted tool diameter. "/>
+    <MessageInfo Index="37" TitleCN="导出失败" TitleEN="failure" ContentCN="请点击菜单[设置]-->刀具管理-->增加刀号" ContentEN="Please add knife info through setting-> tool manage."/>
+	<MessageInfo Index="38" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查刀和直径数据！" ContentEN="Please check knife data."/>
+	<MessageInfo Index="39" TitleCN="删除失败" TitleEN="Delete failure" ContentCN="删除失败" ContentEN="Delete failure"/>
+	<MessageInfo Index="40" TitleCN="系统提示" TitleEN="System hints" ContentCN="后封边数据为空，请检查！" ContentEN="Please check back banding data!"/>
+	<MessageInfo Index="41" TitleCN="系统提示" TitleEN="System hints" ContentCN="右封边数据为空，请检查！" ContentEN="Please check right banding data!"/>
+	<MessageInfo Index="42" TitleCN="系统提示" TitleEN="System hints" ContentCN="前封边数据为空，请检查！" ContentEN="Please check front banding data!"/>
+	<MessageInfo Index="43" TitleCN="系统提示" TitleEN="System hints" ContentCN="左封边数据为空，请检查！" ContentEN="Please check Left banding data!"/>
+	<MessageInfo Index="44" TitleCN="系统提示" TitleEN="System hints" ContentCN="封边数据导出失败！" ContentEN="Export banding data failure!"/>
+	<MessageInfo Index="45" TitleCN="请确认" TitleEN="please confirm" ContentCN="确认删除所有记录吗？" ContentEN="do you makesure that all records are deleted ?"/>
+	<MessageInfo Index="46" TitleCN="请确认" TitleEN="please confirm" ContentCN="确认删除选中的{0}条记录吗？" ContentEN="do you confirm the deletion of the selected {0} records? "/>
+	<MessageInfo Index="47" TitleCN="系统提示" TitleEN="System hints" ContentCN="您没有选中移动行！" ContentEN="You did not select the mobile line!"/>
+	<MessageInfo Index="48" TitleCN="系统提示" TitleEN="System hints" ContentCN="订单信息更新失败！" ContentEN="Order info updated failure!"/>
+	<MessageInfo Index="49" TitleCN="系统提示" TitleEN="System hints" ContentCN="余料信息更新失败！" ContentEN="Remaining material info updated failure!"/>
+	<MessageInfo Index="50" TitleCN="系统提示" TitleEN="System hints" ContentCN="余料信息添加失败！" ContentEN="Remaining material info added failure!"/>
+	<MessageInfo Index="51" TitleCN="系统提示" TitleEN="System hints" ContentCN="用料信息添加失败！" ContentEN="Material info added failure!"/>
+	<MessageInfo Index="52" TitleCN="系统提示" TitleEN="System hints" ContentCN="订单编号关联更新失败！" ContentEN="Order ID related associated failure!"/>
+	<MessageInfo Index="53" TitleCN="系统提示" TitleEN="System hints" ContentCN="订单信息获取失败！" ContentEN="Order info geted failure!"/>
+	<MessageInfo Index="54" TitleCN="系统提示" TitleEN="System hints" ContentCN="排钻雕刻机存在小于开料刀直径的孔！" ContentEN="Some punches's diameter is less than cut knife diameter!"/>
+	<MessageInfo Index="55" TitleCN="系统提示" TitleEN="System hints" ContentCN="锯口宽度小于切割刀直径！" ContentEN="Saw width is less than cut knife diameter,Continue?"/>
+	<MessageInfo Index="56" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查板件({0})的加工造型！" ContentEN="Please check inner data of board ({0})"/>
+	<MessageInfo Index="57" TitleCN="系统提示" TitleEN="System hints" ContentCN="请配置免拉手刀具！" ContentEN="Please add handle free knife"/>
+	<MessageInfo Index="58" TitleCN="系统提示" TitleEN="System hints" ContentCN="请配置门型编号({0})的免拉手刀具！" ContentEN="Please add handle free knife for door({0})"/>
+	<MessageInfo Index="59" TitleCN="系统提示" TitleEN="System hints" ContentCN="请配置门型编号({0})的封边皮外延长度！" ContentEN="Please set handle free banding extension length for door({0})"/>
+	<MessageInfo Index="60" TitleCN="系统提示" TitleEN="System hints" ContentCN="请确认免拉手铣刀刀径！" ContentEN="Please check handle free cut knife diameter"/>
+	<MessageInfo Index="61" TitleCN="系统提示" TitleEN="System hints" ContentCN="请配置免拉手封边皮切割深度！" ContentEN="Please set handle free banding cut depth"/>
+	<MessageInfo Index="62" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查燕尾槽配置！" ContentEN="Please check swallow slot setting"/>
+	<MessageInfo Index="63" TitleCN="系统提示" TitleEN="System hints" ContentCN="槽宽度小于燕尾槽开槽刀具直径！" ContentEN="The Width of swallow slot is samller than the diamater of swallow knife diameter"/>
+	<MessageInfo Index="64" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查拉直器配置！" ContentEN="Please check straightener slot setting"/>
+	<MessageInfo Index="65" TitleCN="系统提示" TitleEN="System hints" ContentCN="槽宽度小于拉直器开槽刀具直径！" ContentEN="The Width of straightener slot is smaller than the diamater of straightener knife diameter"/>
+  </FrmGCode>
+  <FrmBarLable>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="标签条码分隔符不能为空！&#x000A;条码分隔符为空会导致数控钻放板指向不对！" ContentEN="Label bar code separator can not be empty! The &#x000A; bar code separator is empty, which will cause the NC drilling board to point to the wrong direction."/>
+    <MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="网络异常请稍后再试!" ContentEN="Network exception. Please try again later."/>
+    <MessageInfo Index="3" TitleCN="系统提示" TitleEN="System hints" ContentCN="网络异常请稍后再试!" ContentEN="Network exception. Please try again later."/>
+    <MessageInfo Index="4" TitleCN="" TitleEN="" ContentCN="标签设置" ContentEN="Label setting"/>
+    <MessageInfo Index="5" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存成功！" ContentEN="Save successfully!"/>
+    <MessageInfo Index="6" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存失败:" ContentEN="Save failed:"/>
+    <MessageInfo Index="7" TitleCN="" TitleEN="" ContentCN="请选择标签要插入图片" ContentEN="Please select labels to insert pictures"/>
+    <MessageInfo Index="8" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中要修改的对象后，再修改属性值！" ContentEN="First select the object to be modified and then modify the property value."/>
+    <MessageInfo Index="9" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中要修改的对象后，再修改属性值！" ContentEN="First select the object to be modified and then modify the property value."/>
+    <MessageInfo Index="10" TitleCN="系统提示" TitleEN="System hints" ContentCN="请输入整数！" ContentEN="Please input integer!"/>
+    <MessageInfo Index="11" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中要修改的对象后，再修改属性值！" ContentEN="First select the object to be modified and then modify the property value."/>
+    <MessageInfo Index="12" TitleCN="系统提示" TitleEN="System hints" ContentCN="请输入整数！" ContentEN="Please input integer!"/>
+    <MessageInfo Index="13" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中要修改的对象后，再修改属性值！" ContentEN="First select the object to be modified and then modify the property value."/>
+    <MessageInfo Index="14" TitleCN="系统提示" TitleEN="System hints" ContentCN="请输入整数！" ContentEN="Please input integer!"/>
+    <MessageInfo Index="15" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中要修改的对象后，再修改属性值！" ContentEN="First select the object to be modified and then modify the property value."/>
+    <MessageInfo Index="16" TitleCN="系统提示" TitleEN="System hints" ContentCN="请输入整数！" ContentEN="Please input integer!"/>
+    <MessageInfo Index="17" TitleCN="系统提示" TitleEN="System hints" ContentCN="请先选中要修改的对象后，再修改属性值！" ContentEN="First select the object to be modified and then modify the property value."/>
+    <MessageInfo Index="18" TitleCN="系统提示" TitleEN="System hints" ContentCN="没有标签数据可以预览，请先优化计算！" ContentEN="No label data can be previewed, please optimize the calculation first."/>
+    <MessageInfo Index="19" TitleCN="系统提示" TitleEN="System hints" ContentCN="没有标签数据可以打印，请先优化计算！" ContentEN="No label data can be printed, please optimize the calculation first."/>
+    <MessageInfo Index="20" TitleCN="系统提示" TitleEN="System hints" ContentCN="选择保存路径" ContentEN="Select save path"/>
+    <MessageInfo Index="21" TitleCN="提示" TitleEN="Tips" ContentCN="导出成功!" ContentEN="Export success!"/>
+	<MessageInfo Index="22" TitleCN="提示" TitleEN="Tips" ContentCN="导出失败!" ContentEN="Export failure!"/>
+	<MessageInfo Index="23" TitleCN="异常提示" TitleEN="System hints" ContentCN=" " ContentEN=""/>
+	<MessageInfo Index="24" TitleCN="提示" TitleEN="System hints" ContentCN="没有数据可供保存 " ContentEN="There is no data!"/>
+	<MessageInfo Index="25" TitleCN="提示" TitleEN="System hints" ContentCN="数据记录数太多，不能保存 " ContentEN="The number of row sor columns exceed the specified limit!"/>
+	<MessageInfo Index="26" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查圆弧起点、终点、圆弧半径不符合画圆弧规范！" ContentEN="Please check the arc starting point, end point and arc radius do not conform to the specification of drawing circle."/>
+	<MessageInfo Index="27" TitleCN="提示" TitleEN="System hints" ContentCN="半径过小，构不成圆弧！ " ContentEN="Arc data is not up to specification!"/>
+	<MessageInfo Index="28" TitleCN="系统提示" TitleEN="System hints" ContentCN="请选择模板之后进行保存！" ContentEN="Please select template!"/>
+	<MessageInfo Index="29" TitleCN="系统提示" TitleEN="System hints" ContentCN="模板名称不能为空！" ContentEN="Template name is empty!"/>
+	<MessageInfo Index="30" TitleCN="删除失败" TitleEN="Delete failure" ContentCN="删除失败" ContentEN="Delete failure"/>
+  </FrmBarLable>
+  <OptConfig>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="余料最小长度不能小于100！" ContentEN="The minimum length of the remaining material should not be less than 100."/>
+    <MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="余料最小宽度不能小于100！" ContentEN="The minimum width should not be less than 100."/>
+    <MessageInfo Index="3" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查数据格式是否符合规范！ " ContentEN="Please check if the data format is up to specification!"/>
+    <MessageInfo Index="4" TitleCN="系统提示" TitleEN="System hints" ContentCN="开料参数设置成功！" ContentEN="The opening parameters are set successfully."/>
+    <MessageInfo Index="5" TitleCN="" TitleEN="" ContentCN="当前速度特快，建议设置当前值。" ContentEN="The current speed express suggests setting the current value."/>
+    <MessageInfo Index="6" TitleCN="" TitleEN="" ContentCN="当前速度较快。" ContentEN="The current speed is relatively fast."/>
+    <MessageInfo Index="7" TitleCN="" TitleEN="" ContentCN="当前速度慢。" ContentEN="The current speed is slow."/>
+    <MessageInfo Index="8" TitleCN="" TitleEN="" ContentCN="当前速度较慢。" ContentEN="The current speed is slow."/>
+    <MessageInfo Index="9" TitleCN="" TitleEN="" ContentCN="当前速度特慢。" ContentEN="The current speed is too slow."/>
+    <MessageInfo Index="10" TitleCN="" TitleEN="" ContentCN="当前速度特快，可能优化效果一般。" ContentEN="The current speed express may optimize the effect generally."/>
+    <MessageInfo Index="11" TitleCN="" TitleEN="" ContentCN="当前速度较快，可能优化效果较好，建议设置当前值。" ContentEN="The current speed is fast, and the effect may be better. It is recommended to set the current value."/>
+    <MessageInfo Index="12" TitleCN="" TitleEN="" ContentCN="当前速度快，可能优化效果较好。" ContentEN="The current speed is fast, and the optimization effect may be better."/>
+    <MessageInfo Index="13" TitleCN="" TitleEN="" ContentCN="当前速度慢，可能优化效果较好。" ContentEN="The current speed is slow, and the effect may be better."/>
+    <MessageInfo Index="14" TitleCN="" TitleEN="" ContentCN="当前速度较慢，可能优化效果较好。" ContentEN="The current speed is slow, and the optimization effect may be better."/>
+    <MessageInfo Index="15" TitleCN="" TitleEN="" ContentCN="当前速度特慢，可能优化效果较好。" ContentEN="The current speed is too slow, and the optimization effect may be better."/>
+	<MessageInfo Index="16" TitleCN="" TitleEN="" ContentCN="勾选反面孔集中排，减少翻板的同时，可能会使原材整体利用率降低。" ContentEN="It may reduce the overall utilization of raw materials."/>
+	<MessageInfo Index="17" TitleCN="系统提示" TitleEN="System hints" ContentCN="损耗数据不能小于3！ " ContentEN="Please check loss data!"/>
+	<MessageInfo Index="18" TitleCN="系统提示" TitleEN="System hints" ContentCN="锯口宽度小于切割刀直径，是否继续？ " ContentEN="Saw width is less than cut knife diameter,Continue?"/>
+	<MessageInfo Index="19" TitleCN="系统提示" TitleEN="System hints" ContentCN="如修改了损耗值，须重新优化计算，否则可能导致生产出错！" ContentEN="If you have modified loss data,please reoptimize!"/>
+  </OptConfig>
+   <AddOriginMatCate>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存成功！" ContentEN="Save successfully!"/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="" ContentEN=""/>
+  </AddOriginMatCate>
+  <AddOriginMatInfo>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存成功！" ContentEN="Save successfully!"/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="" ContentEN=""/>
+  </AddOriginMatInfo>
+  <AddRemMatInfo>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存成功！" ContentEN="Save successfully!"/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="" ContentEN=""/>
+  </AddRemMatInfo>
+  <EditOriginMatCate>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存成功！" ContentEN="Save successfully!"/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="" ContentEN=""/>
+  </EditOriginMatCate>
+  <EditOriginMatInfo>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存成功！" ContentEN="Save successfully!"/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="" ContentEN=""/>
+  </EditOriginMatInfo>
+  <EditRemMatInfo>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="保存成功！" ContentEN="Save successfully!"/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="" ContentEN=""/>
+  </EditRemMatInfo>
+  <FrmAuthorize>
+    <MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="没有检测到加密锁，请插入加密锁。" ContentEN="No encryption lock was detected. Please insert the encryption lock."/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="授权成功。" ContentEN="Authorization is successful."/>
+  </FrmAuthorize>
+  <OriginMatManage>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="请选中要删除的原材！" ContentEN="Please select raw material!"/>
+	<MessageInfo Index="2" TitleCN="提示信息" TitleEN="Tips" ContentCN="确定删除所选中原材吗？" ContentEN="Do you confirm the deletion of the selected records?"/>
+	<MessageInfo Index="3" TitleCN="提示信息" TitleEN="Tips" ContentCN="所选原材{0}分类下存在余料不可删除，\r\n请先删除该原材下的余料！" ContentEN="Please first delete the Remainder of {0}!"/>
+	<MessageInfo Index="4" TitleCN="提示信息" TitleEN="Tips" ContentCN="删除成功！" ContentEN="Success!"/>
+	<MessageInfo Index="5" TitleCN="提示信息" TitleEN="Tips" ContentCN="请选中要删除的余料！" ContentEN="Please select the Remainder!"/>
+	<MessageInfo Index="6" TitleCN="提示信息" TitleEN="Tips" ContentCN="确定删除所选中余料吗？" ContentEN="Do you confirm the deletion of the selected records?"/>
+	<MessageInfo Index="7" TitleCN="提示信息" TitleEN="Tips" ContentCN="请先选择余料，再点击编辑！" ContentEN="Please first select the Remainder!"/>
+	<MessageInfo Index="8" TitleCN="提示信息" TitleEN="Tips" ContentCN="请先选择原材，再查询该原材排版下的余料！" ContentEN="Please first select raw material!"/>
+	<MessageInfo Index="9" TitleCN="提示信息" TitleEN="Tips" ContentCN="确定删除所选中原材分类吗？" ContentEN="Do you confirm the deletion of the selected records?"/>
+	<MessageInfo Index="10" TitleCN="提示信息" TitleEN="Tips" ContentCN="所选原材分类下存在子分类不可删除！" ContentEN="SubClass Exist!"/>
+  </OriginMatManage>
+  <FrmSaveBatch>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="已存在一个同名批次名称！" ContentEN="Name Exist!"/>
+	<MessageInfo Index="2" TitleCN="提示信息" TitleEN="Tips" ContentCN="保存成功！" ContentEN="Success!"/>
+	<MessageInfo Index="3" TitleCN="提示信息" TitleEN="Tips" ContentCN="保存失败！" ContentEN="Save failed!"/>
+	<MessageInfo Index="4" TitleCN="提示信息" TitleEN="Tips" ContentCN="请检查数据！" ContentEN="Please check if the data format is up to specification."/>
+	<MessageInfo Index="143" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})存在重复孔！" ContentEN="Hole repeate in board ({0})"/>
+	<MessageInfo Index="144" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})存在重复槽！" ContentEN="Slot repeate in board ({0})"/>
+	<MessageInfo Index="145" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})存在重复拉米诺！" ContentEN="Lmo repeate in board ({0})"/>
+	<MessageInfo Index="146" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})数量不一致！" ContentEN="Board quantity ({0}) is inconsistent"/>
+	<MessageInfo Index="147" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})孔数量不一致！" ContentEN="Hole quantity is inconsistent in Board ({0})"/>
+	<MessageInfo Index="148" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})槽数量不一致！" ContentEN="Slot quantity is inconsistent in Board ({0})"/>
+	<MessageInfo Index="149" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件({0})拉米诺数量不一致！" ContentEN="Lmo quantity is inconsistent in Board ({0})"/>
+	<MessageInfo Index="150" TitleCN="系统提示" TitleEN="System hints" ContentCN="板件数量不一致！" ContentEN="Board quantity is inconsistent!"/>
+  </FrmSaveBatch>
+  <FrmKnifeManage>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="网络不稳定请稍后再试！" ContentEN="please try later because of network Instability!"/>
+	<MessageInfo Index="2" TitleCN="提示信息" TitleEN="Tips" ContentCN="请先选中要编辑的刀具号！" ContentEN="Please first select the knife to edit!"/>
+	<MessageInfo Index="3" TitleCN="提示信息" TitleEN="Tips" ContentCN="请先选中需要删除的刀具号！" ContentEN="Please select knife to delete!"/>
+	<MessageInfo Index="4" TitleCN="提示信息" TitleEN="Tips" ContentCN="确定删除所选中的刀具号吗？" ContentEN="Do you confirm the deletion of the selected records?"/>
+	<MessageInfo Index="5" TitleCN="提示信息" TitleEN="Tips" ContentCN="删除成功！" ContentEN="Success!"/>
+  </FrmKnifeManage>
+  <FrmBulkImport>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="请检查数据！" ContentEN="Please check if the data format is up to specification."/>
+  </FrmBulkImport>
+  <FrmImportUserDesExcel>
+	<MessageInfo Index="1" TitleCN="提示" TitleEN="tip" ContentCN="文件不存在!" ContentEN="File does not exist!"/>
+	<MessageInfo Index="2" TitleCN="提示" TitleEN="tip" ContentCN="此Sheet表内没有数据自动移除!" ContentEN="No data!"/>
+	<MessageInfo Index="3" TitleCN="提示" TitleEN="tip" ContentCN="必须{0}列没有选择！" ContentEN="column{0} not selected!"/>
+  </FrmImportUserDesExcel>
+  <FrmMakeModel>
+	<MessageInfo Index="1" TitleCN="系统提示" TitleEN="System hints" ContentCN="请选择加工造型!" ContentEN="Please select work design!"/>
+	<MessageInfo Index="2" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查{0}数据是否符合规范!" ContentEN="{0} is not up to specification!"/>
+	<MessageInfo Index="3" TitleCN="提示" TitleEN="System hints" ContentCN="半径过小，构不成圆弧！ " ContentEN="Arc data is not up to specification!"/>
+	<MessageInfo Index="4" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查圆弧起点、终点、圆弧半径不符合画圆弧规范！" ContentEN="Please check the arc starting point, end point and arc radius do not conform to the specification of drawing circle!"/>
+  </FrmMakeModel>
+    <FrmModKnifeInfo>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="请输入刀具号名称！" ContentEN="Please input tool number!"/>
+	<MessageInfo Index="2" TitleCN="提示信息" TitleEN="Tips" ContentCN="请输入开始代码！" ContentEN="Please input start code!"/>
+	<MessageInfo Index="3" TitleCN="提示信息" TitleEN="Tips" ContentCN="刀号重复！" ContentEN="Tool number exist!"/>
+	<MessageInfo Index="4" TitleCN="提示信息" TitleEN="Tips" ContentCN="保存成功！" ContentEN="Success!"/>
+	<MessageInfo Index="5" TitleCN="提示信息" TitleEN="Tips" ContentCN="" ContentEN=""/>
+  </FrmModKnifeInfo>
+  <FrmBarLblSetting>
+   <MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="保存成功！" ContentEN="Success!"/>
+  </FrmBarLblSetting>
+  <PrintSet>
+   <MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="设置成功！" ContentEN="Success!"/>
+  </PrintSet>
+  <SelectOriginMat>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="先选择原材再按确定按钮！" ContentEN="Please first select raw material!"/>
+  </SelectOriginMat>
+  <SelectOriginMatForERP>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="先选择原材再按确定按钮！" ContentEN="Please first select raw material!"/>
+  </SelectOriginMatForERP>
+  <SelectRemainMat>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="先选择余料再按确定按钮！" ContentEN="Please first select remainder material!"/>
+  </SelectRemainMat>
+  <SelectRemainMatForERP>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="先选择余料再按确定按钮！" ContentEN="Please first select remainder material!"/>
+  </SelectRemainMatForERP>
+  <FrmHandleKnifeManage>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="获取刀具数据失败！" ContentEN="fail when getting knife data!"/>
+	<MessageInfo Index="2" TitleCN="提示信息" TitleEN="Tips" ContentCN="请先选中要编辑的刀具号！" ContentEN="Please first select the knife to edit!"/>
+	<MessageInfo Index="3" TitleCN="提示信息" TitleEN="Tips" ContentCN="请先选中需要删除的刀具号！" ContentEN="Please select knife to delete!"/>
+	<MessageInfo Index="4" TitleCN="提示信息" TitleEN="Tips" ContentCN="确定删除所选中的刀具号吗？" ContentEN="Do you confirm the deletion of the selected records?"/>
+	<MessageInfo Index="5" TitleCN="提示信息" TitleEN="Tips" ContentCN="删除成功！" ContentEN="Success!"/>
+  </FrmHandleKnifeManage>
+  <FrmHandleModKnifeInfo>
+	<MessageInfo Index="1" TitleCN="提示信息" TitleEN="Tips" ContentCN="请输入{0}！" ContentEN="Please input{0}!"/>
+	<MessageInfo Index="2" TitleCN="提示信息" TitleEN="Tips" ContentCN="请检查{0}的数据格式！" ContentEN="Please check the format of {0}!"/>
+	<MessageInfo Index="3" TitleCN="提示信息" TitleEN="Tips" ContentCN="{0}重复！" ContentEN="{0} exist!"/>
+	<MessageInfo Index="4" TitleCN="提示信息" TitleEN="Tips" ContentCN="保存成功！" ContentEN="Success!"/>
+	<MessageInfo Index="5" TitleCN="提示信息" TitleEN="Tips" ContentCN="" ContentEN=""/>
+	
+  </FrmHandleModKnifeInfo>
+</LanguagePack>

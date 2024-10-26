@@ -1,0 +1,846 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguagePack>
+   <!--1-->
+   <AddOriginMatCate>
+    <Control Name="groupBox1" Property="Text" CN="原材类别" EN="raw materials category"/>
+    <Control Name="labelX1" Property="Text" CN="类别名称" EN="category name"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+    <Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="AddOriginMatCate" Property="Text" CN="新增类别" EN="add category"/>
+	<Control Name="" Property="Text" CN="选择余料" EN=""/>
+	<Control Name="" Property="Text" CN="搜索条码" EN=""/>
+  </AddOriginMatCate>
+  <!--2-->
+  <AddOriginMatInfo>
+    <Control Name="groupBox1" Property="Text" CN="零件类别" EN="spare parts category"/>
+    <Control Name="lblDescription" Property="Text" CN="描述" EN="description"/>
+	<Control Name="chkIsOften" Property="Text" CN="是否常用" EN="common use or not"/>
+	<Control Name="lblOrigMStockNum" Property="Text" CN="库存量" EN="Inventory"/>
+	<Control Name="lblOrigMColor" Property="Text" CN="原材颜色" EN="color"/>
+	<Control Name="lblOrigMThick" Property="Text" CN="原材厚度" EN="thickness"/>
+	<Control Name="lblOriginMWidth" Property="Text" CN="原材宽度" EN="width"/>
+	<Control Name="lblOriginMLength" Property="Text" CN="原材长度" EN="length"/>
+	<Control Name="lblOriginMName" Property="Text" CN="原材名称" EN="name"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="   Enter"/>
+	<Control Name="AddOriginMatInfo" Property="Text" CN="新增原材" EN="add new raw material"/>
+  </AddOriginMatInfo>
+  <!--3-->
+  <AddRemMatInfo>
+    <Control Name="groupBox1" Property="Text" CN="零件类别" EN="raw material thickness"/>
+	<Control Name="label4" Property="Text" CN="余料厚度" EN="thickness"/>
+	<Control Name="lblRemWidrth" Property="Text" CN="余料宽度" EN="width"/>
+	<Control Name="lblRemNum" Property="Text" CN="余料数量" EN="quanity"/>
+	<Control Name="lblRemLength" Property="Text" CN="余料长度" EN="length"/>
+	<Control Name="lblOringinMName" Property="Text" CN="原材名称" EN="name"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="AddRemMatInfo" Property="Text" CN="新增零件" EN="add new parts"/>
+	<Control Name="label1" Property="Text" CN="余料颜色" EN="color"/>
+	<Control Name="label2" Property="Text" CN="备注" EN="remark"/>
+  </AddRemMatInfo>
+  <!--4-->
+  <BarOptimize>
+    <Control Name="OrderNo" Property="HeaderText" CN="序号" EN="serials number"/>
+	<Control Name="originMatLength" Property="HeaderText" CN="原材尺寸" EN="raw material size"/>
+	<Control Name="RemainMatLength" Property="HeaderText" CN="余料长" EN="rest material length"/>
+	<Control Name="UseOrginMatNum" Property="HeaderText" CN="使用张数" EN="quantity used"/>
+	<Control Name="UseRate" Property="HeaderText" CN="利用率" EN="used percentage"/>
+	<Control Name="originMatColor" Property="HeaderText" CN="颜色" EN="color"/>
+	<Control Name="tsmiPrintLbl" Property="Text" CN="打印标签" EN="printing label"/>
+	<Control Name="tsmiBreakpointPrintLbl" Property="Text" CN="断点处继续打印标签" EN="continue to print labels at breakpoints"/>
+	<Control Name="PartsMaterialName" Property="HeaderText" CN="板件名称" EN="board name"/>
+	<Control Name="PartsMaterialLength" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="PartsMaterialWidth" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="PartsMaterialThickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+	<Control Name="PartsMaterialNeedNumber" Property="HeaderText" CN="数量" EN="quantity"/>
+	<Control Name="MakeModel" Property="HeaderText" CN="加工造型" EN="work design"/>
+	<Control Name="CutWidth" Property="HeaderText" CN="造型参数" EN="design parameter"/>
+	<Control Name="SglCabinet" Property="HeaderText" CN="单元柜" EN="unit cabinet"/>
+	<Control Name="IsNotXZ" Property="HeaderText" CN="纹理" EN="grain"/>
+	<Control Name="PMColor" Property="HeaderText" CN="颜色" EN="color"/>
+	<Control Name="Remark" Property="HeaderText" CN="备注" EN="remark"/>
+	<Control Name="Remark1" Property="HeaderText" CN="备注1" EN="remark1"/>
+	<Control Name="Remark2" Property="HeaderText" CN="备注2" EN="remark2"/>
+	<Control Name="BarCode" Property="HeaderText" CN="条形码" EN="barcode"/>
+	<Control Name="BarCode1" Property="HeaderText" CN="条形码1" EN="barcode1"/>
+	<Control Name="PMId" Property="HeaderText" CN="板件编号" EN="board number"/>
+	<Control Name="DealerName" Property="HeaderText" CN="经销商名称" EN="DealerName"/>
+	<Control Name="tsmiNewAddRowPM" Property="Text" CN="新增一行" EN="new row"/>
+	<Control Name="tsmiPastePM" Property="Text" CN="粘贴数据" EN="paste data"/>
+	<Control Name="tsmiUpRowPM" Property="Text" CN="上移一行" EN="move previous one row"/>
+	<Control Name="tsmiDownRowPM" Property="Text" CN="下移一行" EN="next row"/>
+	<Control Name="tsmiAllHasWenLPM" Property="Text" CN="全部有纹" EN="all with grain"/>
+	<Control Name="tsmiAllNotHasWenLPM" Property="Text" CN="全部无纹" EN="all no grain"/>
+	<Control Name="tsmiDelCurRowPM" Property="Text" CN="删除该行" EN="delete this row"/>
+	<Control Name="tsmiDelAllRowPM" Property="Text" CN="删除全部" EN="delete all"/>
+	<Control Name="tsmiImportExcelPM" Property="Text" CN="导入Excel" EN="import Excel"/>
+	<Control Name="tsmiImportUserDesExcel" Property="Text" CN="导入自定义表格" EN="import self defined table"/>
+	<Control Name="tsmiImportProduceInfo" Property="Text" CN="导入生产信息" EN="import production information"/>
+	<Control Name="tsmiAddProduceInfo" Property="Text" CN="追加生产信息" EN="additional production information"/>
+	<Control Name="tsmiDeriveExcelPM" Property="Text" CN="导出Excel" EN="exportExcel"/>
+	<Control Name="tsmiSearchBarCode" Property="Text" CN="搜索条码" EN="search code"/>
+	<Control Name="OriginMaterialName" Property="HeaderText" CN="原材名称" EN="row material name"/>
+	<Control Name="MaterialLength" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="MaterialWidth" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="MaterialThickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+	<Control Name="PermitNumber" Property="HeaderText" CN="可用量" EN="available amount"/>
+	<Control Name="MaterialColor" Property="HeaderText" CN="颜色" EN="color"/>
+	<Control Name="tsmiNewAddRowOM" Property="Text" CN="新增一行" EN="add new row"/>
+	<Control Name="tsmiOMPaste" Property="Text" CN="粘贴数据" EN="paste data"/>
+	<Control Name="tsmiSelOM" Property="Text" CN="选择原材" EN="choose raw material"/>
+	<Control Name="tsmiSelRM" Property="Text" CN="选择余料" EN="choose rest materials "/>
+	<Control Name="tsmiUpRowOM" Property="Text" CN="上移一行" EN="move to above row"/>
+	<Control Name="tsmiDownRowOM" Property="Text" CN="下移一行" EN="next row"/>
+	<Control Name="tsmiDelCurRowOM" Property="Text" CN="删除该行" EN="delete this row"/>
+	<Control Name="tsmiDelAllRowsOM" Property="Text" CN="删除全部" EN="delete all"/>
+	<Control Name="tsmiDeriveExcelOM" Property="Text" CN="导出Excel" EN="exportExcel"/>
+	<Control Name="tabPgOriginMat" Property="Text" CN="原材规格" EN="raw materialspecification"/>
+	<Control Name="tabPgPartsMat" Property="Text" CN="板件尺寸" EN="boardsize"/>
+	<Control Name="tabPgOptSolution" Property="Text" CN="优化方案" EN="optimization"/>
+	<Control Name="dataGridViewTextBoxColumn9" Property="HeaderText" CN="标题" EN="title"/>
+	<Control Name="dataGridViewTextBoxColumn10" Property="HeaderText" CN="排样方式" EN="nesting style"/>
+	<Control Name="dataGridViewTextBoxColumn2" Property="HeaderText" CN="计划用料量" EN="planed used board"/>
+	<Control Name="dataGridViewTextBoxColumn3" Property="HeaderText" CN="开料量" EN="cutting board quanity"/>
+	<Control Name="dataGridViewTextBoxColumn4" Property="HeaderText" CN="领料量" EN="getting board quantity"/>
+	<Control Name="dataGridViewTextBoxColumn5" Property="HeaderText" CN="锯缝宽度" EN="saw sizewidth"/>
+	<Control Name="dataGridViewTextBoxColumn6" Property="HeaderText" CN="总利用率" EN="general used percentage"/>
+	<Control Name="tsmiFile" Property="Text" CN="文件(&amp;F)" EN="file(&amp;F)"/>
+	<Control Name="tsmiFileNew" Property="Text" CN="新建(&amp;N)" EN="new added(&amp;N)"/>
+	<Control Name="tsmiOpenBatch" Property="Text" CN="打开(&amp;O)" EN="open(&amp;O)"/>
+	<Control Name="tsmiSaveBatch" Property="Text" CN="保存(&amp;S)" EN="save(&amp;S)"/>
+	<Control Name="tsmiSaveAs" Property="Text" CN="另存为(&amp;A)" EN="save as(&amp;A)"/>
+	<Control Name="tsmiBackUp" Property="Text" CN="导出备份" EN="export backup "/>
+	<Control Name="tsmiReturn" Property="Text" CN="导入还原" EN="import restore "/>
+	<Control Name="tsmiFileExit" Property="Text" CN="退出(&amp;X)" EN="drop out(&amp;X)"/>
+	<Control Name="tsmiMainPrint" Property="Text" CN="打印(&amp;P)" EN="print(&amp;P)"/>
+	<Control Name="tsmiPrintSet" Property="Text" CN="打印设置" EN="printsetting"/>
+	<Control Name="tsmiPrintPreView" Property="Text" CN="打印预览" EN="printbrowse"/>
+	<Control Name="tsmiPrint" Property="Text" CN="打印排版图" EN="printLayout diagram"/>
+	<Control Name="tsmiMainCompute" Property="Text" CN="计算(&amp;C)" EN="calculate(&amp;C)"/>
+	<Control Name="tsmiCompute" Property="Text" CN="优化计算" EN="calculate"/>
+	<Control Name="tsmiMat" Property="Text" CN="物料(&amp;O)" EN="material(&amp;O)"/>
+	<Control Name="tsmiOriginMatManage" Property="Text" CN="原材管理" EN="raw materialmanage"/>
+	<Control Name="tsmiSubStock" Property="Text" CN="冲减库存" EN="write-downsstock"/>
+	<Control Name="tsmiSet" Property="Text" CN="设置(&amp;S)" EN="setting(&amp;S)"/>
+	<Control Name="tsmiOptSet" Property="Text" CN="优化配置" EN="optimal setting"/>
+	<Control Name="tsmiKnifeManage" Property="Text" CN="刀具管理" EN="tool manage"/>
+	<Control Name="tsmiHandleKnifeManage" Property="Text" CN="免拉手刀具管理" EN="handle tool manage"/>
+	<Control Name="tsmiMainHelp" Property="Text" CN="帮助(&amp;H)" EN="help(&amp;H)"/>
+	<Control Name="tsmiHelp" Property="Text" CN="服务支持" EN="service support"/>
+	<Control Name="tsmiAuthorize" Property="Text" CN="正版授权" EN="legal license"/>
+	<Control Name="tsmiSoftUpdate" Property="Text" CN="软件升级" EN="software upgrade"/>
+	<Control Name="tssLCompanyTel" Property="Text" CN="研发商：青岛海迅软件工程有限公司  电话：400-666-2988  " EN="haixun  Tel:400-666-2988"/>
+	<Control Name="tssLCompany" Property="Text" CN="  网址：http://www.hisoon.com" EN="  http://www.hisoon.com"/>
+	<Control Name="tsmiBtnNewFile" Property="Text" CN="新建工程" EN="new construction"/>
+	<Control Name="tsmiBtnSave" Property="Text" CN="保存批次" EN="save batch"/>
+	<Control Name="tsmiBtnPrintPreview" Property="Text" CN="打印预览" EN="print preview"/>
+	<Control Name="tsmiBtnOptCompute" Property="Text" CN="优化计算" EN="calculation"/>
+	<Control Name="tsmiBtnMakeDXF" Property="Text" CN="生成DXF" EN="generating DXF "/>
+	<Control Name="tsmiBtnMakeGCode" Property="Text" CN="生成G代码" EN="generate G code"/>
+	<Control Name="tsmiBtnMakeBarCode" Property="Text" CN="条码标签" EN="barcode Label"/>
+	<Control Name="tsmiBtnOriginMatManage" Property="Text" CN="原材管理" EN="raw material manage"/>
+    <Control Name="tsmiBtnMatStorage" Property="Text" CN="余料入库" EN="rest into inventory"/>
+	<Control Name="tsmiBtnSubStock" Property="Text" CN="冲减库存" EN="write-downsstock"/>
+	<Control Name="tsmiBtnOptSet" Property="Text" CN="优化配置" EN="setting"/>
+	<Control Name="tsmiMovePM" Property="Text" CN="移动板件" EN="moveboard"/>
+	<Control Name="tsmiRotatePM" Property="Text" CN="旋转板件" EN="turnboard"/>
+	<Control Name="tsmiOverturnPM" Property="Text" CN="翻板" EN="overturn plate"/>
+	<Control Name="tsmiAlignPM" Property="Text" CN="对齐板件" EN="alignboard"/>
+	<Control Name="tsmiAlignTop" Property="Text" CN="上对齐" EN="abovealign"/>
+	<Control Name="tsmiAlignBottom" Property="Text" CN="下对齐" EN="downalign"/>
+	<Control Name="tsmiAlignLeft" Property="Text" CN="左对齐" EN="leftalign"/>
+	<Control Name="tsmiAlignRight" Property="Text" CN="右对齐" EN="rightalign"/>
+	<Control Name="tsmiAdjacentPM" Property="Text" CN="相邻板件间距" EN="adjacent plate spacing "/>
+	<Control Name="tmsiTopSpace" Property="Text" CN="上间距" EN="upper space"/>
+	<Control Name="tmsiBottomSpace" Property="Text" CN="下间距" EN="lower space"/>
+	<Control Name="tmsiLeftSpace" Property="Text" CN="左间距" EN="left space"/>
+	<Control Name="tmsiRightSpace" Property="Text" CN="右间距" EN="right space"/>
+	<Control Name="tsmiAjustSomeBoard" Property="Text" CN="调整到第几页" EN="to which page"/>
+	<Control Name="tsmiUndoCurPageSet" Property="Text" CN="撤销当前页设置" EN="Unset current page's setting"/>
+	<Control Name="tsmiDrawYuLiao" Property="Text" CN="绘制余料" EN="remainder"/>
+	<Control Name="tsmiDelDrawYuLiao" Property="Text" CN="删除绘制的余料" EN="deleteTheDrawnMaterial."/>
+	<Control Name="tsmiSetCurPageComple" Property="Text" CN="设置完成" EN="setting finished"/>
+	<Control Name="tsmiViewProOrder" Property="Text" CN="查看加工顺序" EN="check work order"/>
+	<Control Name="tsmiSetProOrder" Property="Text" CN="设定加工顺序" EN="set work order"/>
+	<Control Name="tsmiSetDownCutPoint" Property="Text" CN="设定下刀点" EN="set the cutter point"/>
+	<Control Name="tsmiDerivePMXml" Property="Text" CN="导出补板Xml" EN="derived patch Xml"/>
+	<Control Name="tsmiExportProduceInfo" Property="Text" CN="导出补板信息" EN="export Xml"/>
+	<Control Name="tsmiImportProduceInfoBulk" Property="Text" CN="批量导入" EN="bulk Import"/>
+	<Control Name="tsmiAddProduceInfoBulk" Property="Text" CN="追加批量导入" EN="additional Bulk Import"/>
+	<Control Name="tsmiParamConfig" Property="Text" CN="常用配置" EN="config"/>
+	<Control Name="BarOptimize" Property="Text" CN="&lt;海迅极速生产&gt;V4.0.10.3.10" EN="HaiXunSoft"/>
+	
+  </BarOptimize>
+  <!--5-->
+  <EditOriginMatCate>
+    <Control Name="groupBox1" Property="Text" CN="原材类别" EN="raw materialcatagory"/>
+    <Control Name="labelX1" Property="Text" CN="类别名称" EN="class name "/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="EditOriginMatCate" Property="Text" CN="编辑原材分类" EN="edit raw material classification"/>
+  </EditOriginMatCate>
+  <!--6-->
+  <EditOriginMatInfo>
+    <Control Name="lblDescription" Property="Text" CN="描述" EN="description"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="chkIsOften" Property="Text" CN="是否常用" EN="yes or nocommon use"/>
+	<Control Name="lblOrigMStockNum" Property="Text" CN="库存量" EN="Inventory"/>
+	<Control Name="lblOrigMColor" Property="Text" CN="原材颜色" EN="color"/>
+	<Control Name="groupBox1" Property="Text" CN="零件类别" EN="spare partcatagory"/>
+	<Control Name="lblOrigMThick" Property="Text" CN="原材厚度" EN="thickness"/>
+	<Control Name="lblOriginMWidth" Property="Text" CN="原材宽度" EN="width"/>
+	<Control Name="lblOriginMLength" Property="Text" CN="原材长度" EN="length"/>
+	<Control Name="lblOriginMName" Property="Text" CN="原材名称" EN="name"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="EditOriginMatInfo" Property="Text" CN="编辑原材" EN="editraw material"/>
+  </EditOriginMatInfo>
+  <!--7-->
+  <EditRemMatInfo>
+    <Control Name="groupBox1" Property="Text" CN="零件类别" EN="spare partcatagory"/>
+    <Control Name="label4" Property="Text" CN="余料厚度" EN="thickness"/>
+	<Control Name="lblRemWidrth" Property="Text" CN="余料宽度" EN="width"/>
+	<Control Name="lblRemNum" Property="Text" CN="余料数量" EN="number"/>
+	<Control Name="lblRemLength" Property="Text" CN="余料长度" EN="length"/>
+	<Control Name="lblOringinMName" Property="Text" CN="原材名称" EN="materialname"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="EditRemMatInfo" Property="Text" CN="编辑余料" EN="editrest material"/>
+	<Control Name="label1" Property="Text" CN="颜色" EN="color"/>
+	<Control Name="label2" Property="Text" CN="备注" EN="remark"/>
+  </EditRemMatInfo>
+ <!--8-->
+  <FrmAbout>
+    <Control Name="groupBox1" Property="Text" CN="技术支持" EN="technologysupport"/>
+    <Control Name="label2" Property="Text" CN="青岛海迅软件工程有限公司" EN=""/>
+    <Control Name="label1" Property="Text" CN="版权所有，请支持正版。" EN="supportoriginal"/>
+	<Control Name="label5" Property="Text" CN="技术支持：" EN="technologysupport："/>
+	<Control Name="FrmAbout" Property="Text" CN="关于" EN="about"/>
+  </FrmAbout>
+  <!--9-->
+  <FrmAuthorize>
+    <Control Name="groupBox1" Property="Text" CN="注册授权" EN="registered authorized"/>
+	<Control Name="labelX1" Property="Text" CN="序列号" EN="serial number"/>
+    <Control Name="label1" Property="Text" CN="注册码" EN="registeredcode"/>
+    <Control Name="btnXConfirm" Property="Text" CN="授权" EN="license"/>
+    <Control Name="grpAuthrize" Property="Text" CN="授权项目" EN="licensing project"/>
+	<Control Name="btnAuthorize" Property="Text" CN="确定" EN="Enter"/>
+	<Control Name="btnCancel" Property="Text" CN="取消" EN="Cancel"/>
+	<Control Name="FrmAuthorize" Property="Text" CN="正版授权" EN="legal license"/>
+  </FrmAuthorize>
+  <!--10-->
+  <FrmBarLable>
+    <Control Name="grpBarLableSet" Property="Text" CN="标签设置" EN="labelsetting"/>
+    <Control Name="btnPaiYDiagram" Property="Text" CN="排版图" EN="layout"/>
+	<Control Name="label14" Property="Text" CN="高度：" EN="height:"/>
+	<Control Name="label13" Property="Text" CN="宽度：" EN="width:"/>
+	<Control Name="label12" Property="Text" CN="上：" EN="top:"/>
+	<Control Name="label11" Property="Text" CN="左：" EN="left:"/>
+	<Control Name="label10" Property="Text" CN="字号：" EN="word size:"/>
+	<Control Name="btnSelImage" Property="Text" CN="选择图片" EN="picture"/>
+	<Control Name="lblDisplayInfo" Property="Text" CN="文本：" EN="text:"/>
+	<Control Name="btnDel" Property="Text" CN="删除" EN="delete"/>
+	<Control Name="btnCurDate" Property="Text" CN="当前日期" EN="presentdate"/>
+	<Control Name="btnBarcode" Property="Text" CN="条码" EN="barcode"/>
+	<Control Name="btnImage" Property="Text" CN="图像" EN="picture"/>
+	<Control Name="btnDynamicTxt" Property="Text" CN="动态字段" EN="dynamicword"/>
+	<Control Name="btnStaticTxt" Property="Text" CN="静态文本" EN="static text"/>
+	<Control Name="btnPointer" Property="Text" CN="指针" EN="pointer"/>
+	<Control Name="lblTemplet" Property="Text" CN="标签模板" EN="template:"/>
+	<Control Name="btnSaveTemplet" Property="Text" CN="保存模板" EN="save"/>
+	<Control Name="grpLayoutSet" Property="Text" CN="布局设置(毫米)" EN="layoutsetting(mm)"/>
+	<Control Name="label7" Property="Text" CN="列间距：" EN="col space:"/>
+	<Control Name="label8" Property="Text" CN="左间距：" EN="left margin:"/>
+	<Control Name="label5" Property="Text" CN="行间距：" EN="row space:"/>
+	<Control Name="label6" Property="Text" CN="上间距：" EN="top margin:"/>
+	<Control Name="label3" Property="Text" CN="列数：" EN="column:"/>
+	<Control Name="label4" Property="Text" CN="行数：" EN="row:"/>
+	<Control Name="label2" Property="Text" CN="纸张高度：" EN="height:"/>
+	<Control Name="label1" Property="Text" CN="纸张宽度：" EN="width:"/>
+	<Control Name="grpBarLableData" Property="Text" CN="标签数据" EN="labeldata"/>
+	<Control Name="PaiYNo" Property="HeaderText" CN="排版序号" EN="layout number"/>
+	<Control Name="PartsMatNo" Property="HeaderText" CN="板件序号" EN="plate number"/>
+	<Control Name="CabinetName" Property="HeaderText" CN="模块名称" EN="module name"/>
+	<Control Name="PartsMatName" Property="HeaderText" CN="板件名称" EN="plate name"/>
+	<Control Name="Length" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="Height" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="Thickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+	<Control Name="Num" Property="HeaderText" CN="数量" EN="number"/>
+	<Control Name="SglCabinet" Property="HeaderText" CN="单元柜" EN="unit cabinet"/>
+	<Control Name="PMColor" Property="HeaderText" CN="颜色" EN="color"/>
+	<Control Name="Remark" Property="HeaderText" CN="备注" EN="remark"/>
+	<Control Name="Remark1" Property="HeaderText" CN="备注1" EN="remark1"/>
+	<Control Name="Remark2" Property="HeaderText" CN="备注2" EN="remark2"/>
+	<Control Name="Remark3" Property="HeaderText" CN="备注3" EN="remark3"/>
+	<Control Name="DealerName" Property="HeaderText" CN="经销商名称" EN="dealer name"/>
+	<Control Name="ArrowIndication" Property="HeaderText" CN="侧孔转向" EN="side hole steering "/>
+	<Control Name="PTPArrowDirection" Property="HeaderText" CN="数控钻箭头指向" EN="CNC drill arrow pointing"/>
+	<Control Name="rdbCommon" Property="Text" CN="普通打印机" EN="normal printer"/>
+	<Control Name="rdbBarCode" Property="Text" CN="专用打印机" EN="specialized printer"/>
+	<Control Name="btnPrint" Property="Text" CN="打印标签" EN="print"/>
+	<Control Name="btnPrintPreView" Property="Text" CN="打印预览" EN="preview"/>
+	<Control Name="btnPrintSet" Property="Text" CN="打印设置" EN="setting"/>
+	<Control Name="btnExportLableData" Property="Text" CN="导出标签数据" EN="export"/>
+	<Control Name="btnAutoStickLbl" Property="Text" CN="贴标" EN="labeling"/>
+	<Control Name="FrmBarLable" Property="Text" CN="条码标签" EN="barcodelabel"/>
+	<Control Name="OriginOMName" Property="HeaderText" CN="原材名称" EN="OriginMatName"/>
+	<Control Name="OrderID" Property="HeaderText" CN="订单号" EN="OrderNO."/>
+	<Control Name="btnTwoCode" Property="Text" CN="二维码" EN="QR code"/>
+	<Control Name="btnRect" Property="Text" CN="线框" EN="wire frame"/>
+	<Control Name="btnLineHorz" Property="Text" CN="横线" EN="HL"/>
+	<Control Name="btnLineVert" Property="Text" CN="竖线" EN="VL"/>
+	<Control Name="btnSmallDiagram" Property="Text" CN="缩略图" EN="Thumbnails"/>
+	<Control Name="CustomerPhone" Property="HeaderText" CN="客户电话" EN="Phone"/>
+	<Control Name="CustomerAddress" Property="HeaderText" CN="客户地址" EN="Address"/>
+	
+  </FrmBarLable>
+  <!--11-->
+  <FrmBarLblSetting>
+    <Control Name="groupBox1" Property="Text" CN="打印参数设置" EN="print data setting"/>
+    <Control Name="label4" Property="Text" CN="缩放" EN="smallize"/>
+	<Control Name="label3" Property="Text" CN="纵向偏移" EN="portrait offset"/>
+	<Control Name="label2" Property="Text" CN="横向偏移" EN="lateral offset"/>
+	<Control Name="label1" Property="Text" CN="打印机名称" EN="printer name"/>
+	<Control Name="btnOk" Property="Text" CN="保  存 (&amp;S)" EN="save (&amp;S)"/>
+	<Control Name="btnClose" Property="Text" CN="关  闭 (&amp;C)" EN="close (&amp;C)"/>
+	<Control Name="label5" Property="Text" CN="预览打印误差" EN="preview print error"/>
+	<Control Name="FrmBarLblSetting" Property="Text" CN="标签打印设置" EN="label print settings"/>
+  </FrmBarLblSetting>
+  <!--12-->
+  <FrmGCode>
+    <Control Name="tsmiNewAddRowCNC" Property="Text" CN="新增一行" EN="add new row"/>
+    <Control Name="tsmiUpRowCNC" Property="Text" CN="上移一行" EN="move to above row"/>
+	<Control Name="tsmiDownRowCNC" Property="Text" CN="下移一行" EN="next row"/>
+	<Control Name="tsmiDelCurRowCNC" Property="Text" CN="删除该行" EN="delete this row"/>
+	<Control Name="tsmiDelAllRowsCNC" Property="Text" CN="删除全部" EN="delete all"/>
+	<Control Name="tsmiSglPMCNCAdd" Property="Text" CN="新增一行" EN="add new row"/>
+	<Control Name="tsmiSglPMCNCUp" Property="Text" CN="上移一行" EN="move to above row"/>
+	<Control Name="tsmiSglPMCNCDown" Property="Text" CN="下移一行" EN="next row"/>
+	<Control Name="tsmiSglPMCNCDel" Property="Text" CN="删除该行" EN="delete this row"/>
+	<Control Name="tsmiSglPMCNCAll" Property="Text" CN="删除全部" EN="delete all"/>
+	<Control Name="grpLimitCutSpeed" Property="Text" CN="限定走刀速度" EN="limited passspeed"/>
+	<Control Name="label6" Property="Text" CN="切割速度：" EN="cuttingspeed:"/>
+	<Control Name="label8" Property="Text" CN="面积小于：" EN="areasmaller than:"/>
+	<Control Name="grpControlPara" Property="Text" CN="控制参数" EN="controldata"/>
+    <Control Name="groupBox2" Property="Text" CN="仅有一边附着板件" EN="only one partboard"/>
+	<Control Name="label16" Property="Text" CN="切割速度：" EN="cuttingspeed:"/>
+	<Control Name="groupBox1" Property="Text" CN="最后一张切割小板件" EN="the last onecutting board"/>
+	<Control Name="label17" Property="Text" CN="切割速度：" EN="cuttingspeed:"/>
+	<Control Name="label18" Property="Text" CN="面积小于：" EN="areasmaller than:"/>
+	<Control Name="label15" Property="Text" CN="下刀边最短长度：" EN="minimum length of tool edge:"/>
+    <Control Name="label14" Property="Text" CN="斜向下刀前切割深度：" EN="bevel down cutter depth:"/>
+	<Control Name="label13" Property="Text" CN="回刀X轴偏向距离：" EN="deviation distance of back X axis:"/> 
+	<Control Name="label10" Property="Text" CN="刀具提升高度：" EN="toolheightenheight:"/>
+	<Control Name="label11" Property="Text" CN="刀具提升切割速度：" EN="toolheightencuttingspeed:"/>
+	<Control Name="label12" Property="Text" CN="斜向下刀距离：" EN="Obliquelydowntooldistance:"/>
+    <Control Name="chkPermitSet" Property="Text" CN="允许设定" EN="allowedset"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="     确定" EN="     Enter"/>
+	<Control Name="tabPageCNCWaySet" Property="Text" CN="刀路设置" EN="set knife"/>
+    <Control Name="groupBox5" Property="Text" CN="修边设置" EN="trim setting"/>
+    <Control Name="chkBackTrimXWay" Property="Text" CN="反面开槽打孔前从原点沿X轴修边" EN="deburring along X axis in reverse"/>
+	<Control Name="label27" Property="Text" CN="X轴修边距离：" EN="distance:"/>
+	<Control Name="label24" Property="Text" CN="Y轴修边距离：" EN="distance:"/>
+	<Control Name="chkTrimXWay" Property="Text" CN="正面开料前从原点沿着X轴修边" EN="deburring along X axis in positive"/>
+	<Control Name="chkTrimYWay" Property="Text" CN="正面开料前从原点沿着Y轴修边" EN="deburring along Y axis in positive"/>
+	<Control Name="grpKnifeWaySet" Property="Text" CN="刀路设置" EN="set knife"/>
+	<Control Name="cmbBasicT" Property="Text" CN="后钻" EN="drill behind"/>
+	<Control Name="label9" Property="Text" CN="基准坐标钻" EN="reference"/>
+	<Control Name="label29" Property="Text" CN="(表示T11和T12一起下示例格式)" EN="(T11 T12 go down together)"/>
+	<Control Name="label28" Property="Text" CN="设置钻一起下格式" EN="set drill together down format "/>
+	<Control Name="chkTCombined" Property="Text" CN="相邻孔间距32倍数排钻同时下" EN="32 times simultaneous drilling"/>
+	<Control Name="chkAjustFront" Property="Text" CN="只有单面有孔位或者槽线的板子全部调整到正面加工" EN="single panel with holes or slots adjusted to the front"/>
+	<Control Name="tabPageCNCKnifeWay" Property="Text" CN="加工刀路" EN="knife way"/>
+	<Control Name="label39" Property="Text" CN="水平安全距离" EN="safety range"/>
+	<Control Name="chkPermitDXFPreview" Property="Text" CN="导出CAD预览" EN="export CAD"/>
+	<Control Name="label20" Property="Text" CN="水平抬刀高度" EN="height"/>
+	<Control Name="label22" Property="Text" CN="水平钻孔速度" EN="speed"/>
+	<Control Name="groupBox8" Property="Text" CN="水平钻头对应侧孔" EN="level drill corresponding side hole"/>
+	<Control Name="PunchLoc" Property="HeaderText" CN="位置" EN="position"/>
+	<Control Name="HorDrill" Property="HeaderText" CN="钻头" EN="drill"/>
+    <Control Name="HorPunchSize" Property="HeaderText" CN="孔位" EN="diameter"/>
+	<Control Name="groupBox9" Property="Text" CN="单张小板刀路" EN="single plate cutter "/>
+	<Control Name="label31" Property="Text" CN="结束指令" EN=" end"/>
+	<Control Name="label30" Property="Text" CN="开始指令" EN=" start"/>
+	<Control Name="chkSglVerBackSlotNC" Property="Text" CN="反面开槽" EN="back slot"/>
+	<Control Name="chkVerBackPunchNC" Property="Text" CN="反面垂直孔" EN="back hole"/>
+	<Control Name="chkVerFrontSlotNC" Property="Text" CN="正面开槽" EN="front slot"/>
+    <Control Name="chkVerFrontPunchNC" Property="Text" CN="正面垂直孔" EN="front hole"/>
+	<Control Name="chkSglHorPunchNC" Property="Text" CN="水平孔" EN="sidehole "/>
+	<Control Name="groupBox7" Property="Text" CN="单张大板刀路" EN="single blade pavement"/>
+	<Control Name="chkVerBackSlotNC" Property="Text" CN="反面开槽" EN="back slot"/>
+	<Control Name="chkSglVerBackPunchNC" Property="Text" CN="反面垂直孔" EN="back hole"/>
+	<Control Name="chkSglVerFrontSlotNC" Property="Text" CN="正面开槽" EN="front slot"/>
+	<Control Name="chkSglVerFrontPunchNC" Property="Text" CN="正面垂直孔" EN="front hole"/>
+    <Control Name="groupBox3" Property="Text" CN="机器型号" EN="machinemachinemodel"/>
+	<Control Name="groupBox10" Property="Text" CN="排钻组开始结束指令" EN="drill line order"/>
+	<Control Name="label33" Property="Text" CN="结束指令" EN="end"/>
+    <Control Name="label7" Property="Text" CN="开始指令" EN="start"/>
+	<Control Name="groupPunch" Property="Text" CN="垂直钻头对应垂直孔位" EN="drill info"/>
+	<Control Name="Drill" Property="HeaderText" CN="钻头" EN="drill"/>
+	<Control Name="PunchSize" Property="HeaderText" CN="直径" EN="diameter"/>
+	<Control Name="DrillLc" Property="HeaderText" CN="位置" EN="position"/>
+	<Control Name="groupBox4" Property="Text" CN="设定工序/直径" EN="set step/diameter"/>
+	<Control Name="label35" Property="Text" CN="排孔1" EN="hole1"/>
+	<Control Name="label21" Property="Text" CN="排孔" EN="hole"/>
+	<Control Name="label19" Property="Text" CN="开槽" EN="slot"/>
+	<Control Name="label23" Property="Text" CN="切割板件" EN="cutting"/>
+    <Control Name="groupBox3" Property="Text" CN="机器型号" EN="machine model"/>
+	<Control Name="rdbDrill" Property="Text" CN="排钻雕刻机" EN="drill"/>
+	<Control Name="rdbBtnSglWorks" Property="Text" CN="单工序雕刻机" EN="single process"/>
+	<Control Name="rdbMoreWorks" Property="Text" CN="多工序雕刻机" EN="multi process"/>
+	<Control Name="tabPageCNCCode" Property="Text" CN="机器指令" EN="order"/>
+	<Control Name="lblSglWorkEndCodeReverse" Property="Text" CN="结束指令(单工位反面)：" EN="end(single station back):"/>
+	<Control Name="lblSglWorkStartCodeReverse" Property="Text" CN="开始指令(单工位反面)：" EN="start(single station back):"/>
+	<Control Name="lblStartSecondWork" Property="Text" CN="启用第二工位：" EN="startsecond station:"/>
+	<Control Name="lblSecondEndCode" Property="Text" CN="结束指令(第二工位)：" EN="endorder(second station):"/>
+	<Control Name="lblSecondStartCode" Property="Text" CN="开始指令(第二工位)：" EN="startorder(second station):"/>
+	<Control Name="label26" Property="Text" CN="循环加工：" EN="circle:"/>
+	<Control Name="lblSglWorkEndCode" Property="Text" CN="结束指令(单工位正面)：" EN="end(single station front):"/>
+	<Control Name="lblSglWorkStartCode" Property="Text" CN="开始指令(单工位正面)：" EN="start(single station front):"/>
+	<Control Name="tabPageKnifeSet" Property="Text" CN="刀具设置" EN="tool"/>
+	<Control Name="label25" Property="Text" CN="切割深度2：" EN="cut depth2:"/>
+    <Control Name="grpZeroPointRefer" Property="Text" CN="机械Z轴0点参考面" EN="machine Zaxis 0reference"/>
+	<Control Name="rdbBottomBoard" Property="Text" CN="衬板表面" EN="lining board"/>
+	<Control Name="rdbCutBoard" Property="Text" CN="切割板表面" EN="cutting board"/>
+	<Control Name="label5" Property="Text" CN="切割深度1：" EN="cut depth1:"/>
+	<Control Name="grpMoveKnifeSet" Property="Text" CN="设定走刀速度" EN="set working tool speed"/>
+	<Control Name="label32" Property="Text" CN="开槽速度：" EN="slot:"/>
+	<Control Name="label3" Property="Text" CN="落刀速度：" EN="rollsetting:"/>
+	<Control Name="label4" Property="Text" CN="末尾速度：" EN="end:"/>
+	<Control Name="label2" Property="Text" CN="切割速度：" EN="cutting:"/>
+	<Control Name="label43" Property="Text" CN="圆弧切割速度：" EN="arcCutSpeed:"/>
+	<Control Name="label44" Property="Text" CN="排孔2：" EN="hole2:"/>
+	<Control Name="label1" Property="Text" CN="抬刀高度：" EN="lift height:"/>
+	<Control Name="tabPageCNCWaySet1" Property="Text" CN="刀路设置1" EN="set knife1"/>
+	<Control Name="groupBox11" Property="Text" CN="单独打侧孔刀路设置" EN="separate the side hole tool path setting"/>
+	<Control Name="label37" Property="Text" CN="每边结束指令" EN="end"/>
+	<Control Name="label36" Property="Text" CN="侧钻文件结束指令" EN="side file end instruction"/>
+	<Control Name="label38" Property="Text" CN="每边开始指令" EN="start"/>
+	<Control Name="label34" Property="Text" CN="侧钻指令" EN="sidetrack:"/>
+	<Control Name="chkSglSidePunchNC" Property="Text" CN="单独导出侧孔文件" EN="export side hole file"/>
+	<Control Name="chkMoreMixtureKnifes" Property="Text" CN="多工序机器打孔根据孔直径大小自动使用不同刀头" EN="Use the similar knife to dill the hole"/>
+	<Control Name="FrmGCode" Property="Text" CN="CNC控制" EN="CNC-Control"/>
+	<Control Name="tabPageCNCCate" Property="Text" CN="机器型号" EN="model"/>
+	<Control Name="tabPageCNCKnifeWay" Property="Text" CN="加工刀路" EN="knife way"/>
+	<Control Name="txtHorSafeDistance" Property="Text" CN="水平安全距离" EN="HorSafeDistance"/>
+	<Control Name="chkAjustFront" Property="Text" CN="只有单面有孔位或者槽线的板子全部调整到正面加工" EN="single panel with holes or slots adjusted to the front"/>
+	<Control Name="chkTCombined" Property="Text" CN="相邻孔间距32倍数排钻同时下" EN="32times simultaneous drilling"/>
+	<Control Name="label9" Property="Text" CN="基准坐标钻" EN="reference"/>
+	<Control Name="label28" Property="Text" CN="设置钻一起下格式" EN="drilldowntogether"/>
+	<Control Name="label29" Property="Text" CN="(表示T11和T12一起下示例格式)" EN="(T11 T12 go down together)"/>
+	<Control Name="label38" Property="Text" CN="每边开始指令" EN="start:"/>
+	<Control Name="label37" Property="Text" CN="每边结束指令" EN="end:"/>
+	<Control Name="label36" Property="Text" CN="侧钻文件结束指令" EN="all end:"/>
+	<Control Name="chbUpdOM" Property="Text" CN="更新用料" EN="MAT."/>
+	<Control Name="lblStartCodeNoBack" Property="Text" CN="开始指令(无反面)：" EN="start(no back):"/>
+	<Control Name="chkSglSidePunchNCDir" Property="Text" CN="指令区分前后左右" EN="Differentiate code by direction"/>
+	<Control Name="lblSideTStartCodeF" Property="Text" CN="前孔开始指令" EN="front start:"/>
+	<Control Name="lblSideTEndCodeF" Property="Text" CN="前孔结束指令" EN="front end:"/>
+	<Control Name="lblSideTStartCodeB" Property="Text" CN="后孔开始指令" EN="back start:"/>
+	<Control Name="lblSideTEndCodeB" Property="Text" CN="后孔结束指令" EN="back end:"/>
+	<Control Name="lblSideTStartCodeL" Property="Text" CN="左孔开始指令" EN="left start:"/>
+	<Control Name="lblSideTEndCodeL" Property="Text" CN="左孔结束指令" EN="left end:"/>
+	<Control Name="lblSideTStartCodeR" Property="Text" CN="右孔开始指令" EN="right start:"/>
+	<Control Name="lblSideTEndCodeR" Property="Text" CN="右孔结束指令" EN="right end:"/>
+	
+	<Control Name="tabPageAddKnife" Property="Text" CN="附加刀具" EN="Additional tool"/>
+	<Control Name="groupBox13" Property="Text" CN="设定工序/直径" EN="set step/diameter"/>
+	<Control Name="label40" Property="Text" CN="开槽" EN="slot"/>
+	<Control Name="groupBox14" Property="Text" CN="排钻组开始结束指令" EN="drill code"/>
+	<Control Name="label42" Property="Text" CN="开始指令" EN="start:"/>
+	<Control Name="label41" Property="Text" CN="结束指令" EN="end:"/>
+	<Control Name="groupBox12" Property="Text" CN="垂直钻头对应垂直孔位" EN="drill info"/>
+	<Control Name="DrillLcAdd" Property="HeaderText" CN="位置" EN="position"/>
+	<Control Name="DrillAdd" Property="HeaderText" CN="钻头" EN="drill"/>
+    <Control Name="PunchSizeAdd" Property="HeaderText" CN="直径" EN="diameter"/>
+  </FrmGCode>
+  <!--13-->
+  <FrmImportUserDesExcel>
+    <Control Name="groupBox2" Property="Text" CN="选择工作表" EN="choice working table "/>
+    <Control Name="SheetName" Property="HeaderText" CN="工作表名" EN="working table name"/>
+	<Control Name="PartsMaterialName" Property="HeaderText" CN="板件名称" EN="boardname"/>
+	<Control Name="PartsMaterialLength" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="PartsMaterialWidth" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="PartsMaterialThickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+	<Control Name="PartsMaterialNeedNumber" Property="HeaderText" CN="数量" EN="numberquantity"/>
+	<Control Name="MakeModel" Property="HeaderText" CN="加工造型" EN="working design"/>
+	<Control Name="CutWidth" Property="HeaderText" CN="切宽" EN="cutting width"/>
+	<Control Name="CutHeight" Property="HeaderText" CN="切高" EN="cutting height"/>
+	<Control Name="SglCabinet" Property="HeaderText" CN="单元柜" EN="unitcabinet"/>
+	<Control Name="BarCode" Property="HeaderText" CN="条形码" EN="barcode"/>
+	<Control Name="Remark" Property="HeaderText" CN="备注" EN="remark"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="FrmImportUserDesExcel" Property="Text" CN="导入用户自定义表格" EN="import file"/>
+  </FrmImportUserDesExcel>
+  <!--14-->
+   <FrmMakeModel>
+    <Control Name="groupBox1" Property="Text" CN="造型类别" EN="design catagory"/>
+    <Control Name="Select" Property="HeaderText" CN="选择" EN="choice"/>
+	<Control Name="Id" Property="HeaderText" CN="编号" EN="number"/>
+	<Control Name="ModelName" Property="HeaderText" CN="名称" EN="name"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="grpProcessParaList" Property="Text" CN="定义参数" EN="definete data"/>
+	<Control Name="btnConfirm" Property="Text" CN="    预览" EN="    browse"/>
+	<Control Name="label3" Property="Text" CN="宽/高度：" EN="width/height："/>
+	<Control Name="label2" Property="Text" CN="板件长：" EN="board length："/>
+	<Control Name="ParaName" Property="HeaderText" CN="名称" EN="name"/>
+	<Control Name="ParaValue" Property="HeaderText" CN="参数值" EN="data"/>
+	<Control Name="ParaExplain" Property="HeaderText" CN="说明" EN="instruction"/>
+	<Control Name="FrmMakeModel" Property="Text" CN="加工造型" EN="workingdesign"/>
+  </FrmMakeModel>
+  <!--15-->
+   <FrmPMColumn>
+    <Control Name="ColumnName" Property="HeaderText" CN="标准模板列标题" EN="template title"/>
+    <Control Name="btnXConfirm" Property="Text" CN="    关闭" EN="    close"/>
+	<Control Name="FrmPMColumn" Property="Text" CN="选择对应列标题" EN="Select the corresponding column header"/>
+  </FrmPMColumn>
+  <!--16-->
+   <FrmSetProduceOrder>
+    <Control Name="btnUp" Property="Text" CN="上移" EN="above"/>
+    <Control Name="btnDown" Property="Text" CN="下移" EN="down"/>
+	<Control Name="btnConfirm" Property="Text" CN="确定" EN="Enter"/>
+	<Control Name="btnCancel" Property="Text" CN="取消" EN="Cancel"/>
+	<Control Name="Order" Property="HeaderText" CN="顺序号" EN="serial number"/>
+	<Control Name="FrmSetProduceOrder" Property="Text" CN="设定加工顺序" EN="setwork order"/>
+  </FrmSetProduceOrder>
+  <!--17-->
+   <FrmStartPage>
+    <Control Name="FrmStartPage" Property="Text" CN="启动页面" EN="start"/>
+  </FrmStartPage>
+  <!--18-->
+   <OptConfig>
+    <Control Name="grpPnlOptSolution" Property="Text" CN="板料损耗和切割损耗" EN="boardloss and cuttingloss"/>
+    <Control Name="lblKnife" Property="Text" CN="锯口宽度：" EN="saw width:"/>
+	<Control Name="lblRight" Property="Text" CN="右损耗：" EN="rightloss:"/>
+	<Control Name="lblLeft" Property="Text" CN="左损耗：" EN="leftloss:"/>
+	<Control Name="lblBottom" Property="Text" CN="下损耗：" EN="downloss:"/>
+	<Control Name="lblTop" Property="Text" CN="上损耗：" EN="toploss:"/>
+	<Control Name="grpParaConfig" Property="Text" CN="显示设置" EN="showsetting"/>
+    <Control Name="label1" Property="Text" CN="排版图字号：" EN="word size:"/>
+	<Control Name="chkPMSize" Property="Text" CN="显示部件尺寸" EN="showpartssize"/>
+	<Control Name="chkName" Property="Text" CN="显示部件名称" EN="showparts name"/>
+	<Control Name="chkNo" Property="Text" CN="显示序号" EN="show No"/>
+	<Control Name="txtPrintTitleName" Property="Text" CN="用户自己设置成自己工厂" EN="cabinetcutting holephoto"/>
+    <Control Name="lblTitleName" Property="Text" CN="报表标题：" EN="report form title:"/>
+	<Control Name="btnXConfirm" Property="Text" CN="     确定" EN="     Enter"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="grpRemain" Property="Text" CN="余料尺寸" EN="rest materialsize"/>
+	<Control Name="chkYuLOptMerge" Property="Text" CN="余料优化合并" EN="rest merge"/>
+	<Control Name="label4" Property="Text" CN="最小宽度：" EN="least width:"/>
+    <Control Name="label5" Property="Text" CN="最小长度：" EN="least length:"/>
+	<Control Name="grpPaiY" Property="Text" CN="排料优化优先级" EN="optimizationin priority"/>
+	<Control Name="lblOMWidth" Property="Text" CN="原材宽度(mm)" EN="width"/>
+	<Control Name="lblOMLength" Property="Text" CN="原材长度(mm)" EN="length"/>
+	<Control Name="radioYuLiao" Property="Text" CN="余料优先切割" EN="rest material first"/>
+	<Control Name="radioBLyl" Property="Text" CN="利用率最高优先" EN="high used first"/>
+	<Control Name="groupBox1" Property="Text" CN="优化控制" EN="optimization control"/>
+	<Control Name="lblRandomRCPara" Property="Text" CN="优化速度控制器" EN="SpeedOpt"/>
+	<Control Name="lblDeepOptCPara" Property="Text" CN="深度优化控制器" EN="DepthOpt"/>
+	<Control Name="chkPunch" Property="Text" CN="显示孔位" EN="show hole"/>
+	<Control Name="chkSlot" Property="Text" CN="显示槽线" EN="show slot line"/>
+	<Control Name="OptConfig" Property="Text" CN="优化配置" EN="optimization setting"/>
+	<Control Name="groupBox2" Property="Text" CN="常规配置" EN="Common settings"/>
+	<Control Name="chkBarLblPrintYL" Property="Text" CN="余料打印标签" EN="Printing label for residual material"/>
+	<Control Name="chkReversePunchFocus" Property="Text" CN="反面集中排" EN="Reverse Focus"/>
+	<Control Name="chkDisColorOpt" Property="Text" CN="分颜色排料优化" EN="DisColorOpt"/>
+	<Control Name="chkPlateCombine" Property="Text" CN="异形嵌套" EN="Nest"/>
+	<Control Name="lblTip1" Property="Text" CN="（最小损耗为3，不能填写小于3mm的数值）" EN="(minimum loss mustn't be less than 3)"/>
+	<Control Name="lblTip2" Property="Text" CN="（锯口宽度不能小于切割刀直径）" EN="(saw width mustn't be less than diameter of cut knife)"/>
+  </OptConfig>
+  <!--19-->
+   <OptProgress>
+    <Control Name="btnAcceptCurSolution" Property="Text" CN="接受当前方案" EN="accept"/>
+    <Control Name="btnCancelCurCalc" Property="Text" CN="取消本次计算" EN="cancel"/>
+	<Control Name="label3" Property="Text" CN="搜索计算：" EN="search calculate："/>
+	<Control Name="label1" Property="Text" CN="优化进度：" EN="optimization schedule："/>
+	<Control Name="OptProgress" Property="Text" CN="正在优化计算……" EN="under optimizationcalculate……"/>
+  </OptProgress>
+  <!--20-->
+   <OriginMatManage>
+    <Control Name="tsmiAdd" Property="Text" CN="新增分类" EN="new addedclassification"/>
+    <Control Name="tsmiEidt" Property="Text" CN="编辑分类" EN="edit categories"/>
+	<Control Name="tsmiDel" Property="Text" CN="删除分类" EN="delete sort"/>
+	<Control Name="groupBox1" Property="Text" CN="余料管理" EN="stock management"/>
+	<Control Name="btnDelete" Property="Text" CN="   删除" EN="   delete"/>
+    <Control Name="btnEdit" Property="Text" CN="   编辑" EN="   edit"/>
+	<Control Name="btnNewAdd" Property="Text" CN="   新增" EN="   new added"/>
+	<Control Name="grpOriginMatManage" Property="Text" CN="原材管理" EN="raw materialmanage"/>
+	<Control Name="btnXDerive" Property="Text" CN="   导出" EN="   export"/>
+	<Control Name="btnXDelete" Property="Text" CN="   删除" EN="   delete"/>
+    <Control Name="btnXEdit" Property="Text" CN="   编辑" EN="   edit"/>
+	<Control Name="btnXNewAdd" Property="Text" CN="   新增" EN="   new added"/>
+	<Control Name="btnXImportOriginMat" Property="Text" CN="   导入" EN="   import"/>
+    <Control Name="OftenUse" Property="HeaderText" CN="常用" EN="common use"/>
+    <Control Name="OrderNo" Property="HeaderText" CN="序号" EN="serial number"/>
+	<Control Name="Code" Property="HeaderText" CN="编码" EN="code"/>
+	<Control Name="OriginMatName" Property="HeaderText" CN="材料名称" EN="name"/>
+    <Control Name="Length" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="Width" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="Thickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+	<Control Name="Color" Property="HeaderText" CN="颜色" EN="color"/>
+    <Control Name="StockNumber" Property="HeaderText" CN="库存量" EN="Inventory"/>
+	<Control Name="Ramark" Property="HeaderText" CN="备注" EN="remark"/>
+	<Control Name="ID" Property="HeaderText" CN="序号" EN="serial number"/>
+	<Control Name="RemainMatName" Property="HeaderText" CN="材料名称" EN="material name"/>
+	<Control Name="RemainMatLength" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="RemainMatWidth" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="RemainMatThickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+	<Control Name="RemainMatColor" Property="HeaderText" CN="颜色" EN="color"/>
+	<Control Name="RemainMatStockNumber" Property="HeaderText" CN="库存量" EN="Inventory"/>
+	<Control Name="OriginRemark" Property="HeaderText" CN="备注" EN="remark"/>
+	<Control Name="OriginMatManage" Property="Text" CN="物料管理" EN="raw materialmanage"/>
+  </OriginMatManage>
+  <!--21-->
+   <PrintSet>
+    <Control Name="radioThree" Property="Text" CN="每张三个图" EN="every three photo"/>
+    <Control Name="lblTitleName" Property="Text" CN="合同号：" EN="order number："/>
+	<Control Name="grpPaiY" Property="Text" CN="开料图数量设置" EN="cutting photo quantity setting"/>
+	<Control Name="radioTwo" Property="Text" CN="每张两个图" EN="every two photo"/>
+	<Control Name="radioOne" Property="Text" CN="每张一个图" EN="every one photo"/>
+	<Control Name="grpParaConfig" Property="Text" CN="打印开料图设置" EN="print cutting photo setting"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="     确定" EN="     Enter"/>
+	<Control Name="PrintSet" Property="Text" CN="打印设置" EN="print setting"/>
+  </PrintSet>
+  <!--22-->
+   <SelectOriginMat>
+    <Control Name="Select" Property="HeaderText" CN="选择" EN="select"/>
+    <Control Name="ID" Property="HeaderText" CN="序号" EN="serial number"/>
+	<Control Name="OriginMatName" Property="HeaderText" CN="材料名称" EN="name"/>
+	<Control Name="Length" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="Width" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="Thickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+    <Control Name="StockNumber" Property="HeaderText" CN="库存量" EN="Inventory"/>
+	<Control Name="Color" Property="HeaderText" CN="颜色" EN="color"/>
+	<Control Name="btnXFind" Property="Text" CN="   查找" EN="   search"/>
+	<Control Name="btnXSelectAll" Property="Text" CN="   全选" EN="   select all"/>
+    <Control Name="btnXUnSelectAll" Property="Text" CN="   反选" EN="   reverse selection"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="labelX1" Property="Text" CN="材料名称：" EN="name："/>
+	<Control Name="SelectOriginMat" Property="Text" CN="选择原材" EN="choose raw material"/>
+  </SelectOriginMat>
+  <SelectOriginMatForERP>
+    <Control Name="Select" Property="HeaderText" CN="选择" EN="select"/>
+    <Control Name="ID" Property="HeaderText" CN="序号" EN="serial number"/>
+	<Control Name="OriginMatName" Property="HeaderText" CN="材料名称" EN="name"/>
+	<Control Name="Length" Property="HeaderText" CN="长度" EN="length"/>
+	<Control Name="Width" Property="HeaderText" CN="宽度" EN="width"/>
+	<Control Name="Thickness" Property="HeaderText" CN="厚度" EN="thickness"/>
+    <Control Name="StockNumber" Property="HeaderText" CN="库存量" EN="Inventory"/>
+	<Control Name="Color" Property="HeaderText" CN="颜色" EN="color"/>
+	<Control Name="btnXFind" Property="Text" CN="   查找" EN="   search"/>
+	<Control Name="btnXSelectAll" Property="Text" CN="   全选" EN="   select all"/>
+    <Control Name="btnXUnSelectAll" Property="Text" CN="   反选" EN="   reverse selection"/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="labelX1" Property="Text" CN="材料名称：" EN="name："/>
+	<Control Name="SelectOriginMatForERP" Property="Text" CN="选择原材" EN="choose raw material"/>
+  </SelectOriginMatForERP>
+  <!--23-->
+   <SelectRemainMat>
+    <Control Name="Select" Property="HeaderText" CN="选择" EN="select"/>
+    <Control Name="ID" Property="HeaderText" CN="序号" EN="serial number"/>
+	<Control Name="OriginMatName" Property="HeaderText" CN="材料名称" EN="material name"/>
+	<Control Name="Length" Property="HeaderText" CN="余料长度" EN="length"/>
+	<Control Name="Column1" Property="HeaderText" CN="余料宽度" EN="width"/>
+	<Control Name="Thickness" Property="HeaderText" CN="余料厚度" EN="thickness"/>
+    <Control Name="StockNumber" Property="HeaderText" CN="余料数量" EN="quantity"/>
+	<Control Name="Color" Property="HeaderText" CN="余料颜色" EN="color"/>
+	<Control Name="labelX1" Property="Text" CN="原材名称：" EN="name："/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="btnXUnSelectAll" Property="Text" CN="   反选" EN="   reverse select"/>
+    <Control Name="btnXSelectAll" Property="Text" CN="   全选" EN="    select all"/>
+	<Control Name="btnXFind" Property="Text" CN="   查找" EN="  search"/>
+	<Control Name="SelectRemainMat" Property="Text" CN="选择余料" EN="choose rest material"/>
+  </SelectRemainMat>
+  <SelectRemainMatForERP>
+    <Control Name="Select" Property="HeaderText" CN="选择" EN="select"/>
+    <Control Name="ID" Property="HeaderText" CN="序号" EN="serial number"/>
+	<Control Name="OriginMatName" Property="HeaderText" CN="材料名称" EN="material name"/>
+	<Control Name="Length" Property="HeaderText" CN="余料长度" EN="length"/>
+	<Control Name="Column1" Property="HeaderText" CN="余料宽度" EN="width"/>
+	<Control Name="Thickness" Property="HeaderText" CN="余料厚度" EN="thickness"/>
+    <Control Name="StockNumber" Property="HeaderText" CN="余料数量" EN="quantity"/>
+	<Control Name="Color" Property="HeaderText" CN="余料颜色" EN="color"/>
+	<Control Name="labelX1" Property="Text" CN="原材名称：" EN="name："/>
+	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="btnXUnSelectAll" Property="Text" CN="   反选" EN="   reverse select"/>
+    <Control Name="btnXSelectAll" Property="Text" CN="   全选" EN="    select all"/>
+	<Control Name="btnXFind" Property="Text" CN="   查找" EN="  search"/>
+	<Control Name="SelectRemainMatForERP" Property="Text" CN="选择余料" EN="choose rest material"/>
+  </SelectRemainMatForERP>
+  <!--24-->
+  <FrmKnifeManage>
+    <Control Name="groupBox6" Property="Text" CN="刀号对应指令" EN="knife number correspondence"/>
+    <Control Name="btnDel" Property="Text" CN="删除" EN="delete"/>
+	<Control Name="btnEdit" Property="Text" CN="编辑" EN="edit"/>
+    <Control Name="btnAdd" Property="Text" CN="新增" EN="add"/>
+    <Control Name="label24" Property="Text" CN="结束代码：" EN="End code:"/>
+	<Control Name="label23" Property="Text" CN="开始代码：" EN="start code:"/>
+	<Control Name="TNo" Property="HeaderText" CN="刀号" EN="knife"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="     确定" EN="     Enter"/>
+	<Control Name="label1" Property="Text" CN="下刀速度：" EN="speed:"/>
+	<Control Name="FrmKnifeManage" Property="Text" CN="刀具管理" EN="tool management"/>
+  </FrmKnifeManage>
+  <!--25-->
+  <FrmModKnifeInfo>
+    <Control Name="grpProcessPara" Property="Text" CN="工艺参数" EN="process parameters"/>
+    <Control Name="lblAfterHandleStartCode" Property="Text" CN="开始代码" EN="start code"/>
+	<Control Name="lblAfterHandleEndCode" Property="Text" CN="结束代码" EN="end code"/>
+	<Control Name="lblCutTKnife" Property="Text" CN="刀具号" EN="tool number"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+    <Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="label1" Property="Text" CN="下刀速度" EN="cutting speed"/>
+	<Control Name="FrmModKnifeInfo" Property="Text" CN="修改后处理" EN="modified post processing"/>
+  </FrmModKnifeInfo>
+  <!--26-->
+  <FrmCutModelManage>
+    <Control Name="tabPageFurIno" Property="Text" CN="加工边线" EN="finishing line"/>
+    <Control Name="grpFurnitureFitInfo" Property="Text" CN="加工边信息" EN="machining side information"/>
+    <Control Name="label1" Property="Text" CN="单元格值" EN="cell value"/>
+    <Control Name="CutModelNo" Property="HeaderText" CN="造型编号" EN="cut model No."/>
+    <Control Name="EdgeCate" Property="HeaderText" CN="边型类别" EN="edge cate"/>
+    <Control Name="BeginHorLx" Property="HeaderText" CN="起点X坐标" EN="starting point Xaxis"/>
+    <Control Name="BeginVerLy" Property="HeaderText" CN="起点Y坐标" EN="starting point Yaxis"/>
+    <Control Name="EndVerLy" Property="HeaderText" CN="终点Y坐标" EN="ending point Yaxis"/>
+    <Control Name="ArcRLength" Property="HeaderText" CN="圆弧半径" EN="arc radius"/>
+    <Control Name="CutDeepness" Property="HeaderText" CN="加工深度" EN="machining depth"/>
+    <Control Name="Remark" Property="HeaderText" CN="备注" EN="remark"/>
+    <Control Name="CutEdgeNo" Property="HeaderText" CN="切割边编号" EN="cutting edge number"/>
+    <Control Name="grpPreViewCutModel" Property="Text" CN="铣型示意图" EN="milling sketch"/>
+    <Control Name="btnConfirm" Property="Text" CN="    预览" EN="    preview"/>
+    <Control Name="label3" Property="Text" CN="板件高/宽：" EN="board height / width:"/>
+    <Control Name="label2" Property="Text" CN="板件长：" EN="board length:"/>
+    <Control Name="tabPageProcessSet" Property="Text" CN="定义参数" EN="define parameters "/>
+    <Control Name="grpProcessParaList" Property="Text" CN="定义参数" EN="define parameters "/>
+    <Control Name="button3" Property="Text" CN="加工边线数据" EN="machining edge data"/>
+    <Control Name="button2" Property="Text" CN="定义参数数据" EN="define parameter data"/>
+    <Control Name="button1" Property="Text" CN="转移铣型数据" EN="transfer milling data"/>
+    <Control Name="ParaName" Property="HeaderText" CN="名称" EN="ParaName"/>
+    <Control Name="ParaValue" Property="HeaderText" CN="参数默认值" EN="ParaValue"/>
+    <Control Name="ParaExplain" Property="HeaderText" CN="说明" EN="ParaExplain"/>
+    <Control Name="grpCutModel" Property="Text" CN="铣型" EN="milling type"/>
+    <Control Name="columnHeader1" Property="Text" CN="名称" EN="name"/>
+    <Control Name="columnHeader2" Property="Text" CN="备注" EN="remark"/>
+    <Control Name="tsmiAddCutModel" Property="Text" CN="新增造型" EN="new styling "/>
+    <Control Name="tsmiEditCutModel" Property="Text" CN="编辑造型" EN="edit styling"/>
+    <Control Name="tsmiDelCutModel" Property="Text" CN="删除造型" EN="delete styling"/>
+    <Control Name="tsmiAddSameCutModel" Property="Text" CN="新增造型副本" EN="new styling copy"/>
+    <Control Name="FrmCutModelManage" Property="Text" CN="铣型管理" EN="milling management"/>
+  </FrmCutModelManage>
+   <!--27-->
+  <FrmModCutModel>
+    <Control Name="grpCutTKnife" Property="Text" CN="铣型" EN="milling type"/>
+    <Control Name="lblOrderNo" Property="Text" CN="顺序号" EN="sequence number "/>
+    <Control Name="lblCutTKnifeRemark" Property="Text" CN="备注" EN="remark"/>
+    <Control Name="lblCutModelName" Property="Text" CN="铣型名称" EN="milling type name"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+    <Control Name="btnXConfirm" Property="Text" CN="    确定" EN="   Enter"/>
+    <Control Name="FrmModCutModel" Property="Text" CN="铣型" EN="milling type"/>
+  </FrmModCutModel>
+   <!--28-->
+  <FrmOpnBatch>
+    <Control Name="grpBatchList" Property="Text" CN="批次列表" EN="batch list "/>
+    <Control Name="btnQuery" Property="Text" CN="查询" EN="query"/>
+    <Control Name="btnDelBatch" Property="Text" CN="删除" EN="delete"/>
+    <Control Name="btnOpenBatch" Property="Text" CN="打开" EN="open"/>
+    <Control Name="BatchId" Property="HeaderText" CN="批次Id" EN="batch Id"/>
+    <Control Name="BatchName" Property="HeaderText" CN="批次名称" EN="batch name"/>
+    <Control Name="BatchSaveTime" Property="HeaderText" CN="保存时间" EN="save time"/>
+    <Control Name="BatchRemark" Property="HeaderText" CN="备注" EN="remark"/>
+    <Control Name="FrmOpnBatch" Property="Text" CN="打开优化批次" EN="open optimized batch"/>
+  </FrmOpnBatch>
+   <!--29-->
+  <FrmSaveBatch>
+    <Control Name="grpOrderInfo" Property="Text" CN="批次信息" EN="batch information"/>
+    <Control Name="label2" Property="Text" CN="保存时间" EN="save time"/>
+    <Control Name="label1" Property="Text" CN="批次备注" EN="remark"/>
+    <Control Name="chkAutoMake" Property="Text" CN="自动生成" EN="auto"/>
+    <Control Name="label19" Property="Text" CN="批次编号" EN="batch No"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+    <Control Name="btnXConfirm" Property="Text" CN="     确定" EN="   Enter"/>
+    <Control Name="FrmSaveBatch" Property="Text" CN="保存优化批次" EN="save optimized batch"/>
+  </FrmSaveBatch>
+    <!--30-->
+  <PartsMatSizeCalc>
+    <Control Name="lblCalcText" Property="Text" CN="公式文本" EN="formula text"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+    <Control Name="btnXConfirm" Property="Text" CN="    确定" EN="   Enter"/>
+    <Control Name="tapInputCalc" Property="Text" CN="输入计算坐标公式" EN="enter a formula for calculating coordinates"/>
+    <Control Name="ConstantNum1" Property="HeaderText" CN="常数1" EN="Constant 1"/>
+    <Control Name="ConstantNum2" Property="HeaderText" CN="常数2" EN="Constant 2"/>
+    <Control Name="Operater" Property="HeaderText" CN="运算符" EN="operator"/>
+    <Control Name="ParaCate" Property="HeaderText" CN="参数1" EN="parameter 1"/>
+    <Control Name="ParaName" Property="HeaderText" CN="参数2" EN="parameter 2"/>
+    <Control Name="ParaValueCate" Property="HeaderText" CN="参数3" EN="Parameter 3"/>
+    <Control Name="dataGridViewTextBoxColumn1" Property="HeaderText" CN="参数4" EN="Parameter 4"/>
+    <Control Name="Column1" Property="HeaderText" CN="参数5" EN="Parameter 5"/>
+    <Control Name="PartsMatSizeCalc" Property="Text" CN="柜体部件尺寸计算公式配置" EN="formula calculation for dimension of cabinet parts"/>
+  </PartsMatSizeCalc>
+   <!--31-->
+  <FrmSearchBarCode>
+    <Control Name="lblBarCode" Property="Text" CN="条码号：" EN="Code NO.:"/>
+    <Control Name="btnFind" Property="Text" CN="   查找" EN="    Search"/>
+    <Control Name="btnXCancel" Property="Text" CN="    关闭" EN="    Close"/>
+    <Control Name="FrmSearchBarCode" Property="Text" CN="选择条码" EN="Search Code"/>
+  </FrmSearchBarCode>
+  <!--32-->
+  <FrmBulkImport>
+	<Control Name="grpImportInfo" Property="Text" CN="导入信息" EN="Info"/>
+	<Control Name="label19" Property="Text" CN="数量:" EN="Quantity:"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+    	<Control Name="btnXConfirm" Property="Text" CN="    确定" EN="   Enter"/>
+	<Control Name="FrmBulkImport" Property="Text" CN="批量导入" EN="Bulk Import"/>
+  </FrmBulkImport>
+  <FrmRegInfo>
+	<Control Name="grpInfo" Property="Text" CN="基本信息" EN="Basic Info"/>
+	<Control Name="lblTip1" Property="Text" CN="（以下信息请务必准确填写，防止加密狗丢失无法补办！）" EN="(Please fill the following information accurately!)"/>
+	<Control Name="lblSuoNum" Property="Text" CN="加密锁号：" EN="Key NO.:"/>
+    	<Control Name="lblSuoID" Property="Text" CN="加密锁ID：" EN="Key ID:"/>
+	<Control Name="lblCompanyName" Property="Text" CN="厂名：" EN="Factory Name:"/>
+	<Control Name="lblUserName" Property="Text" CN="姓名：" EN="Name:"/>
+	<Control Name="lblPhone" Property="Text" CN="手机号：" EN="Telephone NO.:"/>
+	<Control Name="lblAgent" Property="Text" CN="代理商名称：" EN="Agent Name:"/>
+	<Control Name="btnRegInfo" Property="Text" CN="生成注册信息" EN="Generate"/>
+	<Control Name="btnCopy" Property="Text" CN="复制" EN="Copy"/>
+	<Control Name="lblTip2" Property="Text" CN="请联系海迅软件销售商或海迅软件售后服务人员！" EN="Please contact your dealer or service personal."/>
+	<Control Name="grpReg" Property="Text" CN="注册信息" EN="Register information"/>
+	<Control Name="lblRegInfo" Property="Text" CN="注册信息：" EN="Information:"/>
+	<Control Name="FrmRegInfo" Property="Text" CN="用户注册" EN="Registration"/>
+  </FrmRegInfo>
+    <!--33-->
+  <FrmHandleKnifeManage>
+    <Control Name="grpKnifeInfo" Property="Text" CN="刀号对应指令" EN="knife number correspondence"/>
+    <Control Name="btnDel" Property="Text" CN="删除" EN="delete"/>
+	<Control Name="btnEdit" Property="Text" CN="编辑" EN="edit"/>
+    <Control Name="btnAdd" Property="Text" CN="新增" EN="add"/>
+    <Control Name="lblEndCode" Property="Text" CN="结束代码：" EN="end code:"/>
+	<Control Name="lblStartCode" Property="Text" CN="开始代码：" EN="start code:"/>
+	<Control Name="TNo" Property="HeaderText" CN="刀号" EN="knife"/>
+	<Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+	<Control Name="btnXConfirm" Property="Text" CN="     确定" EN="     Enter"/>
+	<Control Name="lblDownSpeed" Property="Text" CN="下刀速度：" EN="down speed:"/>
+	<Control Name="lblDoorNo" Property="Text" CN="门型编号:" EN="door number:"/>
+	<Control Name="FrmHandleKnifeManage" Property="Text" CN="免拉手刀具管理" EN="tool management"/>
+  </FrmHandleKnifeManage>
+  <!--34-->
+  <FrmHandleModKnifeInfo>
+    <Control Name="grpKnifeInfo" Property="Text" CN="刀具基本信息" EN="tool info"/>
+    <Control Name="lblStartCode" Property="Text" CN="开始代码" EN="start code"/>
+	<Control Name="lblEndCode" Property="Text" CN="结束代码" EN="end code"/>
+	<Control Name="lblCutTKnife" Property="Text" CN="刀具号" EN="tool number"/>
+    <Control Name="btnXCancel" Property="Text" CN="   取消" EN="   Cancel"/>
+    <Control Name="btnXConfirm" Property="Text" CN="    确定" EN="    Enter"/>
+	<Control Name="lblDownSpeed" Property="Text" CN="下刀速度" EN="down speed"/>
+	<Control Name="lblDoorNo" Property="Text" CN="门型编号" EN="door number"/>
+	<Control Name="lblDiameter" Property="Text" CN="直径" EN="diameter"/>
+	<Control Name="lblCutSpeed" Property="Text" CN="加工速度" EN="cut speed"/>
+	<Control Name="grpPic" Property="Text" CN="图片" EN="picture"/>
+	<Control Name="btnSelectPic" Property="Text" CN="选择图片" EN="select picture"/>
+	<Control Name="lblReserveDistance" Property="Text" CN="板外下刀预留距离" EN="reserve distance"/>
+	<Control Name="FrmHandleModKnifeInfo" Property="Text" CN="刀具信息维护" EN="tool management"/>
+  </FrmHandleModKnifeInfo>
+</LanguagePack>

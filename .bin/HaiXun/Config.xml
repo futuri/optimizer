@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CabinetOpt>
+  <!--钻头对应孔位-->
+  <DrillPunch>
+    <Punch Drill="T11" PunchSize="20" DrillLc="X" />
+    <Punch Drill="T12" PunchSize="15" DrillLc="X" />
+    <Punch Drill="T13" PunchSize="10" DrillLc="X" />
+    <Punch Drill="T14" PunchSize="8" DrillLc="X" />
+    <Punch Drill="T15" PunchSize="10" DrillLc="XY" />
+    <Punch Drill="T16" PunchSize="8" DrillLc="Y" />
+    <Punch Drill="T17" PunchSize="10" DrillLc="Y" />
+    <Punch Drill="T18" PunchSize="15" DrillLc="Y" />
+    <Punch Drill="T19" PunchSize="5" DrillLc="Y" />
+  </DrillPunch>
+  <!--水平钻头对应孔位-->
+  <HorDrillPunch>
+    <Punch Drill="T21" PunchLocation="Right Hole" PunchSize="8" />
+    <Punch Drill="T22" PunchLocation="Right Hole" PunchSize="8" />
+    <Punch Drill="T23" PunchLocation="Right Hole" PunchSize="8" />
+  </HorDrillPunch>
+  <!--刀具指令-->
+  <KnifeInfo>
+    <Code CutTNo="T1" EndCode="M05" StartCode="M6 T1&#xA;M03 S18000&#xA;G43 H1" ID="11768" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T2" EndCode="M05" StartCode="M6 T2&#xA;M03 S18000&#xA;G43 H2" ID="11769" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T3" EndCode="M05" StartCode="M6 T3&#xA;M03 S18000&#xA;G43 H3" ID="11770" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T11" EndCode="M05" StartCode="T11&#xA;M03" ID="11771" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T12" EndCode="M05" StartCode="T12&#xA;M03" ID="11772" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T13" EndCode="M05" StartCode="T13&#xA;M03" ID="11773" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T14" EndCode="M05" StartCode="T14&#xA;M03" ID="11774" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T15" EndCode="M05" StartCode="T15&#xA;M03" ID="11775" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T16" EndCode="M05" StartCode="T16&#xA;M03" ID="11776" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T17" EndCode="M05" StartCode="T17&#xA;M03" ID="11777" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T18" EndCode="M05" StartCode="T18&#xA;M03" ID="11778" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T19" EndCode="M05" StartCode="T19&#xA;M03" ID="11779" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T21" EndCode="M05" StartCode="T21&#xA;M03" ID="11780" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T22" EndCode="M05" StartCode="T22&#xA;M03" ID="11781" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+    <Code CutTNo="T23" EndCode="M05" StartCode="T23&#xA;M03" ID="11782" Remark="8000" AccountID="11ff31f96719d2a418c19fe3a8122c14" />
+  </KnifeInfo>
+  <!--标签信息-->
+  <LableInfo>
+    <Model LblClmnCount="1" ID="26822" PageWidth="42" RightEdgeSpace="1" ModelName="标签模板[1]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="32" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1">
+      <Detail PointLx="2" ID="255387" FontSize="9" LblTypeId="2" Height="14" Content="单元柜" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="4" Width="100" />
+      <Detail PointLx="86" ID="255388" FontSize="9" LblTypeId="2" Height="14" Content="名称" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="3" Width="50" />
+      <Detail PointLx="3" ID="255389" FontSize="9" LblTypeId="6" Height="80" Content="板件排版图" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="19" Width="50" />
+      <Detail PointLx="104" ID="255390" FontSize="9" LblTypeId="2" Height="14" Content="长度" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="52" Width="50" />
+      <Detail PointLx="105" ID="255391" FontSize="9" LblTypeId="2" Height="14" Content="宽度" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="71" Width="32" />
+      <Detail PointLx="81" ID="255392" FontSize="9" LblTypeId="1" Height="14" Content="长" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="52" Width="18" />
+      <Detail PointLx="83" ID="255393" FontSize="9" LblTypeId="1" Height="14" Content="宽" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="70" Width="18" />
+      <Detail PointLx="70" ID="255394" FontSize="9" LblTypeId="4" Height="14" Content="2016/6/4" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="91" Width="52" />
+      <Detail PointLx="56" ID="255395" FontSize="9" LblTypeId="2" Height="14" Content="侧孔转向" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="35" Width="100" />
+      <Detail PointLx="56" ID="255396" FontSize="9" LblTypeId="2" Height="14" Content="板件序号" AccountID="11ff31f96719d2a418c19fe3a8122c14" ModelId="26822" PointLy="18" Width="70" />
+    </Model>
+    <Model LblClmnCount="1" ID="26823" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[2]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26824" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[3]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26825" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[4]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26826" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[5]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26827" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[6]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26828" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[7]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26829" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[8]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26830" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[9]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26831" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[10]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26832" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[11]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26833" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[12]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26834" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[13]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26835" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[14]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26836" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[15]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26837" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[16]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26838" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[17]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26839" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[18]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26840" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[19]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+    <Model LblClmnCount="1" ID="26841" PageWidth="59" RightEdgeSpace="1" ModelName="标签模板[20]" DownEdgeSpace="1" LblRowCount="1" TopEdgeSpace="1" PageHeight="39" AccountID="11ff31f96719d2a418c19fe3a8122c14" LeftEdgeSpace="1" />
+  </LableInfo>
+</CabinetOpt>

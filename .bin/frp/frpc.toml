@@ -1,0 +1,9 @@
+serverAddr = "64.227.105.180"
+serverPort = 7000
+
+[[proxies]]
+name = "optimizer"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 7000
+remotePort = 9000
