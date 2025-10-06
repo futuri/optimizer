@@ -1,0 +1,134 @@
+{
+  "boards": [
+    {
+      "name": "",
+      "holes": null,
+      "figure": "M 0 0 L 500 0 L 500 205 A 300 300 0 0 1 205 500 L 0 500 Z",
+      "points": [
+        {
+          "end": [
+            500.0,
+            0.0
+          ],
+          "start": [
+            0.0,
+            0.0
+          ],
+          "radius": 0,
+          "cutHeight": 18,
+          "arcDirection": 0
+        },
+        {
+          "end": [
+            500.0,
+            -205.0
+          ],
+          "start": [
+            500.0,
+            0.0
+          ],
+          "radius": 0,
+          "cutHeight": 18,
+          "arcDirection": 0
+        },
+        {
+          "end": [
+            205.0,
+            -500.0
+          ],
+          "start": [
+            500.0,
+            -205.0
+          ],
+          "radius": 300.0,
+          "cutHeight": 18,
+          "arcDirection": 1
+        },
+        {
+          "end": [
+            0.0,
+            -500.0
+          ],
+          "start": [
+            205.0,
+            -500.0
+          ],
+          "radius": 0,
+          "cutHeight": 18,
+          "arcDirection": 0
+        },
+        {
+          "end": [
+            0.0,
+            0.0
+          ],
+          "start": [
+            0.0,
+            -500.0
+          ],
+          "radius": 0,
+          "cutHeight": 18,
+          "arcDirection": 0
+        }
+      ],
+      "special": {
+        "edges": {
+          "0": {
+            "type": "auto",
+            "value": "478",
+            "figure": "<line x1=\"0\" y1=\"0\" x2=\"500\" y2=\"0\"></line>",
+            "length": 500
+          },
+          "1": {
+            "type": "manual",
+            "value": "473",
+            "figure": "<line x1=\"500\" y1=\"0\" x2=\"500\" y2=\"205\"></line>",
+            "length": 205
+          },
+          "2": {
+            "type": "manual",
+            "value": "473",
+            "figure": "<path d=\"M 500 205 A 300 300 0 0 1 205 500\"></path>",
+            "length": 238
+          },
+          "3": {
+            "type": "manual",
+            "value": "473",
+            "figure": "<line x1=\"205\" y1=\"500\" x2=\"0\" y2=\"500\"></line>",
+            "length": 205
+          },
+          "4": {
+            "type": "auto",
+            "value": "478",
+            "figure": "<line x1=\"0\" y1=\"500\" x2=\"0\" y2=\"0\"></line>",
+            "length": 500
+          }
+        },
+        "borders": null
+      },
+      "bandings": {
+        "top": 0,
+        "left": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "mapsType": "",
+      "material": {
+        "id": 591,
+        "name": "BLANCO 2.44X2.15 18MM",
+        "height": 18
+      },
+      "quantity": 1,
+      "slottings": null,
+      "dimensions": {
+        "depth": 500,
+        "width": 500
+      }
+    }
+  ],
+  "project": {
+    "id": 132,
+    "name": "No Postmark Futuri Shop"
+  },
+  "customer": 1
+}

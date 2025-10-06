@@ -1,0 +1,18 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<soap:Body>
+		<GetAccountDataResponse xmlns="http://tempuri.org/">
+			<GetAccountDataResult>
+				<NewDataSet xmlns="">
+					<AccountInfo>
+						<id>2088</id>
+						<AccountID>08c760984a7799720b2f4e0efe006450</AccountID>
+						<Remarks>SAVEC</Remarks>
+						<AccountFlag>1</AccountFlag>
+						<Flag>1</Flag>
+						<ERPCorpID />
+					</AccountInfo>
+				</NewDataSet>
+			</GetAccountDataResult>
+		</GetAccountDataResponse>
+	</soap:Body>
+</soap:Envelope>

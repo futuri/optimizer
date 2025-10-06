@@ -1,0 +1,48 @@
+
+### Instalar pipusandoget-pip.py
+
+> Invoke-WebRequest -OutFile "C:\core\.bin\Python\get-pip.py" "https://bootstrap.pypa.io/get-pip.py"
+> C:\core\.bin\Python\python.exe "C:\core\.bin\Python\get-pip.py"
+
+> descomentar: python311._pth el import
+
+### Crear entorno virtual
+> C:\core\.bin\Python\Scripts\pip.exe
+> C:\core\.bin\Python\python.exe -m pip install virtualenv
+> C:\core\.bin\Python\python.exe -m virtualenv .venv
+> .\.venv\Scripts\activate
+
+
+### Para desarrollo habilitar el puerto 7000
+New-NetFirewallRule -DisplayName "Django 7000" -Direction Inbound -Protocol TCP -LocalPort 7000 -Action Allow
+
+
+### Dependencias
+- Alternativa a redis: https://github.com/tporadowski/redis
+
+# para odbc
+https://www.microsoft.com/en-us/download/details.aspx?id=54920
+
+
+### PIP
+C:\core\.venv\Scripts\pip.exe install -r .\requirements.txt
+
+
+### Celery
+- celery ya no es compatible con windows, alternativas:
+- celery -A core worker --loglevel=info --pool=threads --concurrency=4
+- celery --app=app.app worker --pool=gevent --concurrency=8
+- celery --app=app.app worker --pool=solo
+
+#### Ejecucion 
+> C:\core\.venv\Scripts\python.exe .\manage.py runserver 0.0.0.0:7000
+> C:\core\.venv\Scripts\python.exe -m celery -A core worker --loglevel=info --pool=threads --concurrency=1
+
+- Ejecutar baropt
+> celery -A core worker --loglevel=info --pool=threads --concurrency=4 --queues=default
+- Ejecutar monitor para cerrar alerts
+
+cd C:\core
+C:\core\.venv\Scripts\python.exe ./manage.py runserver 0.0.0.0:7000
+C:\core\.venv\Scripts\python.exe ./commands/dialog.py
+C:\core\.venv\Scripts\python.exe celery -A core worker --loglevel=info --pool=threads --concurrency=4 --queues=default

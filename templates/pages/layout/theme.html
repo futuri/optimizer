@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html dir="ltr" mozdisallowselectionprint>
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta name="google" content="notranslate">
+    <title>{% block title %}Visor PDF{% endblock %}</title>
+    <link rel="resource" type="application/l10n" href="/static/pdf.js/locale/locale.json">
+    <script src="/static/pdf.js/build/pdf.mjs?v=0.0.1" type="module"></script>
+    <link rel="stylesheet" href="/static/pdf.js/viewer.css?v=0.0.1">
+    <script src="/static/pdf.js/viewer.mjs?v=0.0.1" type="module"></script>
+</head>
+<body tabindex="0">
+    {% block content %}{% endblock %}
+</body>
+</html>

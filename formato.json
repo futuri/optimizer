@@ -1,0 +1,457 @@
+{
+  "project": 29,
+  "customer": 1,
+  "boards": [
+    {
+      "material": {
+        "id": 591,
+        "name": "BLANCO 2.44X2.15 18MM",
+        "height": 18
+      },
+      "quantity": 1,
+      "dimensions": {
+        "depth": 500,
+        "width": 200
+      },
+      "mapsType": "",
+      "bandings": {
+        "top": 1,
+        "bottom": 2,
+        "right": 1,
+        "left": 2
+      },
+      "name": "",
+      "points": [
+        {
+          "start": [
+            0.0,
+            -0.0
+          ],
+          "end": [
+            500.0,
+            -0.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            500.0,
+            -0.0
+          ],
+          "end": [
+            500.0,
+            -60.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            500.0,
+            -60.0
+          ],
+          "end": [
+            205.0,
+            -200.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            205.0,
+            -200.0
+          ],
+          "end": [
+            0.0,
+            -200.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            0.0,
+            -200.0
+          ],
+          "end": [
+            0.0,
+            -0.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        }
+      ],
+      "holes": None,
+      "slottings": None,
+      "special": {
+        "borders": {
+          "0": {
+            "value": "960",
+            "type": "manual",
+            "length": 500,
+            "thickness": "1"
+          },
+          "1": {
+            "value": "1241",
+            "type": "manual",
+            "length": 500,
+            "thickness": "2"
+          },
+          "2": {
+            "value": "960",
+            "type": "manual",
+            "length": 200,
+            "thickness": "1"
+          },
+          "3": {
+            "value": "1241",
+            "type": "manual",
+            "length": 200,
+            "thickness": "2"
+          }
+        },
+        "edges": {
+          "0": {
+            "value": "401",
+            "type": "auto",
+            "length": 500
+          },
+          "1": {
+            "value": "397",
+            "type": "auto",
+            "length": 60
+          },
+          "2": {
+            "value": "397",
+            "type": "manual",
+            "length": 327
+          },
+          "3": {
+            "value": "397",
+            "type": "auto",
+            "length": 205
+          },
+          "4": {
+            "value": "401",
+            "length": 200
+          }
+        }
+      }
+    },
+    {
+      "material": {
+        "id": 591,
+        "name": "BLANCO 2.44X2.15 18MM",
+        "height": 18
+      },
+      "quantity": 1,
+      "dimensions": {
+        "depth": 500,
+        "width": 250
+      },
+      "mapsType": "",
+      "bandings": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "name": "",
+      "points": [
+        {
+          "start": [
+            0.0,
+            -0.0
+          ],
+          "end": [
+            500.0,
+            -0.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            500.0,
+            -0.0
+          ],
+          "end": [
+            500.0,
+            -60.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            500.0,
+            -60.0
+          ],
+          "end": [
+            205.0,
+            -250.0
+          ],
+          "arcDirection": 1,
+          "radius": 500.0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            205.0,
+            -250.0
+          ],
+          "end": [
+            0.0,
+            -250.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            0.0,
+            -250.0
+          ],
+          "end": [
+            0.0,
+            -0.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        }
+      ],
+      "holes": None,
+      "slottings": None,
+      "special": {
+        "borders": None,
+        "edges": {
+          "0": {
+            "value": "407",
+            "type": "auto",
+            "length": 500
+          },
+          "1": {
+            "value": "409",
+            "type": "manual",
+            "length": 60
+          },
+          "2": {
+            "value": "409",
+            "type": "manual",
+            "length": 382
+          },
+          "3": {
+            "value": "409",
+            "type": "manual",
+            "length": 205
+          },
+          "4": {
+            "value": "407",
+            "type": "auto",
+            "length": 250
+          }
+        }
+      }
+    },
+    {
+      "material": {
+        "id": 591,
+        "name": "BLANCO 2.44X2.15 18MM",
+        "height": 18
+      },
+      "quantity": 1,
+      "dimensions": {
+        "depth": 600,
+        "width": 350
+      },
+      "mapsType": "",
+      "bandings": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "name": "",
+      "points": [
+        {
+          "start": [
+            0.0,
+            -0.0
+          ],
+          "end": [
+            205.0,
+            -0.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            205.0,
+            -0.0
+          ],
+          "end": [
+            205.0,
+            -290.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            205.0,
+            -290.0
+          ],
+          "end": [
+            600.0,
+            -290.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            600.0,
+            -290.0
+          ],
+          "end": [
+            600.0,
+            -350.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            600.0,
+            -350.0
+          ],
+          "end": [
+            0.0,
+            -350.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        },
+        {
+          "start": [
+            0.0,
+            -350.0
+          ],
+          "end": [
+            0.0,
+            -0.0
+          ],
+          "arcDirection": 0,
+          "radius": 0,
+          "cutHeight": 18
+        }
+      ],
+      "holes": None,
+      "slottings": None,
+      "special": {
+        "borders": None,
+        "edges": {
+          "0": {
+            "value": "0",
+            "type": "auto",
+            "length": 205
+          },
+          "1": {
+            "value": "397",
+            "type": "manual",
+            "length": 290
+          },
+          "2": {
+            "value": "397",
+            "type": "manual",
+            "length": 395
+          },
+          "3": {
+            "value": "0",
+            "type": "auto",
+            "length": 60
+          },
+          "4": {
+            "value": "0",
+            "type": "auto",
+            "length": 600
+          },
+          "5": {
+            "value": "0",
+            "type": "auto",
+            "length": 350
+          }
+        }
+      }
+    },
+    {
+      "material": {
+        "id": 591,
+        "name": "BLANCO 2.44X2.15 18MM",
+        "height": 18
+      },
+      "quantity": 1,
+      "dimensions": {
+        "depth": 700,
+        "width": 700
+      },
+      "mapsType": "",
+      "bandings": {
+        "top": 3,
+        "bottom": 3,
+        "right": 3,
+        "left": 3
+      },
+      "name": "",
+      "points": [],
+      "holes": None,
+      "slottings": None,
+      "special": {
+        "borders": {
+          "0": {
+            "value": "473",
+            "type": "manual",
+            "length": 700,
+            "thickness": "3"
+          },
+          "1": {
+            "value": "473",
+            "type": "manual",
+            "length": 700,
+            "thickness": "3"
+          },
+          "2": {
+            "value": "473",
+            "type": "manual",
+            "length": 700,
+            "thickness": "3"
+          },
+          "3": {
+            "value": "473",
+            "type": "manual",
+            "length": 700,
+            "thickness": "3"
+          }
+        },
+        "edges": None
+      }
+    }
+  ]
+}

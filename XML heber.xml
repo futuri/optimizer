@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Order orderID="2025060006" orderName="" productNumber="01" dealerName="" createName=""
+  dealerAddress="" dealerPhone="" orderMakeDate="" targetDeliveryDate="" customerName=""
+  customerCompany="" customerPhone="" customerAddress="">
+  <Plates mapsName="" mapsType="" plate_Remarks="test2">
+    <Plate plateNumber="0" CabinetName="Cabinet-4-1" plateNickName="Chaflan" width="602" depth="452" height="18" mapsType="" plateFlag="0" materialName="" materialColor="blanco" texTureName="">
+      <Bandings>
+        <Banding bandingBack="1" bandingRight="1" bandingFront="1" bandingLeft="1" />
+      </Bandings>
+      <Holes />
+      <Points>
+        <Point startPoint="(0,0,18)" endPoint="(600,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,0,18)" endPoint="(600,-200,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,-200,18)" endPoint="(300,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(300,-450,18)" endPoint="(0,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(0,-450,18)" endPoint="(0,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+      </Points>
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="1" CabinetName="Cabinet-4-1" plateNickName="Radio simple" width="602" depth="452" height="18" mapsType="有纹理" plateFlag="0" materialName="" materialColor="blanco" texTureName="">
+      <Bandings>
+        <Banding bandingBack="1" bandingRight="1" bandingFront="1" bandingLeft="1" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points>
+        <Point startPoint="(0,0,18)" endPoint="(600,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,0,18)" endPoint="(600,-250,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,-250,18)" endPoint="(300,-450,18)" center="(0,0,0)" radius="300"
+          arcDirection="1" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(300,-450,18)" endPoint="(0,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(0,-450,18)" endPoint="(0,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+      </Points>
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="2" CabinetName="Cabinet-4-1" plateNickName="Radio doble" width="602"
+      depth="452" height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName=""
+      mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="1" bandingRight="1" bandingFront="1" bandingLeft="1" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points>
+        <Point startPoint="(0,0,18)" endPoint="(600,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,0,18)" endPoint="(600,-150,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,-150,18)" endPoint="(400,-450,18)" center="(0,0,0)" radius="300"
+          arcDirection="1" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(400,-450,18)" endPoint="(300,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(300,-450,18)" endPoint="(0,-250,18)" center="(0,0,0)" radius="300"
+          arcDirection="1" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(0,-250,18)" endPoint="(0,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+      </Points>
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="3" CabinetName="Cabinet-4-1" plateNickName="Circunferencia" width="602"
+      depth="452" height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName=""
+      mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="1" bandingRight="1" bandingFront="1" bandingLeft="1" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points>
+        <Point startPoint="(0,-225,18)" endPoint="(225,0,18)" center="(0,0,0)" radius="225"
+          arcDirection="1" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(225,0,18)" endPoint="(450,-225,18)" center="(0,0,0)" radius="225"
+          arcDirection="1" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(450,-225,18)" endPoint="(225,-450,18)" center="(0,0,0)" radius="225"
+          arcDirection="1" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(225,-450,18)" endPoint="(0,-225,18)" center="(0,0,0)" radius="225"
+          arcDirection="1" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+      </Points>
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="4" CabinetName="Cabinet-4-1" plateNickName="Bota" width="602" depth="452"
+      height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName="" mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="1" bandingRight="1" bandingFront="1" bandingLeft="1" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points>
+        <Point startPoint="(0,0,18)" endPoint="(600,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,0,18)" endPoint="(600,-200,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,-200,18)" endPoint="(300,-200,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(300,-200,18)" endPoint="(300,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(300,-450,18)" endPoint="(0,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(0,-450,18)" endPoint="(0,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+      </Points>
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="6" CabinetName="Cabinet-4-1" plateNickName="Jalador" width="602" depth="452"
+      height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName="" mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="1" bandingRight="1" bandingFront="1" bandingLeft="1" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points>
+        <Point startPoint="(0,0,18)" endPoint="(225,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(225,0,18)" endPoint="(255,-30,18)" center="(0,0,0)" radius="30"
+          arcDirection="2" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(255,-30,18)" endPoint="(345,-30,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(345,-30,18)" endPoint="(375,0,18)" center="(0,0,0)" radius="30"
+          arcDirection="2" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(375,0,18)" endPoint="(600,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,0,18)" endPoint="(600,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(600,-450,18)" endPoint="(0,-450,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+        <Point startPoint="(0,-450,18)" endPoint="(0,0,18)" center="(0,0,0)" radius="0"
+          arcDirection="0" millingIndex="0" cutHeight="18" isLagestEdge="1" cutPositionSide="正面" />
+      </Points>
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="7" CabinetName="Cabinet-4-1" plateNickName="L side plate" width="482.02"
+      depth="500.02" height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName=""
+      mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="0.01" bandingRight="0.01" bandingFront="0.01" bandingLeft="0.01" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points />
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="8" CabinetName="Cabinet-4-1" plateNickName="R side plate" width="482.02"
+      depth="500.02" height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName=""
+      mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="0.01" bandingRight="0.01" bandingFront="0.01" bandingLeft="0.01" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points />
+      <Slottings>
+        <Slotting positionSide="1" slottingStartX="241" slottingStartY="-100" slottingStartZ="0.000"
+          slottingEndX="241" slottingEndY="-400" slottingEndZ="0.000" slottingWidth="282"
+          slottingDepth="6" slottingFlag="2" />
+      </Slottings>
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="9" CabinetName="Cabinet-4-1"
+      plateNickName="Thick back plate-4hole-backwards" width="482.02" depth="464.02" height="18"
+      plateFlag="0" materialName="" materialColor="blanco" texTureName="" mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="0.01" bandingRight="0.01" bandingFront="0.01" bandingLeft="0.01" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points />
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="10" CabinetName="Cabinet-4-1" plateNickName="Bottom plate" width="464.02"
+      depth="482.02" height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName=""
+      mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="0.01" bandingRight="0.01" bandingFront="0.01" bandingLeft="0.01" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points />
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="11" CabinetName="Cabinet-4-1" plateNickName="F skirt plate" width="464.02"
+      depth="80.02" height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName=""
+      mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="0.01" bandingRight="0.01" bandingFront="0.01" bandingLeft="0.01" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points />
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="12" CabinetName="Cabinet-4-1" plateNickName="Cross plate-3 in 1"
+      width="464.02" depth="482.02" height="18" plateFlag="0" materialName="" materialColor="blanco"
+      texTureName="" mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="0.01" bandingRight="0.01" bandingFront="0.01" bandingLeft="0.01" />
+      </Bandings>
+      <Holes>
+      </Holes>
+      <Points />
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+    <Plate plateNumber="13" CabinetName="Cabinet-4-1" plateNickName="Drawer bottom" width="412"
+      depth="390" height="18" plateFlag="0" materialName="" materialColor="blanco" texTureName=""
+      mapsType="有纹理">
+      <Bandings>
+        <Banding bandingBack="0" bandingRight="0" bandingFront="0" bandingLeft="0" />
+      </Bandings>
+      <Holes />
+      <Points />
+      <Slottings />
+      <YXJSlottings />
+      <H_Slottings />
+      <LMN_Slottings />
+      <Grooves />
+    </Plate>
+  </Plates>
+</Order>

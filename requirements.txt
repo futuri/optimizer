@@ -1,0 +1,17 @@
+Django==4.0.3
+Pillow
+djangorestframework
+environs
+mysqlclient==2.1.1
+psycopg2-binary
+requests
+channels[daphne]
+redis
+celery
+django_celery_results
+pdfplumber
+pyodbc
+pyautogui
+pywinauto
+channels-redis
+PyPDF2
