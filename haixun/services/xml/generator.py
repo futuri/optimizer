@@ -28,8 +28,8 @@ class XMLGenerator:
             # 👇 por eso aqui lo invertimos
             width, depth = size
 
-            d = depth# + bb + br
-            w = width# + bf + bl
+            d = depth + bb + br
+            w = width + bf + bl
 
             for _ in range(int(qty)):
                 plates.append(
@@ -37,8 +37,8 @@ class XMLGenerator:
                         plateNumber=f"{counter:03}",
                         CabinetName=attrs.get('CabinetName',''),
                         plateNickName=plateNickName,
-                        width=w,
-                        depth=d,
+                        width=round(w, 1),
+                        depth=round(d, 1),
                         materialName=name,
                         materialColor=idm,
                         height=height,
