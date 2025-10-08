@@ -28,8 +28,8 @@ class XMLGenerator:
             # 👇 por eso aqui lo invertimos
             width, depth = size
 
-            d = depth + bb + br
-            w = width + bf + bl
+            d = depth# + bb + br
+            w = width# + bf + bl
 
             for _ in range(int(qty)):
                 plates.append(
