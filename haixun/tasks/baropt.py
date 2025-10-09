@@ -48,6 +48,32 @@ class BarOpt:
             shutil.rmtree(desktop_folder)
             print(f"Eliminada carpeta temporal: {desktop_folder}")
 
+    def move_bmp_files(project_id):
+        """
+        Mueve archivos .bmp desde la carpeta files/ hacia la carpeta AutoStickLabel/
+
+        Args:
+            project_id (int): ID del proyecto
+        """
+        project_folder = fr"C:\core\static\projects\{project_id}\files"
+        autostick_folder = fr"C:\core\static\projects\{project_id}\files\AutoStickLabel"
+
+        # Crear carpeta AutoStickLabel si no existe
+        os.makedirs(autostick_folder, exist_ok=True)
+
+        # Buscar y mover todos los archivos .bmp desde files/ hacia AutoStickLabel/
+        bmp_files_moved = 0
+        for item in os.listdir(project_folder):
+            if item.lower().endswith('.bmp') and os.path.isfile(os.path.join(project_folder, item)):
+                src_path = os.path.join(project_folder, item)
+                dst_path = os.path.join(autostick_folder, item)
+
+                shutil.move(src_path, dst_path)
+                print(f"Movido archivo BMP: {item} -> AutoStickLabel/")
+                bmp_files_moved += 1
+
+        print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
+
     @shared_task(name="haixun.baropt.optimize", queue="default")
     def optimize(optimization_id, project_id):
         redis = Redis()
@@ -237,7 +263,7 @@ class BarOpt:
                 emit_progress(80)
 
             with redis.lock("LOCK", blocking=True, timeout=60):
-                # GENERAR DXF
+                # GENERAR LABELS
                 tsmiBtnMakeBarCode = toolstrip.child_window(title_re="barcode Label")
                 tsmiBtnMakeBarCode.click_input()
 
@@ -259,10 +285,13 @@ class BarOpt:
                 time.sleep(0.5)
                 frmBarLable_dlg.close()
 
+                # Mover archivos generales primero
                 BarOpt.move(project_id)
 
+                # Luego mover específicamente los archivos BMP de AutoStickLabel
+                BarOpt.move_bmp_files(project_id)
+
                 emit_progress(90)
-                
 
 
             with redis.lock("LOCK", blocking=True, timeout=60):
