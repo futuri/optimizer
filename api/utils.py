@@ -105,9 +105,9 @@ def json_to_lines(data: dict) -> list:
         bandings = board.get("bandings", {})
         bandings_tuple = (
             bandings.get("top", 0),
-            bandings.get("right", 0),
             bandings.get("bottom", 0),
-            bandings.get("left", 0)
+            bandings.get("left", 0),
+            bandings.get("right", 0),
         )
 
         name = board.get("name", "")
