@@ -54,7 +54,7 @@ class XMLGenerator:
                 counter += 1
 
         obj = Plates(
-            plate_Remarks=attrs.get('plate_Remarks',''),
+            plate_Remarks=attrs.get('orderName',''),
             plates=plates
         )
         order = Order(**attrs, plates=obj)
