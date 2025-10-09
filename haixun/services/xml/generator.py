@@ -21,8 +21,11 @@ class XMLGenerator:
         counter = 0
         for idx, line in enumerate(lines):
             material, qty, size, mapsType, bandings, plateNickName, points, holes, slottings = line
-            idm, name, height = material 
-            bb, br, bf, bl = bandings
+            idm, name, height = material
+
+
+            bf, bb, bl, br = bandings
+
             #bandingBack="0.4" bandingRight="3" bandingFront="0" bandingLeft="0"
 
             # Hay una situacion con haixun, el xml se crea correctamente con width y su medida como tal de forma correcta
@@ -30,8 +33,16 @@ class XMLGenerator:
             # 👇 por eso aqui lo invertimos
             width, depth = size
 
-            d = depth + bb + br
-            w = width + bf + bl
+            #print("\n\n")
+            #print(f"Bandings: {bandings}")
+            #print(f"Width: {width} - Depth: {depth}")
+            #print(f"Banding Back: {bb} - Banding Right: {br} - Banding Front: {bf} - Banding Left: {bl}")
+
+            w = width + br + bl
+            d = depth + bb + bf
+
+            #print(f"Width: {w} - Depth: {d}")
+            #print("\n\n")
 
             for _ in range(int(qty)):
                 plates.append(
