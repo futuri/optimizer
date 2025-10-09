@@ -23,6 +23,8 @@ class XMLGenerator:
             material, qty, size, mapsType, bandings, plateNickName, points, holes, slottings = line
             idm, name, height = material 
             bb, br, bf, bl = bandings
+            #bandingBack="0.4" bandingRight="3" bandingFront="0" bandingLeft="0"
+
             # Hay una situacion con haixun, el xml se crea correctamente con width y su medida como tal de forma correcta
             # al igual que depth, pero al leerlo e interpretarlo, lo lee al reves (cuando carga en el software)
             # 👇 por eso aqui lo invertimos
