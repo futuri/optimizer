@@ -46,3 +46,8 @@ cd C:\core
 C:\core\.venv\Scripts\python.exe ./manage.py runserver 0.0.0.0:7000
 C:\core\.venv\Scripts\python.exe ./commands/dialog.py
 C:\core\.venv\Scripts\python.exe celery -A core worker --loglevel=info --pool=threads --concurrency=4 --queues=default
+
+
+
+### USO DE GIT
+C:\core\.bin\git\bin\git.exe pull origin master
