@@ -43,7 +43,8 @@ class OptimizeView(View):
             'orderName': slugify(project.get("name", ""))[:5],
             'productNumber': str(project_id)[:5],
             'dealerName': 'SAVEC',
-            'customerName': customer
+            'customerName': customer,
+            'plate_Remarks': project.get("name", "")[:10],
         }
 
         optimization = OptimizationModel.objects.create(
