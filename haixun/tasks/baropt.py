@@ -74,6 +74,30 @@ class BarOpt:
 
         print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
 
+    def clean_desktop():
+        """
+        Elimina todas las carpetas del escritorio de Windows sin excepción
+        El escritorio debe mantenerse limpio en ambiente controlado
+        """
+        desktop_path = r"C:\Users\SAVEC\Desktop"
+
+        try:
+            if os.path.exists(desktop_path):
+                for item in os.listdir(desktop_path):
+                    item_path = os.path.join(desktop_path, item)
+
+                    # Solo eliminar carpetas, no archivos
+                    if os.path.isdir(item_path):
+                        try:
+                            shutil.rmtree(item_path)
+                            print(f"Eliminada carpeta del escritorio: {item}")
+                        except Exception as e:
+                            print(f"Error eliminando carpeta {item}: {str(e)}")
+
+                print("Limpieza del escritorio completada")
+        except Exception as e:
+            print(f"Error durante limpieza del escritorio: {str(e)}")
+
     @shared_task(name="haixun.baropt.optimize", queue="default")
     def optimize(optimization_id, project_id):
         redis = Redis()
@@ -332,5 +356,9 @@ class BarOpt:
             print(f"-> Error: {e}")
             optimization.mark_failed(notes=str(e))
             emit_error()
+
+            # Limpiar todas las carpetas del escritorio cuando hay error
+            BarOpt.clean_desktop()
+
         finally:
             win32.kill()
