@@ -54,3 +54,5 @@ C:\core\.bin\git\bin\git.exe pull origin master
 
 ### OBtener productos
 C:\core>C:\core\.venv\Scripts\python.exe .\manage.py productos
+
+C:\core\.venv\Scripts\pip.exe install pillow

@@ -10,6 +10,9 @@ from django.http import Http404
 from django.views.static import serve
 import os
 from haixun.utils.edges import EdgesUtil
+from django.http import FileResponse
+from PIL import ImageGrab
+import io
 
 @method_decorator(csrf_exempt, name='dispatch')
 class ProjectView(View):
@@ -72,3 +75,15 @@ def ZipView(request, id):
     document_root = os.path.join(settings.STATIC_ROOT, 'projects')
     path = f'{id}/{id}.zip'
     return serve(request, path, document_root=document_root)
+
+def ScreenshotView(request, id):
+    #pip install pillow
+    img = ImageGrab.grab()
+
+    # Convierte a bytes en memoria
+    buffer = io.BytesIO()
+    img.save(buffer, format="PNG")
+    buffer.seek(0)
+
+    # Devuelve imagen directa
+    return FileResponse(buffer, content_type="image/png")
