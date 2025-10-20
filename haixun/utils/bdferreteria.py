@@ -356,7 +356,7 @@ class BDFerreteria():
 
             file = []
             file.append(f"https://optimizer.savec.pe/api/project/{project_id}.pdf")
-            file.append(f"https://optimizer.savec.pe/api/project/{project_id}_edges.pdf")
+            #file.append(f"https://optimizer.savec.pe/api/project/{project_id}_edges.pdf")
             file.append(f"https://optimizer.savec.pe/api/project/{project_id}.xml")
             file.append(f"https://optimizer.savec.pe/api/project/{project_id}.zip")
             pedido.archivo = ",".join(file)

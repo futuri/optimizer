@@ -51,3 +51,6 @@ C:\core\.venv\Scripts\python.exe celery -A core worker --loglevel=info --pool=th
 
 ### USO DE GIT
 C:\core\.bin\git\bin\git.exe pull origin master
+
+### OBtener productos
+C:\core>C:\core\.venv\Scripts\python.exe .\manage.py productos

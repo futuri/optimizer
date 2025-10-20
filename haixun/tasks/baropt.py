@@ -314,11 +314,11 @@ class BarOpt:
             time.sleep(1)
             pedido = BDFerreteria.pedido(project_id=project_id, optimization=optimization)
 
-            print(f"Pedido: ", pedido)
-            emit_progress(98)
+            #print(f"Pedido: ", pedido)
+            #emit_progress(98)
 
             # Generar PDF de edges
-            EdgesUtil.pdf(optimization=optimization)
+            #EdgesUtil.pdf(optimization=optimization)
             emit_progress(99)
 
             if pedido.get("status") == "success":
