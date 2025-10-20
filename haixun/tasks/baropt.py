@@ -22,19 +22,19 @@ class BarOpt:
     def move(project_id, prefix=""):
         """
         Mueve archivos desde el escritorio a la carpeta del proyecto
-        
+
         Args:
             project_id (int): ID del proyecto
         """
-        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}{project_id}"
+        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
         project_folder = fr"C:\core\static\projects\{project_id}\files"
-        
+
         # Crear carpeta de destino si no existe
         os.makedirs(project_folder, exist_ok=True)
-        
+
         # Esperar a que se generen los archivos
         time.sleep(2)
-        
+
         # Mover todo el contenido de la carpeta del escritorio a la carpeta del proyecto
         if os.path.exists(desktop_folder):
             # Mover todo el contenido (archivos y carpetas) de una vez
@@ -282,7 +282,7 @@ class BarOpt:
                 gcode_folder_dlg.wait('visible', timeout=30)
                 gcode_folder_dlg.set_focus()
                 gcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                gcode_folder_dlg.type_keys(fr"{project_id}gcode{{ENTER}}")
+                gcode_folder_dlg.type_keys(fr"gcode_{project_id}{{ENTER}}")
                 time.sleep(0.5)  # Esperar un momento
                 gcode_folder_dlg.child_window(title="Aceptar").click_input()
 
@@ -306,7 +306,7 @@ class BarOpt:
                 barcode_folder_dlg.wait('visible', timeout=30)
                 barcode_folder_dlg.set_focus()
                 barcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                barcode_folder_dlg.type_keys(fr"{project_id}label{{ENTER}}")
+                barcode_folder_dlg.type_keys(fr"label_{project_id}{{ENTER}}")
                 barcode_folder_dlg.child_window(title="Aceptar").click_input()
 
                 time.sleep(0.5)
@@ -330,7 +330,7 @@ class BarOpt:
                 dxf_folder_dlg.wait('visible', timeout=30)
                 dxf_folder_dlg.set_focus()
                 dxf_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                dxf_folder_dlg.type_keys(fr"{project_id}dxf{{ENTER}}")
+                dxf_folder_dlg.type_keys(fr"dxf_{project_id}{{ENTER}}")
                 time.sleep(0.5)  # Esperar un momento para que se cree la carpeta
                 dxf_folder_dlg.child_window(title="Aceptar").click_input()
 
