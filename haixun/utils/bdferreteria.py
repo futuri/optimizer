@@ -22,6 +22,7 @@ class BDFerreteria():
         CLIENTE_WEB = 32
         HORA_VALIDEZ = '08:00:00'
         HORA_VALIDEZ_INT = 8
+        ESTABLECIMIENTO_PRINCIPAL = 1
 
         TABLERO = 26 #categoria
         TAPACANTO = 2 #subcategoria
@@ -69,6 +70,7 @@ class BDFerreteria():
             pedido = PedidoModel.objects.using('ferretero').create(
                 iduser=VENDEDOR_WEB,
                 idcliente=CLIENTE_WEB,
+                idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                 proyecto=f"#{project_id}",
                 femision=datetime.now().strftime("%Y-%m-%d"),
                 cliente=cliente.nombres.upper(),
@@ -124,6 +126,7 @@ class BDFerreteria():
                     done = PedidoDetalleModel.objects.using('ferretero').create(
                         idpedido=pedido.id,
                         idproducto=producto.id,
+                        idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                         factor=1,
                         estado=0, #lo usaremos para deshabilitar la modificacion de cantidad
                         descripcion=producto.descripcion + "[#" + str(identifier) +"]",
@@ -146,6 +149,7 @@ class BDFerreteria():
                     done = PedidoDetalleModel.objects.using('ferretero').create(
                         idpedido=pedido.id,
                         idproducto=corte.id,
+                        idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                         factor=corte.factor,
                         estado=1,
                         descripcion=corte.descripcion + "[#" + str(identifier) + "]",
@@ -220,6 +224,7 @@ class BDFerreteria():
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
                     idproducto=canto.id,
+                    idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                     factor=canto.factor,
                     estado=1,
                     descripcion=canto.descripcion + "[#" + str(material_id) + "]",
@@ -241,6 +246,7 @@ class BDFerreteria():
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
                     idproducto=instalacion.id,
+                    idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                     factor=instalacion.factor,
                     estado=0,
                     descripcion=instalacion.descripcion,
@@ -317,6 +323,7 @@ class BDFerreteria():
                         idpedido=pedido.id,
                         idproducto=servicio_id,
                         defaults={
+                            'idestablecimiento': ESTABLECIMIENTO_PRINCIPAL,
                             'factor': factor,
                             'descripcion': titulo + " [#" + str(color) + "]",
                             'unidad': umedidav,
