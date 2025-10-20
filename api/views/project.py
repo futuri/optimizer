@@ -76,7 +76,7 @@ def ZipView(request, id):
     path = f'{id}/{id}.zip'
     return serve(request, path, document_root=document_root)
 
-def ScreenshotView(request, id):
+def ScreenshotView(request):
     #pip install pillow
     img = ImageGrab.grab()
 
