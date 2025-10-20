@@ -19,14 +19,14 @@ from haixun.utils.edges import EdgesUtil
 
 class BarOpt:
 
-    def move(project_id):
+    def move(project_id, prefix=""):
         """
         Mueve archivos desde el escritorio a la carpeta del proyecto
         
         Args:
             project_id (int): ID del proyecto
         """
-        desktop_folder = fr"C:\Users\SAVEC\Desktop\{project_id}"
+        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}{project_id}"
         project_folder = fr"C:\core\static\projects\{project_id}\files"
         
         # Crear carpeta de destino si no existe
@@ -41,7 +41,10 @@ class BarOpt:
             for item in os.listdir(desktop_folder):
                 src_path = os.path.join(desktop_folder, item)
                 dst_path = os.path.join(project_folder, item)
-                shutil.move(src_path, dst_path)
+                if os.path.isdir(src_path):
+                    shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
+                else:
+                    shutil.copy2(src_path, dst_path)
                 print(f"Movido: {item} -> {project_folder}")
 
             # Eliminar la carpeta temporal del escritorio después de mover todo
@@ -279,11 +282,11 @@ class BarOpt:
                 gcode_folder_dlg.wait('visible', timeout=30)
                 gcode_folder_dlg.set_focus()
                 gcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                gcode_folder_dlg.type_keys(fr"{project_id}{{ENTER}}")
+                gcode_folder_dlg.type_keys(fr"{project_id}gcode{{ENTER}}")
                 time.sleep(0.5)  # Esperar un momento
                 gcode_folder_dlg.child_window(title="Aceptar").click_input()
 
-                BarOpt.move(project_id)
+                BarOpt.move(project_id, "gcode")
                 emit_progress(80)
 
             with redis.lock("LOCK", blocking=True, timeout=60):
@@ -303,14 +306,14 @@ class BarOpt:
                 barcode_folder_dlg.wait('visible', timeout=30)
                 barcode_folder_dlg.set_focus()
                 barcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                barcode_folder_dlg.type_keys(fr"{project_id}{{ENTER}}")
+                barcode_folder_dlg.type_keys(fr"{project_id}label{{ENTER}}")
                 barcode_folder_dlg.child_window(title="Aceptar").click_input()
 
                 time.sleep(0.5)
                 frmBarLable_dlg.close()
 
                 # Mover archivos generales primero
-                BarOpt.move(project_id)
+                BarOpt.move(project_id, "label")
 
                 # Luego mover específicamente los archivos BMP de AutoStickLabel
                 BarOpt.move_bmp_files(project_id)
@@ -327,11 +330,11 @@ class BarOpt:
                 dxf_folder_dlg.wait('visible', timeout=30)
                 dxf_folder_dlg.set_focus()
                 dxf_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                dxf_folder_dlg.type_keys(fr"{project_id}{{ENTER}}")
+                dxf_folder_dlg.type_keys(fr"{project_id}dxf{{ENTER}}")
                 time.sleep(0.5)  # Esperar un momento para que se cree la carpeta
                 dxf_folder_dlg.child_window(title="Aceptar").click_input()
 
-                BarOpt.move(project_id)
+                BarOpt.move(project_id, "dxf")
 
             emit_progress(95)
 
@@ -358,7 +361,7 @@ class BarOpt:
             emit_error()
 
             # Limpiar todas las carpetas del escritorio cuando hay error
-            BarOpt.clean_desktop()
+            #BarOpt.clean_desktop()
 
         finally:
             win32.kill()
