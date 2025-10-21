@@ -220,7 +220,7 @@ class BarOpt:
                 pedido = BDFerreteria.pedido(project_id=project_id, optimization=optimization)
                 if pedido.get("status") == "success":
                     optimization.mark_finished(order=pedido.get("id"))
-                    emit_progress(100) 
+                    emit_progress(70)
                 else:
                     optimization.mark_failed(notes=pedido.get("message"))
                     emit_error()
@@ -229,7 +229,7 @@ class BarOpt:
                 # Detectar toolStripMain
                 dlg_uia.set_focus()
                 toolstrip = dlg_uia.child_window(auto_id="toolStripMain")
-                emit_progress(70)
+                emit_progress(80)
 
                 # GENERAR GCODE
                 tsmiBtnMakeGCode = toolstrip.child_window(title="generate G code")
@@ -257,7 +257,7 @@ class BarOpt:
                 gcode_folder_dlg.child_window(title="Aceptar").click_input()
 
                 BarOpt.move(project_id, "gcode")
-                emit_progress(80)
+                emit_progress(85)
 
             with redis.lock("LOCK", blocking=True, timeout=60):
                 # GENERAR LABELS
@@ -270,7 +270,7 @@ class BarOpt:
                 frmBarLable_dlg.wait('visible', timeout=30)
                 frmBarLable_dlg.set_focus()
                 frmBarLable_dlg.child_window(auto_id="btnAutoStickLbl").type_keys("{ENTER}")
-                emit_progress(85)
+                emit_progress(90)
 
                 barcode_folder_dlg = win32.window(title="Buscar carpeta")
                 barcode_folder_dlg.wait('visible', timeout=30)
@@ -288,7 +288,7 @@ class BarOpt:
                 # Luego mover específicamente los archivos BMP de AutoStickLabel
                 BarOpt.move_bmp_files(project_id)
 
-                emit_progress(90)
+                emit_progress(95)
 
 
             with redis.lock("LOCK", blocking=True, timeout=60):
@@ -306,16 +306,14 @@ class BarOpt:
 
                 BarOpt.move(project_id, "dxf")
 
-            emit_progress(95)
-
-            time.sleep(1)
+                emit_progress(99)
 
             #print(f"Pedido: ", pedido)
             #emit_progress(98)
 
             # Generar PDF de edges
             #EdgesUtil.pdf(optimization=optimization)
-            emit_progress(99)
+            emit_progress(100)
 
         except Exception as e:
             print(f"-> Error: {e}")
