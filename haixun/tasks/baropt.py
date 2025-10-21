@@ -37,19 +37,56 @@ class BarOpt:
 
         # Mover todo el contenido de la carpeta del escritorio a la carpeta del proyecto
         if os.path.exists(desktop_folder):
-            # Mover todo el contenido (archivos y carpetas) de una vez
+            files_to_move = []
+            
+            # Primero obtener lista de archivos/carpetas
             for item in os.listdir(desktop_folder):
                 src_path = os.path.join(desktop_folder, item)
                 dst_path = os.path.join(project_folder, item)
-                if os.path.isdir(src_path):
-                    shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
-                else:
-                    shutil.copy2(src_path, dst_path)
-                print(f"Movido: {item} -> {project_folder}")
+                files_to_move.append((src_path, dst_path, item))
+            
+            # Mover cada archivo/carpeta y verificar que termine
+            for src_path, dst_path, item in files_to_move:
+                try:
+                    if os.path.isdir(src_path):
+                        shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
+                        # Verificar que la carpeta se copió completamente
+                        while not os.path.exists(dst_path):
+                            time.sleep(0.1)
+                        # Verificar que el contenido se copió
+                        src_count = len(os.listdir(src_path)) if os.path.exists(src_path) else 0
+                        dst_count = len(os.listdir(dst_path)) if os.path.exists(dst_path) else 0
+                        while dst_count < src_count:
+                            time.sleep(0.1)
+                            dst_count = len(os.listdir(dst_path)) if os.path.exists(dst_path) else 0
+                    else:
+                        shutil.copy2(src_path, dst_path)
+                        # Verificar que el archivo se copió y tiene el mismo tamaño
+                        while not os.path.exists(dst_path):
+                            time.sleep(0.1)
+                        src_size = os.path.getsize(src_path) if os.path.exists(src_path) else 0
+                        dst_size = os.path.getsize(dst_path) if os.path.exists(dst_path) else 0
+                        while dst_size != src_size:
+                            time.sleep(0.1)
+                            dst_size = os.path.getsize(dst_path) if os.path.exists(dst_path) else 0
+                    
+                    print(f"Movido: {item} -> {project_folder}")
+                    
+                except Exception as e:
+                    print(f"Error moviendo {item}: {str(e)}")
+                    continue
+
+            # Esperar un poco más para asegurar que todas las operaciones I/O terminen
+            time.sleep(1)
 
             # Eliminar la carpeta temporal del escritorio después de mover todo
-            shutil.rmtree(desktop_folder)
-            print(f"Eliminada carpeta temporal: {desktop_folder}")
+            try:
+                shutil.rmtree(desktop_folder)
+                print(f"Eliminada carpeta temporal: {desktop_folder}")
+            except Exception as e:
+                print(f"Error eliminando carpeta temporal: {str(e)}")
+        else:
+            print(f"Carpeta no encontrada: {desktop_folder}")
 
     def move_bmp_files(project_id):
         """
@@ -71,10 +108,32 @@ class BarOpt:
                 src_path = os.path.join(project_folder, item)
                 dst_path = os.path.join(autostick_folder, item)
 
-                shutil.move(src_path, dst_path)
-                print(f"Movido archivo BMP: {item} -> AutoStickLabel/")
-                bmp_files_moved += 1
+                try:
+                    # Obtener tamaño original
+                    src_size = os.path.getsize(src_path)
+                    
+                    # Mover archivo
+                    shutil.move(src_path, dst_path)
+                    
+                    # Verificar que el archivo se movió completamente
+                    while not os.path.exists(dst_path):
+                        time.sleep(0.1)
+                    
+                    # Verificar que el tamaño es correcto
+                    dst_size = os.path.getsize(dst_path)
+                    while dst_size != src_size:
+                        time.sleep(0.1)
+                        dst_size = os.path.getsize(dst_path) if os.path.exists(dst_path) else 0
+                    
+                    print(f"Movido archivo BMP: {item} -> AutoStickLabel/")
+                    bmp_files_moved += 1
+                    
+                except Exception as e:
+                    print(f"Error moviendo archivo BMP {item}: {str(e)}")
+                    continue
 
+        # Esperar un poco para asegurar que todas las operaciones I/O terminen
+        time.sleep(0.5)
         print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
 
     def clean_desktop():
