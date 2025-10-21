@@ -86,7 +86,7 @@ class FileMovement:
     @staticmethod
     def move_from_desktop_to_project(project_id, prefix=""):
         """
-        Copia archivos desde el escritorio a la carpeta del proyecto
+        Mueve archivos desde el escritorio a la carpeta del proyecto
 
         Args:
             project_id (int): ID del proyecto
@@ -101,7 +101,7 @@ class FileMovement:
         # Esperar a que se generen los archivos
         time.sleep(2)
 
-        # Copiar todo el contenido de la carpeta del escritorio a la carpeta del proyecto
+        # Mover todo el contenido de la carpeta del escritorio a la carpeta del proyecto
         if os.path.exists(desktop_folder):
             files_to_move = []
             
@@ -115,9 +115,9 @@ class FileMovement:
                 print(f"Error listando contenido de {desktop_folder}: {str(e)}")
                 return
             
-            print(f"Encontrados {len(files_to_move)} elementos para copiar")
+            print(f"Encontrados {len(files_to_move)} elementos para mover")
             
-            # Copiar cada archivo/carpeta y verificar que termine
+            # Mover cada archivo/carpeta y verificar que termine
             for src_path, dst_path, item in files_to_move:
                 try:
                     print(f"Iniciando copia de: {item}")
@@ -139,22 +139,26 @@ class FileMovement:
                         print(f"✗ Advertencia: La verificación de {item} falló")
                     
                 except Exception as e:
-                    print(f"Error copiando {item}: {str(e)}")
+                    print(f"Error moviendo {item}: {str(e)}")
                     continue
 
             # Esperar un poco más para asegurar que todas las operaciones I/O terminen
             print("Esperando finalización de operaciones I/O...")
             time.sleep(2)
 
-            # No eliminar la carpeta temporal del escritorio (solo copiar)
-            print(f"✓ Archivos copiados exitosamente. Carpeta original preservada: {desktop_folder}")
+            # Eliminar la carpeta temporal del escritorio después de mover todo
+            try:
+                shutil.rmtree(desktop_folder)
+                print(f"✓ Eliminada carpeta temporal: {desktop_folder}")
+            except Exception as e:
+                print(f"Error eliminando carpeta temporal: {str(e)}")
         else:
             print(f"Carpeta no encontrada: {desktop_folder}")
 
     @staticmethod
     def move_bmp_files_to_autostick(project_id):
         """
-        Copia archivos .bmp desde la carpeta files/ hacia la carpeta AutoStickLabel/
+        Mueve archivos .bmp desde la carpeta files/ hacia la carpeta AutoStickLabel/
 
         Args:
             project_id (int): ID del proyecto
@@ -165,7 +169,7 @@ class FileMovement:
         # Crear carpeta AutoStickLabel si no existe
         os.makedirs(autostick_folder, exist_ok=True)
 
-        # Buscar y copiar todos los archivos .bmp desde files/ hacia AutoStickLabel/
+        # Buscar y mover todos los archivos .bmp desde files/ hacia AutoStickLabel/
         bmp_files_moved = 0
         for item in os.listdir(project_folder):
             if item.lower().endswith('.bmp') and os.path.isfile(os.path.join(project_folder, item)):
@@ -176,10 +180,10 @@ class FileMovement:
                     # Obtener tamaño original
                     src_size = os.path.getsize(src_path)
                     
-                    # Copiar archivo (no mover, para preservar el original)
-                    shutil.copy2(src_path, dst_path)
+                    # Mover archivo
+                    shutil.move(src_path, dst_path)
                     
-                    # Verificar que el archivo se copió completamente
+                    # Verificar que el archivo se movió completamente
                     while not os.path.exists(dst_path):
                         time.sleep(0.1)
                     
@@ -189,7 +193,7 @@ class FileMovement:
                         time.sleep(0.1)
                         dst_size = os.path.getsize(dst_path) if os.path.exists(dst_path) else 0
                     
-                    print(f"Copiado archivo BMP: {item} -> AutoStickLabel/")
+                    print(f"Movido archivo BMP: {item} -> AutoStickLabel/")
                     bmp_files_moved += 1
                     
                 except Exception as e:
@@ -198,4 +202,4 @@ class FileMovement:
 
         # Esperar un poco para asegurar que todas las operaciones I/O terminen
         time.sleep(0.5)
-        print(f"Total archivos BMP copiados a AutoStickLabel: {bmp_files_moved}")
+        print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
