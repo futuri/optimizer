@@ -18,7 +18,7 @@ class Points:
                 'endPoint': f"({x2},{y2},18)",
                 'center': "(0,0,0)",
                 'radius': str(rad) if rad else "0",
-                'arcDirection': str(arc),
+                'arcDirection': 2 if str(arc) == "0" else 1,
                 'millingIndex': "0",
                 'cutHeight': height,
                 'cutPositionSide': "正面",
