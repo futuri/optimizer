@@ -53,8 +53,7 @@ class BDFerreteria():
             '0.4': "1211"
         }
 
-        path = f"C:\\core\\static\\projects\\{project_id}"
-
+       
         try:
             cliente = ClienteModel.objects.using('ferretero').filter(id=CLIENTE_WEB).first()
 
@@ -358,9 +357,6 @@ class BDFerreteria():
             pedido.estado = PEDIDO_DISPONIBLE
 
             # Agregar archivos adjuntos
-            #comprimir carpeta dxf, gcode
-            shutil.make_archive(f"{path}\\{project_id}", 'zip', f"{path}\\files")
-
             file = []
             file.append(f"https://optimizer.savec.pe/api/project/{project_id}.pdf")
             #file.append(f"https://optimizer.savec.pe/api/project/{project_id}_edges.pdf")

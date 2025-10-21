@@ -313,6 +313,9 @@ class BarOpt:
 
             # Generar PDF de edges
             #EdgesUtil.pdf(optimization=optimization)
+            path = f"C:\\core\\static\\projects\\{project_id}"
+            #comprimir carpeta dxf, gcode
+            shutil.make_archive(f"{path}\\{project_id}", 'zip', f"{path}\\files")
             emit_progress(100)
 
         except Exception as e:
