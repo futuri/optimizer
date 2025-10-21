@@ -217,6 +217,15 @@ class BarOpt:
                 emit_progress(65)
 
             with redis.lock("LOCK", blocking=True, timeout=60):
+                pedido = BDFerreteria.pedido(project_id=project_id, optimization=optimization)
+                if pedido.get("status") == "success":
+                    optimization.mark_finished(order=pedido.get("id"))
+                    emit_progress(100) 
+                else:
+                    optimization.mark_failed(notes=pedido.get("message"))
+                    emit_error()
+
+            with redis.lock("LOCK", blocking=True, timeout=60):
                 # Detectar toolStripMain
                 dlg_uia.set_focus()
                 toolstrip = dlg_uia.child_window(auto_id="toolStripMain")
@@ -300,7 +309,6 @@ class BarOpt:
             emit_progress(95)
 
             time.sleep(1)
-            pedido = BDFerreteria.pedido(project_id=project_id, optimization=optimization)
 
             #print(f"Pedido: ", pedido)
             #emit_progress(98)
@@ -308,13 +316,6 @@ class BarOpt:
             # Generar PDF de edges
             #EdgesUtil.pdf(optimization=optimization)
             emit_progress(99)
-
-            if pedido.get("status") == "success":
-                optimization.mark_finished(order=pedido.get("id"))
-                emit_progress(100) 
-            else:
-                optimization.mark_failed(notes=pedido.get("message"))
-                emit_error()
 
         except Exception as e:
             print(f"-> Error: {e}")
