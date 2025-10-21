@@ -16,6 +16,7 @@ from haixun.utils.bdferreteria import BDFerreteria
 from api.utils import edgebanding
 import shutil
 from haixun.utils.edges import EdgesUtil
+from haixun.utils.move import FileMovement
 
 class BarOpt:
 
@@ -26,67 +27,7 @@ class BarOpt:
         Args:
             project_id (int): ID del proyecto
         """
-        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
-        project_folder = fr"C:\core\static\projects\{project_id}\files"
-
-        # Crear carpeta de destino si no existe
-        os.makedirs(project_folder, exist_ok=True)
-
-        # Esperar a que se generen los archivos
-        time.sleep(2)
-
-        # Mover todo el contenido de la carpeta del escritorio a la carpeta del proyecto
-        if os.path.exists(desktop_folder):
-            files_to_move = []
-            
-            # Primero obtener lista de archivos/carpetas
-            for item in os.listdir(desktop_folder):
-                src_path = os.path.join(desktop_folder, item)
-                dst_path = os.path.join(project_folder, item)
-                files_to_move.append((src_path, dst_path, item))
-            
-            # Mover cada archivo/carpeta y verificar que termine
-            for src_path, dst_path, item in files_to_move:
-                try:
-                    if os.path.isdir(src_path):
-                        shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
-                        # Verificar que la carpeta se copió completamente
-                        while not os.path.exists(dst_path):
-                            time.sleep(0.1)
-                        # Verificar que el contenido se copió
-                        src_count = len(os.listdir(src_path)) if os.path.exists(src_path) else 0
-                        dst_count = len(os.listdir(dst_path)) if os.path.exists(dst_path) else 0
-                        while dst_count < src_count:
-                            time.sleep(0.1)
-                            dst_count = len(os.listdir(dst_path)) if os.path.exists(dst_path) else 0
-                    else:
-                        shutil.copy2(src_path, dst_path)
-                        # Verificar que el archivo se copió y tiene el mismo tamaño
-                        while not os.path.exists(dst_path):
-                            time.sleep(0.1)
-                        src_size = os.path.getsize(src_path) if os.path.exists(src_path) else 0
-                        dst_size = os.path.getsize(dst_path) if os.path.exists(dst_path) else 0
-                        while dst_size != src_size:
-                            time.sleep(0.1)
-                            dst_size = os.path.getsize(dst_path) if os.path.exists(dst_path) else 0
-                    
-                    print(f"Movido: {item} -> {project_folder}")
-                    
-                except Exception as e:
-                    print(f"Error moviendo {item}: {str(e)}")
-                    continue
-
-            # Esperar un poco más para asegurar que todas las operaciones I/O terminen
-            time.sleep(1)
-
-            # Eliminar la carpeta temporal del escritorio después de mover todo
-            try:
-                shutil.rmtree(desktop_folder)
-                print(f"Eliminada carpeta temporal: {desktop_folder}")
-            except Exception as e:
-                print(f"Error eliminando carpeta temporal: {str(e)}")
-        else:
-            print(f"Carpeta no encontrada: {desktop_folder}")
+        FileMovement.move_from_desktop_to_project(project_id, prefix)
 
     def move_bmp_files(project_id):
         """
@@ -95,46 +36,7 @@ class BarOpt:
         Args:
             project_id (int): ID del proyecto
         """
-        project_folder = fr"C:\core\static\projects\{project_id}\files"
-        autostick_folder = fr"C:\core\static\projects\{project_id}\files\AutoStickLabel"
-
-        # Crear carpeta AutoStickLabel si no existe
-        os.makedirs(autostick_folder, exist_ok=True)
-
-        # Buscar y mover todos los archivos .bmp desde files/ hacia AutoStickLabel/
-        bmp_files_moved = 0
-        for item in os.listdir(project_folder):
-            if item.lower().endswith('.bmp') and os.path.isfile(os.path.join(project_folder, item)):
-                src_path = os.path.join(project_folder, item)
-                dst_path = os.path.join(autostick_folder, item)
-
-                try:
-                    # Obtener tamaño original
-                    src_size = os.path.getsize(src_path)
-                    
-                    # Mover archivo
-                    shutil.move(src_path, dst_path)
-                    
-                    # Verificar que el archivo se movió completamente
-                    while not os.path.exists(dst_path):
-                        time.sleep(0.1)
-                    
-                    # Verificar que el tamaño es correcto
-                    dst_size = os.path.getsize(dst_path)
-                    while dst_size != src_size:
-                        time.sleep(0.1)
-                        dst_size = os.path.getsize(dst_path) if os.path.exists(dst_path) else 0
-                    
-                    print(f"Movido archivo BMP: {item} -> AutoStickLabel/")
-                    bmp_files_moved += 1
-                    
-                except Exception as e:
-                    print(f"Error moviendo archivo BMP {item}: {str(e)}")
-                    continue
-
-        # Esperar un poco para asegurar que todas las operaciones I/O terminen
-        time.sleep(0.5)
-        print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
+        FileMovement.move_bmp_files_to_autostick(project_id)
 
     def clean_desktop():
         """
