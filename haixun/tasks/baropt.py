@@ -267,7 +267,8 @@ class BarOpt:
 
                 #BarOpt.move(project_id, "gcode")
                 while FileMovement.move_from_desktop_to_project(project_id, "gcode"):
-                    time.sleep(0.2)
+                    emit_progress(84, "Copiando GCode a carpeta…")
+                    time.sleep(0.5)
 
                 emit_progress(85, "GCode generado.")
 
@@ -299,12 +300,13 @@ class BarOpt:
                     emit_progress(93, "BarOpt escribiendo etiquetas en disco…")
                     time.sleep(1)
 
-                frmBarLable_dlg.close()
-
                 # Mover archivos generales primero
                 #BarOpt.move(project_id, "label")
                 while FileMovement.move_from_desktop_to_project(project_id, "label"):
-                    time.sleep(0.2)
+                    emit_progress(94, "Copiando etiquetas a carpeta…")
+                    time.sleep(0.5)
+
+                frmBarLable_dlg.close()
 
                 # Luego mover específicamente los archivos BMP de AutoStickLabel
                 BarOpt.move_bmp_files(project_id)
@@ -333,7 +335,8 @@ class BarOpt:
 
                 #BarOpt.move(project_id, "dxf")
                 while FileMovement.move_from_desktop_to_project(project_id, "dxf"):
-                    time.sleep(0.2)
+                    emit_progress(98, "Copiando DXF a carpeta…")
+                    time.sleep(0.5)
 
                 emit_progress(99, "Archivos DXF generados.")
 
