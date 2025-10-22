@@ -293,7 +293,6 @@ class BarOpt:
                 barcode_folder_dlg.type_keys(fr"label_{project_id}{{ENTER}}")
                 barcode_folder_dlg.child_window(title="Aceptar").click_input()
 
-                time.sleep(0.5)
                 frmBarLable_dlg.close()
 
                 # Mover archivos generales primero

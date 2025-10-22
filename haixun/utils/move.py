@@ -98,9 +98,6 @@ class FileMovement:
         # Crear carpeta de destino si no existe
         os.makedirs(project_folder, exist_ok=True)
 
-        # Esperar a que se generen los archivos
-        time.sleep(2)
-
         # Mover todo el contenido de la carpeta del escritorio a la carpeta del proyecto
         if os.path.exists(desktop_folder):
             files_to_move = []
@@ -113,7 +110,7 @@ class FileMovement:
                     files_to_move.append((src_path, dst_path, item))
             except Exception as e:
                 print(f"Error listando contenido de {desktop_folder}: {str(e)}")
-                return
+                #return False
             
             print(f"Encontrados {len(files_to_move)} elementos para mover")
             
@@ -142,9 +139,6 @@ class FileMovement:
                     print(f"Error moviendo {item}: {str(e)}")
                     continue
 
-            # Esperar un poco más para asegurar que todas las operaciones I/O terminen
-            print("Esperando finalización de operaciones I/O...")
-            time.sleep(2)
 
             # Eliminar la carpeta temporal del escritorio después de mover todo
             try:
