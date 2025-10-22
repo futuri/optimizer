@@ -322,19 +322,6 @@ class BarOpt:
                 emit_progress(99, "Archivos DXF generados.")
 
             with redis.lock("LOCK", blocking=True, timeout=240):
-                while True:
-                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "label")
-                    emit_progress(94, message)
-                    if not should_continue:
-                        break
-                    time.sleep(0.1)
-
-                while True:
-                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "gcode")
-                    emit_progress(84, message)
-                    if not should_continue:
-                        break
-                    time.sleep(0.1)
 
                 while True:
                     should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "dxf")
@@ -343,17 +330,30 @@ class BarOpt:
                         break
                     time.sleep(0.1)
 
+                while True:
+                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "label")
+                    emit_progress(98, message)
+                    if not should_continue:
+                        break
+                    time.sleep(0.1)
+
+                while True:
+                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "gcode")
+                    emit_progress(98, message)
+                    if not should_continue:
+                        break
+                    time.sleep(0.1)
 
             #print(f"Pedido: ", pedido)
             #emit_progress(98)
 
             # Generar PDF de edges
             #EdgesUtil.pdf(optimization=optimization)
-            path = f"C:\\core\\static\\projects\\{project_id}"
-            #comprimir carpeta dxf, gcode
-            shutil.make_archive(f"{path}\\{project_id}", 'zip', f"{path}\\files")
             # Luego mover específicamente los archivos BMP de AutoStickLabel
             BarOpt.move_bmp_files(project_id)
+            #comprimir carpeta dxf, gcode
+            path = f"C:\\core\\static\\projects\\{project_id}"
+            shutil.make_archive(f"{path}\\{project_id}", 'zip', f"{path}\\files")
 
             emit_progress(100, "Optimización completada exitosamente.")
 
