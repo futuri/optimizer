@@ -121,7 +121,7 @@ class BarOpt:
 
         win32 = Application(backend="win32").start(r"C:\core\.bin\HaiXun\BarOpt.exe")
         uia = Application(backend="uia").connect(process=win32.process)
-        emit_progress(8, "Conectando con aplicación BarOpt...")
+        emit_progress(8, "Conectando con BarOpt...")
         try:
 
             with redis.lock("LOCK", blocking=True, timeout=120):
@@ -260,6 +260,7 @@ class BarOpt:
                     attempts += 1
 
                 gcode_folder_dlg = win32.window(title="Buscar carpeta")
+                gcode_folder_dlg.wait('ready', timeout=30)
                 gcode_folder_dlg.wait('visible', timeout=30)
                 gcode_folder_dlg.set_focus()
                 gcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
@@ -270,7 +271,7 @@ class BarOpt:
                 BarOpt.move(project_id, "gcode")
                 emit_progress(85, "GCode generado.")
 
-            with redis.lock("LOCK", blocking=True, timeout=180):
+            with redis.lock("LOCK", blocking=True, timeout=240):
                 BarOpt.remove(project_id, "label")
                 # GENERAR LABELS
                 tsmiBtnMakeBarCode = toolstrip.child_window(title_re="barcode Label")
@@ -285,6 +286,7 @@ class BarOpt:
                 emit_progress(90, "Generando etiquetas...")
 
                 barcode_folder_dlg = win32.window(title="Buscar carpeta")
+                barcode_folder_dlg.wait('ready', timeout=30)
                 barcode_folder_dlg.wait('visible', timeout=30)
                 barcode_folder_dlg.set_focus()
                 barcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
@@ -310,6 +312,7 @@ class BarOpt:
                 tsmiBtnMakeDXF.click_input()
 
                 dxf_folder_dlg = win32.window(title="Buscar carpeta")
+                dxf_folder_dlg.wait('ready', timeout=30)
                 dxf_folder_dlg.wait('visible', timeout=30)
                 dxf_folder_dlg.set_focus()
                 dxf_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()

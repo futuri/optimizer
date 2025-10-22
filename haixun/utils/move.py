@@ -200,8 +200,6 @@ class FileMovement:
                     print(f"Error moviendo archivo BMP {item}: {str(e)}")
                     continue
 
-        # Esperar un poco para asegurar que todas las operaciones I/O terminen
-        time.sleep(0.5)
         print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
 
     @staticmethod
