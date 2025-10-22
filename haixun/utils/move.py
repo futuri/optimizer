@@ -80,7 +80,7 @@ class FileMovement:
                 print(f"Error verificando copia: {str(e)}")
                 time.sleep(0.1)
                 attempts += 1
-        
+
         return False
 
     @staticmethod
@@ -105,25 +105,34 @@ class FileMovement:
 
         os.makedirs(project_folder, exist_ok=True)
 
+        # Obtener todas las rutas de archivos recursivamente
         try:
-            entries = list(os.listdir(desktop_folder))
+            all_files = []
+            for root, dirs, files in os.walk(desktop_folder):
+                for file in files:
+                    # Construir ruta completa del archivo
+                    src_file = os.path.join(root, file)
+                    # Calcular ruta relativa respecto a desktop_folder
+                    rel_path = os.path.relpath(src_file, desktop_folder)
+                    all_files.append(rel_path)
         except OSError as exc:
             return False, f"Error listando {desktop_folder}: {exc}"
 
-        if not entries:
+        if not all_files:
             try:
                 shutil.rmtree(desktop_folder, ignore_errors=True)
             except OSError:
                 pass
             return False, "Carpeta temporal vacía"
 
-        entry = entries[0]
-        src_path = os.path.join(desktop_folder, entry)
-        dst_path = os.path.join(project_folder, entry)
+        # Procesar el primer archivo de la lista
+        file_path = all_files[0]
+        src_path = os.path.join(desktop_folder, file_path)
+        dst_path = os.path.join(project_folder, file_path)
 
         if not os.path.exists(src_path):
             try:
-                remaining = bool(os.listdir(desktop_folder))
+                remaining = len(all_files) > 1
             except OSError:
                 remaining = False
 
@@ -133,37 +142,50 @@ class FileMovement:
                 except OSError:
                     pass
                 return False, "Carpeta temporal vacía"
-            return True, f"Elemento {entry} ya no existe, continuando"
+            return True, f"Archivo {file_path} ya no existe, continuando"
 
         try:
-            if os.path.isdir(src_path):
-                shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
-            else:
-                shutil.copy2(src_path, dst_path)
+            # Crear estructura de carpetas necesaria
+            os.makedirs(os.path.dirname(dst_path), exist_ok=True)
+
+            # Copiar archivo
+            shutil.copy2(src_path, dst_path)
 
             while not FileMovement.verify_copy_complete(src_path, dst_path):
                 time.sleep(0.2)
 
-            if os.path.isdir(src_path):
-                shutil.rmtree(src_path, ignore_errors=True)
-            else:
+            try:
+                os.remove(src_path)
+            except OSError:
+                pass
+
+            # Limpiar carpetas vacías
+            dir_path = os.path.dirname(src_path)
+            while dir_path != desktop_folder:
                 try:
-                    os.remove(src_path)
+                    os.rmdir(dir_path)
+                    dir_path = os.path.dirname(dir_path)
                 except OSError:
-                    pass
+                    break
+
         except Exception as exc:
-            return True, f"Error moviendo {entry}: {exc}"
+            return True, f"Error moviendo {file_path}: {exc}"
 
         try:
-            remaining_entries = os.listdir(desktop_folder)
-            if not remaining_entries:
+            # Verificar si quedan archivos
+            remaining_files = []
+            for root, _, files in os.walk(desktop_folder):
+                for file in files:
+                    remaining_files.append(os.path.join(root, file))
+
+            if not remaining_files:
                 shutil.rmtree(desktop_folder, ignore_errors=True)
                 return False, f"Carpeta temporal {prefix}_{project_id} vacía"
         except OSError:
-            remaining_entries = []
+            remaining_files = []
 
-        if remaining_entries:
-            return True, f"Elementos restantes: {len(remaining_entries)}"
+        if remaining_files:
+            return True, f"Archivos restantes: {len(remaining_files)}"
         return False, f"Carpeta temporal {prefix}_{project_id} vacía"
 
 
