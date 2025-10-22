@@ -265,13 +265,6 @@ class BarOpt:
                     emit_progress(83, "BarOpt escribiendo GCode en disco…")
                     time.sleep(0.5)
 
-                while True:
-                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "gcode")
-                    emit_progress(84, message)
-                    if not should_continue:
-                        break
-                    time.sleep(0.1)
-
                 emit_progress(85, "GCode generado.")
 
             with redis.lock("LOCK", blocking=True, timeout=240):
@@ -302,13 +295,6 @@ class BarOpt:
                     emit_progress(93, "BarOpt escribiendo etiquetas en disco…")
                     time.sleep(0.5)
 
-                while True:
-                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "label")
-                    emit_progress(94, message)
-                    if not should_continue:
-                        break
-                    time.sleep(0.1)
-
                 frmBarLable_dlg.close()
 
                 emit_progress(95, "Etiquetas generadas.")
@@ -333,6 +319,23 @@ class BarOpt:
                     emit_progress(97, "BarOpt escribiendo DXF en disco…")
                     time.sleep(0.5)
 
+                emit_progress(99, "Archivos DXF generados.")
+
+            with redis.lock("LOCK", blocking=True, timeout=240):
+                while True:
+                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "label")
+                    emit_progress(94, message)
+                    if not should_continue:
+                        break
+                    time.sleep(0.1)
+
+                while True:
+                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "gcode")
+                    emit_progress(84, message)
+                    if not should_continue:
+                        break
+                    time.sleep(0.1)
+
                 while True:
                     should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "dxf")
                     emit_progress(98, message)
@@ -340,7 +343,6 @@ class BarOpt:
                         break
                     time.sleep(0.1)
 
-                emit_progress(99, "Archivos DXF generados.")
 
             #print(f"Pedido: ", pedido)
             #emit_progress(98)

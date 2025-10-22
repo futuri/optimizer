@@ -185,7 +185,7 @@ class FileMovement:
             remaining_files = []
 
         if remaining_files:
-            return True, f"Archivos restantes: {len(remaining_files)}"
+            return True, f"Archivos restantes de {prefix}: {len(remaining_files)}"
         return False, f"Carpeta temporal {prefix}_{project_id} vacía"
 
 
