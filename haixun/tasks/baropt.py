@@ -308,9 +308,6 @@ class BarOpt:
 
                 frmBarLable_dlg.close()
 
-                # Luego mover específicamente los archivos BMP de AutoStickLabel
-                BarOpt.move_bmp_files(project_id)
-
                 emit_progress(95, "Etiquetas generadas.")
 
 
@@ -348,6 +345,9 @@ class BarOpt:
             path = f"C:\\core\\static\\projects\\{project_id}"
             #comprimir carpeta dxf, gcode
             shutil.make_archive(f"{path}\\{project_id}", 'zip', f"{path}\\files")
+            # Luego mover específicamente los archivos BMP de AutoStickLabel
+            BarOpt.move_bmp_files(project_id)
+
             emit_progress(100, "Optimización completada exitosamente.")
 
         except Exception as e:
