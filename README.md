@@ -27,6 +27,8 @@ https://www.microsoft.com/en-us/download/details.aspx?id=54920
 ### PIP
 C:\core\.venv\Scripts\pip.exe install -r .\requirements.txt
 
+#otra forma
+C:\core\.bin\Python\python.exe -m pip install psutil
 
 ### Celery
 - celery ya no es compatible con windows, alternativas:
@@ -48,11 +50,12 @@ C:\core\.venv\Scripts\python.exe ./commands/dialog.py
 C:\core\.venv\Scripts\python.exe celery -A core worker --loglevel=info --pool=threads --concurrency=4 --queues=default
 
 
+#reiniciar
+shutdown /r /t 0
+
 
 ### USO DE GIT
 C:\core\.bin\git\bin\git.exe pull origin master
 
 ### OBtener productos
 C:\core>C:\core\.venv\Scripts\python.exe .\manage.py productos
-
-C:\core\.venv\Scripts\pip.exe install pillow

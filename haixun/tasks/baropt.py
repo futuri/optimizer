@@ -21,15 +21,7 @@ from haixun.utils.process import ProcessUtil
 
 class BarOpt:
 
-    def move(project_id, prefix=""):
-        """
-        Mueve archivos desde el escritorio a la carpeta del proyecto
 
-        Args:
-            project_id (int): ID del proyecto
-        """
-        FileMovement.move_from_desktop_to_project(project_id, prefix)
-    
     def remove(project_id, prefix=""):
         """
         Elimina archivos desde el escritorio
@@ -273,7 +265,10 @@ class BarOpt:
                     emit_progress(83, "BarOpt escribiendo GCode en disco…")
                     time.sleep(1)
 
-                BarOpt.move(project_id, "gcode")
+                #BarOpt.move(project_id, "gcode")
+                while FileMovement.move_from_desktop_to_project(project_id, "gcode"):
+                    time.sleep(0.2)
+
                 emit_progress(85, "GCode generado.")
 
             with redis.lock("LOCK", blocking=True, timeout=240):
@@ -307,7 +302,9 @@ class BarOpt:
                 frmBarLable_dlg.close()
 
                 # Mover archivos generales primero
-                BarOpt.move(project_id, "label")
+                #BarOpt.move(project_id, "label")
+                while FileMovement.move_from_desktop_to_project(project_id, "label"):
+                    time.sleep(0.2)
 
                 # Luego mover específicamente los archivos BMP de AutoStickLabel
                 BarOpt.move_bmp_files(project_id)
@@ -334,7 +331,9 @@ class BarOpt:
                     emit_progress(97, "BarOpt escribiendo DXF en disco…")
                     time.sleep(1)
 
-                BarOpt.move(project_id, "dxf")
+                #BarOpt.move(project_id, "dxf")
+                while FileMovement.move_from_desktop_to_project(project_id, "dxf"):
+                    time.sleep(0.2)
 
                 emit_progress(99, "Archivos DXF generados.")
 

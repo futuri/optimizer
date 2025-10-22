@@ -85,69 +85,75 @@ class FileMovement:
 
     @staticmethod
     def move_from_desktop_to_project(project_id, prefix=""):
-        """
-        Mueve archivos desde el escritorio a la carpeta del proyecto
-
-        Args:
-            project_id (int): ID del proyecto
-            prefix (str): Prefijo de la carpeta en el escritorio
-        """
+        """Mueve un elemento por llamada y devuelve True mientras queden elementos."""
         desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
         project_folder = fr"C:\core\static\projects\{project_id}\files"
 
-        # Crear carpeta de destino si no existe
+        if not os.path.exists(desktop_folder):
+            print(f"Carpeta de origen no encontrada: {desktop_folder}")
+            return False
+
         os.makedirs(project_folder, exist_ok=True)
 
-        # Mover todo el contenido de la carpeta del escritorio a la carpeta del proyecto
-        if os.path.exists(desktop_folder):
-            files_to_move = []
-            
-            # Primero obtener lista de archivos/carpetas
+        try:
+            entries = list(os.listdir(desktop_folder))
+        except OSError as exc:
+            print(f"Error listando {desktop_folder}: {exc}")
+            return False
+
+        if not entries:
             try:
-                for item in os.listdir(desktop_folder):
-                    src_path = os.path.join(desktop_folder, item)
-                    dst_path = os.path.join(project_folder, item)
-                    files_to_move.append((src_path, dst_path, item))
-            except Exception as e:
-                print(f"Error listando contenido de {desktop_folder}: {str(e)}")
-                #return False
-            
-            print(f"Encontrados {len(files_to_move)} elementos para mover")
-            
-            # Mover cada archivo/carpeta y verificar que termine
-            for src_path, dst_path, item in files_to_move:
+                shutil.rmtree(desktop_folder, ignore_errors=True)
+            except OSError:
+                pass
+            return False
+
+        entry = entries[0]
+        src_path = os.path.join(desktop_folder, entry)
+        dst_path = os.path.join(project_folder, entry)
+
+        if not os.path.exists(src_path):
+            try:
+                remaining = bool(os.listdir(desktop_folder))
+            except OSError:
+                remaining = False
+
+            if not remaining:
                 try:
-                    print(f"Iniciando copia de: {item}")
-                    
-                    if os.path.isdir(src_path):
-                        # Usar copytree para copiar recursivamente
-                        shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
-                        print(f"Copiando carpeta: {item}")
-                        
-                    elif os.path.isfile(src_path):
-                        # Copiar archivo individual
-                        shutil.copy2(src_path, dst_path)
-                        print(f"Copiando archivo: {item}")
-                    
-                    # Verificar que la copia esté completa
-                    if FileMovement.verify_copy_complete(src_path, dst_path):
-                        print(f"✓ Verificado: {item} -> {project_folder}")
-                    else:
-                        print(f"✗ Advertencia: La verificación de {item} falló")
-                    
-                except Exception as e:
-                    print(f"Error moviendo {item}: {str(e)}")
-                    continue
+                    shutil.rmtree(desktop_folder, ignore_errors=True)
+                except OSError:
+                    pass
+            return remaining
 
+        try:
+            if os.path.isdir(src_path):
+                shutil.copytree(src_path, dst_path, dirs_exist_ok=True)
+            else:
+                shutil.copy2(src_path, dst_path)
 
-            # Eliminar la carpeta temporal del escritorio después de mover todo
-            try:
-                shutil.rmtree(desktop_folder)
-                print(f"✓ Eliminada carpeta temporal: {desktop_folder}")
-            except Exception as e:
-                print(f"Error eliminando carpeta temporal: {str(e)}")
-        else:
-            print(f"Carpeta no encontrada: {desktop_folder}")
+            while not FileMovement.verify_copy_complete(src_path, dst_path):
+                time.sleep(0.2)
+
+            if os.path.isdir(src_path):
+                shutil.rmtree(src_path, ignore_errors=True)
+            else:
+                try:
+                    os.remove(src_path)
+                except OSError:
+                    pass
+        except Exception as exc:
+            print(f"Error moviendo {entry}: {exc}")
+            return True
+
+        try:
+            if not os.listdir(desktop_folder):
+                shutil.rmtree(desktop_folder, ignore_errors=True)
+                return False
+        except OSError:
+            pass
+
+        return True
+
 
     @staticmethod
     def move_bmp_files_to_autostick(project_id):
