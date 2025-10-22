@@ -58,8 +58,8 @@ class Command(BaseCommand):
         redis = Redis()
         #channel_layer = get_channel_layer()
 
-        def emit_progress(percentage):
-            print(f"-> Emit progress: {percentage} <-")
+        def emit_progress(percentage, message=""):
+            print(f"-> Emit progress: {percentage}% - {message} <-")
             """
             async_to_sync(channel_layer.group_send)(
                 f"project_{project_id}",
@@ -70,8 +70,8 @@ class Command(BaseCommand):
             )
             """
 
-        def emit_error():
-            print("-> Emit error <-")
+        def emit_error(message="Error en el proceso de optimización"):
+            print(f"-> Emit error: {message} <-")
             """
             async_to_sync(channel_layer.group_send)(
                 f"project_{project_id}",
@@ -82,16 +82,16 @@ class Command(BaseCommand):
             """
    
         if not project_id:
-            emit_error()
+            emit_error("ID del proyecto no proporcionado")
             return None
 
         optimization = OptimizationModel.objects.filter(id=optimization_id).first()
         if not optimization:
-            emit_error()
+            emit_error("Optimización no encontrada")
             return None
         
         optimization.mark_started()
-        emit_progress(2)
+        emit_progress(2, "Iniciando optimización...")
 
         ctypes.windll.user32.SetProcessDPIAware()
         path = f"C:\\core\\static\\projects\\{project_id}"
@@ -107,7 +107,7 @@ class Command(BaseCommand):
 
         print(f"Archivo: {xml}")
         ctypes.windll.user32.SetProcessDPIAware()
-        emit_progress(5)
+        emit_progress(5, "Iniciando aplicación BarOpt...")
 
         win32 = Application(backend="win32").start(r"C:\core\.bin\HaiXun\BarOpt.exe")
         uia = Application(backend="uia").connect(process=win32.process)
@@ -311,12 +311,12 @@ class Command(BaseCommand):
                 emit_progress(100) 
             else:
                 optimization.mark_failed(notes=pedido.get("message"))
-                emit_error()
+                emit_error(f"Error generando pedido: {pedido.get('message', 'Error desconocido')}")
 
         except Exception as e:
             print(f"-> Error: {e}")
             optimization.mark_failed(notes=str(e))
-            emit_error()
+            emit_error(f"Error durante la optimización: {str(e)}")
         finally:
             #win32.kill()
             pass

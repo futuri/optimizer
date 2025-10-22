@@ -19,10 +19,20 @@ class ProjectConsumer(AsyncWebsocketConsumer):
 
     async def project_progress(self, event):
         percentage = event["percentage"]
-        await self.send(text_data=str(percentage))
+        message = event.get("message", "")
+        data = {
+            "percentage": percentage,
+            "message": message
+        }
+        await self.send(text_data=json.dumps(data))
 
     async def project_error(self, event):
-        await self.send(text_data="err")
+        message = event.get("message", "Error en el proceso de optimización")
+        data = {
+            "error": True,
+            "message": message
+        }
+        await self.send(text_data=json.dumps(data))
         #import asyncio
         #await asyncio.sleep(5)
         await self.close()

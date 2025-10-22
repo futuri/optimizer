@@ -67,34 +67,36 @@ class BarOpt:
         redis = Redis()
         channel_layer = get_channel_layer()
 
-        def emit_progress(percentage):
+        def emit_progress(percentage, message=""):
             async_to_sync(channel_layer.group_send)(
                 f"project_{project_id}",
                 {
                     "type": "project_progress",
-                    "percentage": percentage
+                    "percentage": percentage,
+                    "message": message
                 }
             )
 
-        def emit_error():
+        def emit_error(message="Error en el proceso de optimización"):
             async_to_sync(channel_layer.group_send)(
                 f"project_{project_id}",
                 {
-                    "type": "project_error"
+                    "type": "project_error",
+                    "message": message
                 }
             )
    
         if not project_id:
-            emit_error()
+            emit_error("ID del proyecto no proporcionado")
             return None
 
         optimization = OptimizationModel.objects.filter(id=optimization_id).first()
         if not optimization:
-            emit_error()
+            emit_error("Optimización no encontrada")
             return None
         
         optimization.mark_started()
-        emit_progress(2)
+        emit_progress(2, "Iniciando optimización...")
 
         ctypes.windll.user32.SetProcessDPIAware()
         path = f"C:\\core\\static\\projects\\{project_id}"
@@ -107,11 +109,11 @@ class BarOpt:
 
         print(f"Archivo: {xml}")
         ctypes.windll.user32.SetProcessDPIAware()
-        emit_progress(5)
+        emit_progress(5, "Iniciando aplicación BarOpt...")
 
         win32 = Application(backend="win32").start(r"C:\core\.bin\HaiXun\BarOpt.exe")
         uia = Application(backend="uia").connect(process=win32.process)
-        emit_progress(8)
+        emit_progress(8, "Conectando con aplicación BarOpt...")
         try:
 
             with redis.lock("LOCK", blocking=True, timeout=60):
@@ -119,7 +121,7 @@ class BarOpt:
                 dlg_uia = uia.window(title="HaiXunSoft")
                 dlg_win32.wait('visible', timeout=5)
                 dlg_win32.wait('ready', timeout=5)
-                emit_progress(12)
+                emit_progress(12, "Aplicación BarOpt lista")
 
             # Seleccionar material
             with redis.lock("LOCK", blocking=True, timeout=60):
@@ -131,7 +133,7 @@ class BarOpt:
                 choose_dlg.set_focus()
                 choose_dlg.child_window(auto_id="btnXSelectAll").type_keys("{ENTER}")
                 choose_dlg.child_window(auto_id="btnXConfirm").type_keys("{ENTER}")
-                emit_progress(18)
+                emit_progress(18, "Material seleccionado")
       
             # Cargar xml
             with redis.lock("LOCK", blocking=True, timeout=60):
@@ -165,7 +167,7 @@ class BarOpt:
                         time.sleep(0.5)
                     attempts += 1
 
-                emit_progress(25)
+                emit_progress(25, "Archivo XML cargado correctamente")
 
             # Envio a optimizar
             with redis.lock("LOCK", blocking=True, timeout=420):
@@ -173,17 +175,17 @@ class BarOpt:
                 dlg_win32.set_focus()
                 dlg_win32.type_keys('%c')
                 dlg_win32.type_keys('c')
-                emit_progress(35)
+                emit_progress(35, "Iniciando proceso de optimización...")
 
                 #optProgress_dlg = win32.window(auto_id="OptProgress")
                 optProgress_dlg = win32.window(title_re='under optimizationcalculate……')
                 optProgress_dlg.wait('visible', timeout=180)
                 optProgress_dlg.wait_not('visible', timeout=240)
-                emit_progress(50)
+                emit_progress(50, "Optimización completada")
 
                 while tab_control.get_selected_tab() == current_tab:
                     time.sleep(0.5)
-                emit_progress(55)
+                emit_progress(55, "Cambiando a pestaña de resultados")
  
             with redis.lock("LOCK", blocking=True, timeout=120):
                 dlg_win32.set_focus()
@@ -201,7 +203,7 @@ class BarOpt:
                 save_dlg.wait('visible', timeout=30)
                 save_dlg.set_focus()
                 save_dlg.type_keys(fr"{pdf}{{ENTER}}")
-                emit_progress(60)
+                emit_progress(60, "Diagrama PDF generado")
 
             with redis.lock("LOCK", blocking=True, timeout=60):
                 dlg_win32.set_focus()
@@ -214,22 +216,22 @@ class BarOpt:
                 save_optimized_dlg.set_focus()
                 save_optimized_dlg.child_window(auto_id="txtBatchRemark").type_keys(fr"OPT{project_id}{{ENTER}}")
                 save_optimized_dlg.child_window(auto_id="btnXConfirm").type_keys("{ENTER}")
-                emit_progress(65)
+                emit_progress(65, "Optimización guardada")
 
             with redis.lock("LOCK", blocking=True, timeout=60):
                 pedido = BDFerreteria.pedido(project_id=project_id, optimization=optimization)
                 if pedido.get("status") == "success":
                     optimization.mark_finished(order=pedido.get("id"))
-                    emit_progress(70)
+                    emit_progress(70, "Pedido generado exitosamente")
                 else:
                     optimization.mark_failed(notes=pedido.get("message"))
-                    emit_error()
+                    emit_error(f"Error generando pedido: {pedido.get('message', 'Error desconocido')}")
 
             with redis.lock("LOCK", blocking=True, timeout=60):
                 # Detectar toolStripMain
                 dlg_uia.set_focus()
                 toolstrip = dlg_uia.child_window(auto_id="toolStripMain")
-                emit_progress(80)
+                emit_progress(80, "Generando código G...")
 
                 # GENERAR GCODE
                 tsmiBtnMakeGCode = toolstrip.child_window(title="generate G code")
@@ -257,7 +259,7 @@ class BarOpt:
                 gcode_folder_dlg.child_window(title="Aceptar").click_input()
 
                 BarOpt.move(project_id, "gcode")
-                emit_progress(85)
+                emit_progress(85, "Código G generado")
 
             with redis.lock("LOCK", blocking=True, timeout=60):
                 # GENERAR LABELS
@@ -270,7 +272,7 @@ class BarOpt:
                 frmBarLable_dlg.wait('visible', timeout=30)
                 frmBarLable_dlg.set_focus()
                 frmBarLable_dlg.child_window(auto_id="btnAutoStickLbl").type_keys("{ENTER}")
-                emit_progress(90)
+                emit_progress(90, "Generando etiquetas de código de barras...")
 
                 barcode_folder_dlg = win32.window(title="Buscar carpeta")
                 barcode_folder_dlg.wait('visible', timeout=30)
@@ -288,7 +290,7 @@ class BarOpt:
                 # Luego mover específicamente los archivos BMP de AutoStickLabel
                 BarOpt.move_bmp_files(project_id)
 
-                emit_progress(95)
+                emit_progress(95, "Etiquetas generadas")
 
 
             with redis.lock("LOCK", blocking=True, timeout=60):
@@ -306,7 +308,7 @@ class BarOpt:
 
                 BarOpt.move(project_id, "dxf")
 
-                emit_progress(99)
+                emit_progress(99, "Archivos DXF generados")
 
             #print(f"Pedido: ", pedido)
             #emit_progress(98)
@@ -316,12 +318,12 @@ class BarOpt:
             path = f"C:\\core\\static\\projects\\{project_id}"
             #comprimir carpeta dxf, gcode
             shutil.make_archive(f"{path}\\{project_id}", 'zip', f"{path}\\files")
-            emit_progress(100)
+            emit_progress(100, "Optimización completada exitosamente")
 
         except Exception as e:
             print(f"-> Error: {e}")
             optimization.mark_failed(notes=str(e))
-            emit_error()
+            emit_error(f"Error durante la optimización: {str(e)}")
 
             # Limpiar todas las carpetas del escritorio cuando hay error
             #BarOpt.clean_desktop()
