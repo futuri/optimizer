@@ -85,7 +85,7 @@ class BarOpt:
                     "message": message
                 }
             )
-   
+
         if not project_id:
             emit_error("ID del proyecto no proporcionado")
             return None
@@ -94,7 +94,7 @@ class BarOpt:
         if not optimization:
             emit_error("Optimización no encontrada")
             return None
-        
+
         optimization.mark_started()
         emit_progress(2, "Iniciando optimización...")
 
@@ -102,12 +102,11 @@ class BarOpt:
         path = f"C:\\core\\static\\projects\\{project_id}"
         xml = f"{path}\\{project_id}.xml"
         pdf = f"{path}\\{project_id}.pdf"
-        
+
         #drop file pdf
         if os.path.exists(pdf):
             os.remove(pdf)
 
-        print(f"Archivo: {xml}")
         ctypes.windll.user32.SetProcessDPIAware()
         emit_progress(5, "Iniciando aplicación BarOpt...")
 
@@ -134,7 +133,7 @@ class BarOpt:
                 choose_dlg.child_window(auto_id="btnXSelectAll").type_keys("{ENTER}")
                 choose_dlg.child_window(auto_id="btnXConfirm").type_keys("{ENTER}")
                 emit_progress(18, "Material seleccionado")
-      
+
             # Cargar xml
             with redis.lock("LOCK", blocking=True, timeout=60):
                 dlg_win32.set_focus()
@@ -186,12 +185,12 @@ class BarOpt:
                 while tab_control.get_selected_tab() == current_tab:
                     time.sleep(0.5)
                 emit_progress(55, "Cambiando a pestaña de resultados")
- 
+
             with redis.lock("LOCK", blocking=True, timeout=120):
                 dlg_win32.set_focus()
                 dlg_win32.type_keys('%p')
                 dlg_win32.type_keys('I')#printLayout diagram #打印排版图
-            
+
                 printer_dlg = win32.window(title="Imprimir")
                 printer_dlg.wait('ready', timeout=30)
                 printer_dlg.wait('visible', timeout=30)
