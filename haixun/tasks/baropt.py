@@ -289,13 +289,9 @@ class BarOpt:
                 barcode_folder_dlg.wait('ready', timeout=30)
                 barcode_folder_dlg.wait('visible', timeout=30)
                 barcode_folder_dlg.set_focus()
-                emit_progress(90, "Creando carpeta de etiquetas...")
                 barcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
                 barcode_folder_dlg.type_keys(fr"label_{project_id}{{ENTER}}")
                 barcode_folder_dlg.child_window(title="Aceptar").click_input()
-                emit_progress(90, "Carpeta de etiquetas creada .")
-                time.sleep(10)  # Esperar un momento
-
                 frmBarLable_dlg.close()
 
                 # Mover archivos generales primero
