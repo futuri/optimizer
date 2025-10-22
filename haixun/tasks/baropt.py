@@ -17,6 +17,7 @@ from api.utils import edgebanding
 import shutil
 from haixun.utils.edges import EdgesUtil
 from haixun.utils.move import FileMovement
+from haixun.utils.process import ProcessUtil
 
 class BarOpt:
 
@@ -268,6 +269,10 @@ class BarOpt:
                 time.sleep(0.5)  # Esperar un momento
                 gcode_folder_dlg.child_window(title="Aceptar").click_input()
 
+                while ProcessUtil.writing_disk(win32.process):
+                    emit_progress(83, "BarOpt escribiendo GCode en disco…")
+                    time.sleep(1)
+
                 BarOpt.move(project_id, "gcode")
                 emit_progress(85, "GCode generado.")
 
@@ -294,7 +299,10 @@ class BarOpt:
                 time.sleep(0.5)
                 barcode_folder_dlg.child_window(title="Aceptar").click_input()
                 emit_progress(90, "Esperando generación de etiquetas...")
-                time.sleep(10)  # Esperar un momento
+
+                while ProcessUtil.writing_disk(win32.process):
+                    emit_progress(93, "BarOpt escribiendo etiquetas en disco…")
+                    time.sleep(1)
 
                 frmBarLable_dlg.close()
 
@@ -321,6 +329,10 @@ class BarOpt:
                 dxf_folder_dlg.type_keys(fr"dxf_{project_id}{{ENTER}}")
                 time.sleep(0.5)  # Esperar un momento para que se cree la carpeta
                 dxf_folder_dlg.child_window(title="Aceptar").click_input()
+
+                while ProcessUtil.writing_disk(win32.process):
+                    emit_progress(97, "BarOpt escribiendo DXF en disco…")
+                    time.sleep(1)
 
                 BarOpt.move(project_id, "dxf")
 
