@@ -291,14 +291,18 @@ class BarOpt:
                 barcode_folder_dlg.set_focus()
                 barcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
                 barcode_folder_dlg.type_keys(fr"label_{project_id}{{ENTER}}")
+                time.sleep(0.5)
                 barcode_folder_dlg.child_window(title="Aceptar").click_input()
+                emit_progress(90, "Esperando generación de etiquetas...")
+                time.sleep(10)  # Esperar un momento
+
                 frmBarLable_dlg.close()
 
                 # Mover archivos generales primero
-                #BarOpt.move(project_id, "label")
+                BarOpt.move(project_id, "label")
 
                 # Luego mover específicamente los archivos BMP de AutoStickLabel
-                #BarOpt.move_bmp_files(project_id)
+                BarOpt.move_bmp_files(project_id)
 
                 emit_progress(95, "Etiquetas generadas.")
 
