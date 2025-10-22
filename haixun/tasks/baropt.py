@@ -28,6 +28,15 @@ class BarOpt:
             project_id (int): ID del proyecto
         """
         FileMovement.move_from_desktop_to_project(project_id, prefix)
+    
+    def remove(project_id, prefix=""):
+        """
+        Elimina archivos desde el escritorio
+
+        Args:
+            project_id (int): ID del proyecto
+        """
+        FileMovement.remove_from_desktop_to_project(project_id, prefix)
 
     def move_bmp_files(project_id):
         """
@@ -227,6 +236,7 @@ class BarOpt:
                     emit_error(f"Error generando pedido: {pedido.get('message', 'Error desconocido')}")
 
             with redis.lock("LOCK", blocking=True, timeout=480):
+                BarOpt.remove(project_id, "gcode")
                 # Detectar toolStripMain
                 dlg_uia.set_focus()
                 toolstrip = dlg_uia.child_window(auto_id="toolStripMain")
@@ -261,6 +271,7 @@ class BarOpt:
                 emit_progress(85, "GCode generado.")
 
             with redis.lock("LOCK", blocking=True, timeout=180):
+                BarOpt.remove(project_id, "label")
                 # GENERAR LABELS
                 tsmiBtnMakeBarCode = toolstrip.child_window(title_re="barcode Label")
                 tsmiBtnMakeBarCode.click_input()
@@ -293,6 +304,7 @@ class BarOpt:
 
 
             with redis.lock("LOCK", blocking=True, timeout=120):
+                BarOpt.remove(project_id, "dxf")
                 # GENERAR DXF
                 tsmiBtnMakeDXF = toolstrip.child_window(title_re="generating DXF")
                 tsmiBtnMakeDXF.click_input()

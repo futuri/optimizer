@@ -203,3 +203,17 @@ class FileMovement:
         # Esperar un poco para asegurar que todas las operaciones I/O terminen
         time.sleep(0.5)
         print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
+
+    @staticmethod
+    def remove_from_desktop_to_project(project_id, prefix=""):
+        """Elimina la carpeta temporal del escritorio para un proyecto"""
+        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
+
+        if os.path.exists(desktop_folder):
+            try:
+                shutil.rmtree(desktop_folder)
+                print(f"✓ Carpeta eliminada: {desktop_folder}")
+            except Exception as e:
+                print(f"Error eliminando carpeta {desktop_folder}: {str(e)}")
+        else:
+            print(f"Carpeta no encontrada: {desktop_folder}")
