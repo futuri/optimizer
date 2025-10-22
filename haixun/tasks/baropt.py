@@ -265,9 +265,13 @@ class BarOpt:
                     emit_progress(83, "BarOpt escribiendo GCode en disco…")
                     time.sleep(1)
 
-                #BarOpt.move(project_id, "gcode")
-                while FileMovement.move_from_desktop_to_project(project_id, "gcode"):
-                    emit_progress(84, "Copiando GCode a carpeta…")
+                while True:
+                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "gcode")
+                    emit_progress(84, message)
+
+                    if not should_continue:
+                        break
+
                     time.sleep(0.5)
 
                 emit_progress(85, "GCode generado.")
@@ -300,10 +304,11 @@ class BarOpt:
                     emit_progress(93, "BarOpt escribiendo etiquetas en disco…")
                     time.sleep(1)
 
-                # Mover archivos generales primero
-                #BarOpt.move(project_id, "label")
-                while FileMovement.move_from_desktop_to_project(project_id, "label"):
-                    emit_progress(94, "Copiando etiquetas a carpeta…")
+                while True:
+                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "label")
+                    emit_progress(94, message)
+                    if not should_continue:
+                        break
                     time.sleep(0.5)
 
                 frmBarLable_dlg.close()
@@ -330,9 +335,11 @@ class BarOpt:
                     emit_progress(97, "BarOpt escribiendo DXF en disco…")
                     time.sleep(1)
 
-                #BarOpt.move(project_id, "dxf")
-                while FileMovement.move_from_desktop_to_project(project_id, "dxf"):
-                    emit_progress(98, "Copiando DXF a carpeta…")
+                while True:
+                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "dxf")
+                    emit_progress(98, message)
+                    if not should_continue:
+                        break
                     time.sleep(0.5)
 
                 emit_progress(99, "Archivos DXF generados.")

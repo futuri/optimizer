@@ -85,28 +85,37 @@ class FileMovement:
 
     @staticmethod
     def move_from_desktop_to_project(project_id, prefix=""):
-        """Mueve un elemento por llamada y devuelve True mientras queden elementos."""
+        """
+        Mueve un elemento por llamada y devuelve una tupla ``(continuar, mensaje)``.
+
+        Args:
+            project_id (int): identificador del proyecto de destino.
+            prefix (str): prefijo que utiliza la carpeta temporal en el escritorio.
+
+        Returns:
+            tuple[bool, str]: ``True`` cuando quedan elementos por mover junto a un
+            mensaje descriptivo. Devuelve ``False`` cuando no quedan elementos o la
+            carpeta origen ya no existe.
+        """
         desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
         project_folder = fr"C:\core\static\projects\{project_id}\files"
 
         if not os.path.exists(desktop_folder):
-            print(f"Carpeta de origen no encontrada: {desktop_folder}")
-            return False
+            return False, f"Carpeta temporal no encontrada: {desktop_folder}"
 
         os.makedirs(project_folder, exist_ok=True)
 
         try:
             entries = list(os.listdir(desktop_folder))
         except OSError as exc:
-            print(f"Error listando {desktop_folder}: {exc}")
-            return False
+            return False, f"Error listando {desktop_folder}: {exc}"
 
         if not entries:
             try:
                 shutil.rmtree(desktop_folder, ignore_errors=True)
             except OSError:
                 pass
-            return False
+            return False, "Carpeta temporal vacía"
 
         entry = entries[0]
         src_path = os.path.join(desktop_folder, entry)
@@ -123,7 +132,8 @@ class FileMovement:
                     shutil.rmtree(desktop_folder, ignore_errors=True)
                 except OSError:
                     pass
-            return remaining
+                return False, "Carpeta temporal vacía"
+            return True, f"Elemento {entry} ya no existe, continuando"
 
         try:
             if os.path.isdir(src_path):
@@ -142,17 +152,19 @@ class FileMovement:
                 except OSError:
                     pass
         except Exception as exc:
-            print(f"Error moviendo {entry}: {exc}")
-            return True
+            return True, f"Error moviendo {entry}: {exc}"
 
         try:
-            if not os.listdir(desktop_folder):
+            remaining_entries = os.listdir(desktop_folder)
+            if not remaining_entries:
                 shutil.rmtree(desktop_folder, ignore_errors=True)
-                return False
+                return False, f"Carpeta temporal {prefix}_{project_id} vacía"
         except OSError:
-            pass
+            remaining_entries = []
 
-        return True
+        if remaining_entries:
+            return True, f"Elementos restantes: {len(remaining_entries)}"
+        return False, f"Carpeta temporal {prefix}_{project_id} vacía"
 
 
     @staticmethod
