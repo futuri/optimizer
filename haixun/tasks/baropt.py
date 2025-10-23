@@ -18,6 +18,7 @@ import shutil
 from haixun.utils.edges import EdgesUtil
 from haixun.utils.move import FileMovement
 from haixun.utils.process import ProcessUtil
+from haixun.utils.encoding import EncodingUtils
 
 class BarOpt:
 
@@ -220,6 +221,7 @@ class BarOpt:
                 emit_progress(50, "Optimización guardada.")
 
             with redis.lock("LOCK", blocking=True, timeout=60):
+                emit_progress(53, "Generando pedido...")
                 pedido = BDFerreteria.pedido(project_id=project_id, optimization=optimization)
                 if pedido.get("status") == "success":
                     optimization.mark_finished(order=pedido.get("id"))
@@ -325,7 +327,7 @@ class BarOpt:
 
                 while True:
                     should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "dxf")
-                    emit_progress(93, message)
+                    emit_progress(94, message)
                     if not should_continue:
                         break
                     time.sleep(0.1)
@@ -348,9 +350,11 @@ class BarOpt:
             emit_progress(97, "Moviendo archivos de etiquetas...")
             BarOpt.move_bmp_files(project_id)
 
+            emit_progress(98, "Convirtiendo a UTF-8 archivos .nc...")
+            EncodingUtils.encode_to_utf8(f"{path}\\files\\")
+
             # Comprimir archivos generados
-            path = f"C:\\core\\static\\projects\\{project_id}"
-            emit_progress(98, "Comprimiendo archivos generados...")
+            emit_progress(99, "Comprimiendo archivos generados...")
             shutil.make_archive(f"{path}\\{project_id}", 'zip', f"{path}\\files")
 
             emit_progress(100, "Optimización completada exitosamente.")
