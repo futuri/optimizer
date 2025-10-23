@@ -26,21 +26,13 @@ class OptimizeView(View):
         data = json.loads(request.body.decode('utf-8'))
         lines = json_to_lines(data)
         bandings = edgebanding(data)
-        print("----------------")
-        print(bandings)
-        print("----------------")
         project = data.get("project", None)
-
-        print("<<<<<<<<<<<")
-        print(project)
-        print(">>>>>>>>>>")
         customer = data.get("customer", None)
-
 
         project_id = project.get("id", "unknown")
         attrs = {
             'orderID': str(project_id),
-            'orderName': slugify(project.get("name", ""))[:5],
+            'orderName': slugify(project.get("name", ""))[:35],
             'productNumber': str(project_id)[:5],
             'dealerName': 'SAVEC',
             'customerName': customer
