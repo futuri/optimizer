@@ -177,7 +177,7 @@ class BarOpt:
                 dlg_win32.set_focus()
                 dlg_win32.type_keys('%c')
                 dlg_win32.type_keys('c')
-                emit_progress(20, "Iniciando optimización...")
+                emit_progress(20, "Optimizando...")
 
                 #optProgress_dlg = win32.window(auto_id="OptProgress")
                 optProgress_dlg = win32.window(title_re='under optimizationcalculate……')
