@@ -274,14 +274,14 @@ class BarOpt:
                 # GENERAR LABELS
                 tsmiBtnMakeBarCode = toolstrip.child_window(title_re="barcode Label")
                 tsmiBtnMakeBarCode.click_input()
-
+                emit_progress(72, "Generando etiquetas...")
 
                 frmBarLable_dlg = win32.window(auto_id="FrmBarLable")
                 frmBarLable_dlg.wait('ready', timeout=30)
                 frmBarLable_dlg.wait('visible', timeout=30)
                 frmBarLable_dlg.set_focus()
                 frmBarLable_dlg.child_window(auto_id="btnAutoStickLbl").type_keys("{ENTER}")
-                emit_progress(75, "Generando etiquetas...")
+
 
                 barcode_folder_dlg = win32.window(title="Buscar carpeta")
                 barcode_folder_dlg.wait('ready', timeout=30)
@@ -304,6 +304,7 @@ class BarOpt:
 
             with redis.lock("LOCK", blocking=True, timeout=120):
                 BarOpt.remove(project_id, "dxf")
+                emit_progress(82, "Generando DXF...")
                 # GENERAR DXF
                 tsmiBtnMakeDXF = toolstrip.child_window(title_re="generating DXF")
                 tsmiBtnMakeDXF.click_input()
@@ -362,7 +363,7 @@ class BarOpt:
         except Exception as e:
             print(f"-> Error: {e}")
             optimization.mark_failed(notes=str(e))
-            emit_error(f"Error durante la optimización: {str(e)}")
+            emit_error(f"Error: {str(e)}")
 
             # Limpiar todas las carpetas del escritorio cuando hay error
             #BarOpt.clean_desktop()
