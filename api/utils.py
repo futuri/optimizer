@@ -1,38 +1,38 @@
 
 def edgebanding(data: dict) -> dict:
     result = {}
-    
+
     for board in data.get("boards", []):
         material_id = str(board.get("material", {}).get("id", ""))
         quantity = board.get("quantity", 1)
         if not material_id:
             continue
-            
+
         special = board.get("special", {})
         if not special:
             continue
-            
+
         edges = special.get("edges")
         borders = special.get("borders")
-        
+
         source_data = None
         if edges is not None and isinstance(edges, dict) and edges:
             source_data = edges
         elif borders is not None and isinstance(borders, dict) and borders:
             source_data = borders
-            
+
         if source_data is None:
             continue
-            
+
         material_totals = {}
         for key, item in source_data.items():
             value = item.get("value", "")
             length = item.get("length", 0)
             type_key = item.get("type", "manual")
-            
+
             if value not in material_totals:
                 material_totals[value] = {"manual": 0, "auto": 0}
-                
+
             material_totals[value][type_key] += (length * quantity)
 
         if material_totals:
@@ -45,33 +45,33 @@ def edgebanding(data: dict) -> dict:
                         result[material_id][value] = type_data
             else:
                 result[material_id] = material_totals
-                
+
     return result
 
 def get_edgebanding_thickness(descripcion: str) -> str:
     """
     Determina el grosor del tapacanto basado en la descripción
-    
+
     Args:
         descripcion (str): Descripción del producto tapacanto
-        
+
     Returns:
         str: Grosor ('1', '2', '3', o '0.4')
     """
     descripcion = descripcion.upper()
-    
+
     espesores = {
         '1': ['1MM', '1X22', '22X1MM', '40X1'],
         '2': ['2X22', '22X2'],
         '3': ['3X22', '22X3', '3X22MM', '22X3MM', '40X3MM'],
         '0.4': ['0.40X22', '0.45X22', '0.45', '40X01', '40X0.45', '40*0.45', '40X1.7']
     }
-    
+
     for grosor, patrones in espesores.items():
         for patron in patrones:
             if patron in descripcion:
                 return grosor
-    
+
     return '1'  # Default
 
 def json_to_lines(data: dict) -> list:

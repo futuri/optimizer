@@ -15,7 +15,7 @@ from django.db.models import F
 
 class BDFerreteria():
     def pedido(project_id, optimization):
-        
+
         RUC_ID = 6
         DNI_ID = 1
         VENDEDOR_WEB = 11
@@ -53,7 +53,6 @@ class BDFerreteria():
             '0.4': "1211"
         }
 
-       
         try:
             cliente = ClienteModel.objects.using('ferretero').filter(id=CLIENTE_WEB).first()
 
@@ -97,28 +96,28 @@ class BDFerreteria():
 
             for opt in optsolution:
                 identifier = opt.originmatcolor
-                
+
                 # Convertir userate a float removiendo el símbolo de porcentaje
                 use_rate_str = str(opt.userate).replace('%', '')
                 use_rate = float(use_rate_str)
-                
-                # Si el uso es mayor al 50%, cuenta como tablero entero, sino como medio tablero
-                if use_rate > 50.0:
+
+                # Si el uso es mayor al 40%, cuenta como tablero entero, sino como medio tablero
+                if use_rate > 40.0:
                     cantidad = 1.0
                 else:
                     cantidad = 0.5
-                
+
                 # Agregar al diccionario agrupado por color
                 if identifier in tableros:
                     tableros[identifier] += cantidad
                 else:
                     tableros[identifier] = cantidad
-            
+
             # FINAL CONSULTA BATCH HAIXUN
 
             # Procesar cada color y su cantidad total
             for identifier, cantidad in tableros.items():
-                
+
                 # AGREGO TABLERO POR COLOR
                 producto = ProductoModel.objects.using('ferretero').filter(id=identifier).first()
                 if producto:
@@ -170,7 +169,7 @@ class BDFerreteria():
                         mm_manual = tipos.get("manual", 0)
                         mm_auto = tipos.get("auto", 0)
                         mm_total = mm_manual + mm_auto
-                        
+
                         if mm_total > 0:
                             canto = ProductoModel.objects.using('ferretero').filter(id=canto_id).first()
                             if canto:
@@ -181,12 +180,12 @@ class BDFerreteria():
                                         'mm_total': 0,
                                         'material_id': material_id
                                     }
-                                
+
                                 cantos_pendientes[canto_id]['mm_total'] += mm_total
 
                                 # Acumular instalaciones por tipo
                                 grosor = get_edgebanding_thickness(canto.descripcion)
-                                
+
                                 # Procesar instalación manual
                                 if mm_manual > 0:
                                     instalacion_manual_id = MANUAL_THICKNESS_MAP.get(grosor, "1212")
@@ -198,7 +197,7 @@ class BDFerreteria():
                                                 'mm_total': 0
                                             }
                                         instalaciones_pendientes[instalacion_manual_id]['mm_total'] += mm_manual
-                                
+
                                 # Procesar instalación auto
                                 if mm_auto > 0:
                                     instalacion_auto_id = AUTO_THICKNESS_MAP.get(grosor, "260")

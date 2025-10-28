@@ -23,8 +23,10 @@ class XMLGenerator:
             material, qty, size, mapsType, bandings, plateNickName, points, holes, slottings = line
             idm, name, height = material
 
-
-            bf, bb, bl, br = bandings
+            # Parece que el optimizador entrega las etiquetas en modo espejo,
+            # lo que sucede es que bf, bb, bl, br = bandings , donde left y right parece ser correcto
+            # pero lo vamos a invertir para que no sea modo espejo
+            bf, bb, br, bl = bandings
 
             #bandingBack="0.4" bandingRight="3" bandingFront="0" bandingLeft="0"
 
