@@ -23,6 +23,26 @@ class ProjectView(View):
         #return redirect(f"https://savec.pe/cotizacion/pdf/cotizacion-{optimization.order}.pdf")
         return redirect(f"https://savec.pe/quotation/pdf/{optimization.order}.pdf")
 
+
+class ProjectsView(View):
+    def get(self, request):
+        queryset = OptimizationModel.objects.all().order_by("-created_at")
+        projects = []
+        for optimization in queryset:
+            projects.append(
+                {
+                    "project": optimization.project,
+                    "id": optimization.id,
+                    "name": optimization.name,
+                    "started_at": optimization.started_at.isoformat() if optimization.started_at else None,
+                    "status": optimization.status,
+                    "success": optimization.success,
+                    "files": optimization.files if optimization.files is not None else [],
+                    "order": optimization.order,
+                }
+            )
+        return JsonResponse(projects, safe=False)
+
 def XMLView(request, id):
     """Vista personalizada para servir PDFs de proyectos"""
     document_root = os.path.join(settings.STATIC_ROOT, 'projects')

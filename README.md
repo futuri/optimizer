@@ -58,4 +58,4 @@ shutdown /r /t 0
 C:\core\.bin\git\bin\git.exe pull origin master
 
 ### OBtener productos
-C:\core>C:\core\.venv\Scripts\python.exe .\manage.py productos
+C:\core\.venv\Scripts\python.exe .\manage.py productos
