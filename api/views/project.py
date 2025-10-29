@@ -26,7 +26,7 @@ class ProjectView(View):
 
 class ProjectsView(View):
     def get(self, request):
-        queryset = OptimizationModel.objects.all().order_by("-created_at")
+        queryset = OptimizationModel.objects.all().order_by("-created_at")[:20]
         projects = []
         for optimization in queryset:
             projects.append(
