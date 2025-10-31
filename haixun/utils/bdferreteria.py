@@ -194,6 +194,7 @@ class BDFerreteriaUtil():
                                     if instalacion_manual:
                                         if instalacion_manual_id not in instalaciones_pendientes:
                                             instalaciones_pendientes[instalacion_manual_id] = {
+                                                'tipo': 'manual',
                                                 'producto': instalacion_manual,
                                                 'mm_total': 0
                                             }
@@ -206,6 +207,7 @@ class BDFerreteriaUtil():
                                     if instalacion_auto:
                                         if instalacion_auto_id not in instalaciones_pendientes:
                                             instalaciones_pendientes[instalacion_auto_id] = {
+                                                'tipo': 'auto',
                                                 'producto': instalacion_auto,
                                                 'mm_total': 0
                                             }
@@ -238,7 +240,11 @@ class BDFerreteriaUtil():
                 instalacion = data['producto']
                 mm_total = data['mm_total']
 
-                metros = math.ceil(mm_total / 1000.0)
+                if data['tipo'] == 'manual':
+                    mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
+                    metros = math.ceil(mm_con_desperdicio / 1000.0)
+                else:
+                    metros = round(mm_total / 1000.0, 2)
 
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
@@ -246,7 +252,7 @@ class BDFerreteriaUtil():
                     idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                     factor=instalacion.factor,
                     estado=0,
-                    descripcion=instalacion.descripcion,
+                    descripcion=instalacion.descripcion + " [#" + str(instalacion_id) + "]",
                     unidad=instalacion.umedidav,
                     dscto=0,
                     cantidad=float(metros),
