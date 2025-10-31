@@ -1,9 +1,9 @@
 from haixun.models.batch import Batch as BatchModel
-from haixun.models.edgeinfo import Edgeinfo as EdgeinfoModel
-from haixun.models.inputpminfo import Inputpminfo as InputpminfoModel
-from haixun.models.inputominfo import Inputominfo as InputominfoModel
-from haixun.models.outrecs import Outrecs as OutrecsModel
-from haixun.models.orderinfo import Orderinfo as OrderinfoModel
+from haixun.models.batch import Edgeinfo as EdgeinfoModel
+from haixun.models.batch import Inputpminfo as InputpminfoModel
+from haixun.models.batch import Inputominfo as InputominfoModel
+from haixun.models.batch import Outrecs as OutrecsModel
+from haixun.models.batch import Orderinfo as OrderinfoModel
 from datetime import datetime
 import uuid
 

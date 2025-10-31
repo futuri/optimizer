@@ -5,15 +5,16 @@ from sale.models.bdferreteria import PedidoDetalle as PedidoDetalleModel
 from datetime import datetime, timedelta
 import decimal
 from haixun.models.batch import Batch as BatchModel
-from haixun.models.optsolution import OptSolution as OptSolutionModel
-from haixun.models.pmproduceinfo import Pmproduceinfo as PmproduceinfoModel
+from haixun.models.batch import Optsolution as OptSolutionModel
+from haixun.models.batch import Pmproduceinfo as PmproduceinfoModel
 from api.utils import get_edgebanding_thickness
 from api.utils import edgebanding as EdgebandingUtil
 import math
 import shutil
 from django.db.models import F
 
-class BDFerreteria():
+class BDFerreteriaUtil():
+
     def pedido(project_id, optimization):
 
         RUC_ID = 6

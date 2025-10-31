@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand
 import pyodbc
 from haixun.models.batch import Batch as BatchModel
 from datetime import datetime
-from haixun.models.pmproduceinfo import Pmproduceinfo as PmproduceinfoModel
+from haixun.models.batch import Pmproduceinfo as PmproduceinfoModel
 
 class Command(BaseCommand):
     help = 'Prueba guardar base de datos'
