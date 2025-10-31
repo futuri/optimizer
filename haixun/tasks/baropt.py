@@ -233,7 +233,7 @@ class BarOpt:
 
             with redis.lock("LOCK", blocking=True, timeout=60):
                 emit_progress(53, "Generando pedido...")
-                pedido = BDFerreteria.pedido(project_id=project_id, optimization=optimization)
+                pedido = BDFerreteriaUtil.pedido(project_id=project_id, optimization=optimization)
                 if pedido.get("status") == "success":
                     optimization.mark_finished(order=pedido.get("id"))
                     emit_progress(55, "Pedido generado exitosamente.")
