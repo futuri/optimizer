@@ -216,9 +216,8 @@ class BDFerreteriaUtil():
                 canto = data['producto']
                 mm_total = data['mm_total']
                 material_id = data['material_id']
-                
-                mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
-                metros = round(math.ceil(mm_con_desperdicio / 1000.0), 2)
+
+                metros = math.ceil(mm_total / 1000.0)
 
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
@@ -238,9 +237,8 @@ class BDFerreteriaUtil():
             for instalacion_id, data in instalaciones_pendientes.items():
                 instalacion = data['producto']
                 mm_total = data['mm_total']
-                
-                mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
-                metros = round(math.ceil(mm_con_desperdicio / 1000.0), 2)
+
+                metros = math.ceil(mm_total / 1000.0)
 
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
