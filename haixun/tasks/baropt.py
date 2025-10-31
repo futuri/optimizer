@@ -228,7 +228,8 @@ class BarOpt:
                 save_optimized_dlg.wait('visible', timeout=30)
                 save_optimized_dlg.set_focus()
                 save_optimized_dlg.child_window(auto_id="txtBatchRemark").type_keys(fr"OPT{project_id}{{ENTER}}")
-                save_optimized_dlg.child_window(auto_id="btnXConfirm").type_keys("{ENTER}")
+                #save_optimized_dlg.child_window(auto_id="btnXConfirm").type_keys("{ENTER}")
+                save_optimized_dlg.child_window(auto_id="btnXConfirm").click_input()
                 emit_progress(50, "Optimización guardada.")
 
             with redis.lock("LOCK", blocking=True, timeout=60):
