@@ -15,6 +15,7 @@ def edgebanding(data: dict) -> dict:
         edges = special.get("edges")
         borders = special.get("borders")
 
+        #EN ESTA DATA PRIORIZA LOS EDGES(seria cantos especiales) SOBRE LOS BORDERS (seria la usada de 4 caracteres)
         source_data = None
         if edges is not None and isinstance(edges, dict) and edges:
             source_data = edges
