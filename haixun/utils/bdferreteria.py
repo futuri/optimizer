@@ -213,13 +213,13 @@ class BDFerreteriaUtil():
                                             }
                                         instalaciones_pendientes[instalacion_auto_id]['mm_total'] += mm_auto
 
-            # Crear cantos acumulados
+            # Crear cantos acumulados / tapacantos
             for canto_id, data in cantos_pendientes.items():
                 canto = data['producto']
                 mm_total = data['mm_total']
                 material_id = data['material_id']
 
-                metros = math.ceil(mm_total / 1000.0)
+                metros = round(mm_total / 1000, 1)
 
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
@@ -242,9 +242,9 @@ class BDFerreteriaUtil():
 
                 if data['tipo'] == 'manual':
                     mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
-                    metros = math.ceil(mm_con_desperdicio / 1000.0)
+                    metros = math.ceil(mm_con_desperdicio / 1000)
                 else:
-                    metros = round(mm_total / 1000.0, 2)
+                    metros = round(mm_total / 1000, 1)
 
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
