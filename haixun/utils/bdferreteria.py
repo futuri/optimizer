@@ -219,7 +219,8 @@ class BDFerreteriaUtil():
                 mm_total = data['mm_total']
                 material_id = data['material_id']
 
-                metros = round(mm_total / 1000, 1)
+                mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
+                metros = round(math.ceil(mm_con_desperdicio / 1000.0), 2)
 
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,
@@ -240,11 +241,8 @@ class BDFerreteriaUtil():
                 instalacion = data['producto']
                 mm_total = data['mm_total']
 
-                if data['tipo'] == 'manual':
-                    mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
-                    metros = math.ceil(mm_con_desperdicio / 1000)
-                else:
-                    metros = round(mm_total / 1000, 1)
+                mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
+                metros = round(math.ceil(mm_con_desperdicio / 1000.0), 2)
 
                 done = PedidoDetalleModel.objects.using('ferretero').create(
                     idpedido=pedido.id,

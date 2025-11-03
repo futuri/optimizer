@@ -59,3 +59,6 @@ C:\core\.bin\git\bin\git.exe pull origin master
 
 ### OBtener productos
 C:\core\.venv\Scripts\python.exe .\manage.py productos
+
+### Copiar mdb de backup
+copy /Y "C:\core\.bin\HaiXun\Backup\Batch.mdb" "C:\core\.bin\HaiXun\"
