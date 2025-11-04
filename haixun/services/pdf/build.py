@@ -1,13 +1,19 @@
 
 from collections import defaultdict
 from html import escape
-from typing import Dict, Iterable, Tuple
+from typing import Dict, Iterable, Optional, Tuple
 
 
 class BuildSVG:
     """Render rectangular layouts into simple SVG pages."""
 
     COLOR_CANVAS_MAP: Dict[int, Tuple[float, float]] = {591: (2440.0, 2150.0)}
+    EDGE_COLOR_MAP: Dict[int, str] = {1: "#1565c0", 2: "#1565c0", 3: "#1565c0", 4: "#d32f2f"}
+    EDGE_DEFAULT_COLOR: str = "#2e7d32"
+    EDGE_STROKE_WIDTH: float = 3.0
+    EDGE_INSET: float = 20.0
+    EDGE_LABEL_FONT_SIZE: float = 50.0
+    EDGE_LABEL_TEXT_OFFSET: float = 10.0
 
     @classmethod
     def generate(cls, items: Iterable[Dict]) -> Dict[int, str]:
@@ -76,12 +82,14 @@ class BuildSVG:
             cx, cy = x + w / 2.0, y + h / 2.0
             transform = f' transform="rotate({angle} {cx} {cy})"' if angle else ""
 
+            edge_values = BuildSVG._edge_annotations(item, w, h)
+
             # Build text labels
             name = escape(str(item.get("Name", "")).strip())
-            remark = escape(str(item.get("Remark2", "")).strip())
+            #remark = escape(str(item.get("Remark2", "")).strip())
             text_lines = [name] if name else []
-            if remark:
-                text_lines.append(remark)
+            #if remark:
+            #    text_lines.append(remark)
 
             # Render text
             text_svg = ""
@@ -97,12 +105,113 @@ class BuildSVG:
                         f'dominant-baseline="middle">{content}</text>\n'
                     )
 
+            edge_svg = BuildSVG._render_edges(x, y, w, h, edge_values)
+
             body.append(
-                f'  <g{transform}>\n'
+                f'  <g>\n' #{transform}
                 f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" '
                 f'fill="none" stroke="#333" stroke-width="1"/>\n'
+                f'{edge_svg}'
                 f'{text_svg}'
                 f'  </g>\n'
             )
 
         return f"{header}{''.join(body)}</svg>"
+
+    @classmethod
+    def _edge_annotations(cls, item: Dict, width: float, height: float) -> Dict[str, Optional[Tuple[int, str]]]:
+        """Parse edge annotations from Remark2 into individual sides."""
+        raw_remark = str(item.get("Remark2", "") or "")
+        tokens = [token.strip() for token in raw_remark.replace(",", " ").split() if token.strip()]
+
+        extracted: Dict[str, list] = {"long": [], "short": []}
+        for token in tokens:
+            if "-" not in token:
+                continue
+            orientation, value = token.split("-", 1)
+            orientation = orientation.lower()
+            if orientation not in extracted:
+                continue
+            try:
+                value_int = int(value)
+            except ValueError:
+                continue
+            extracted[orientation].append((value_int, f"{orientation}-{value_int}"))
+
+        if width >= height:
+            long_sides = ["top", "bottom"]
+            short_sides = ["left", "right"]
+        else:
+            long_sides = ["left", "right"]
+            short_sides = ["top", "bottom"]
+
+        edges: Dict[str, Optional[Tuple[int, str]]] = {"top": None, "bottom": None, "left": None, "right": None}
+        for sides, values in ((long_sides, extracted["long"]), (short_sides, extracted["short"])):
+            for side, pair in zip(sides, values):
+                edges[side] = pair
+
+        return edges
+
+    @classmethod
+    def _edge_color(cls, info: Optional[Tuple[int, str]]) -> str:
+        value = info[0] if info else None
+        return cls.EDGE_COLOR_MAP.get(value, cls.EDGE_DEFAULT_COLOR)
+
+    @classmethod
+    def _render_edges(cls, x: float, y: float, width: float, height: float, edges: Dict[str, Optional[Tuple[int, str]]]) -> str:
+        """Render colored edge lines based on provided annotations."""
+        inset = cls.EDGE_INSET
+        segments = {
+            "top": (x + inset, y + inset, x + width - inset, y + inset),
+            "bottom": (x + inset, y + height - inset, x + width - inset, y + height - inset),
+            "left": (x + inset, y + inset, x + inset, y + height - inset),
+            "right": (x + width - inset, y + inset, x + width - inset, y + height - inset),
+        }
+
+        svg_parts = []
+        for side in ("top", "bottom", "left", "right"):
+            x1, y1, x2, y2 = segments[side]
+            color = cls._edge_color(edges.get(side))
+            svg_parts.append(
+                f'    <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+                f'stroke="{color}" stroke-width="{cls.EDGE_STROKE_WIDTH}" stroke-linecap="square"/>'
+                "\n"
+            )
+
+            if edges.get(side):
+                _, label = edges[side]
+                if label:
+                    svg_parts.append(cls._edge_label_svg(side, label, x1, y1, x2, y2))
+
+        return "".join(svg_parts)
+
+    @classmethod
+    def _edge_label_svg(cls, side: str, label: str, x1: float, y1: float, x2: float, y2: float) -> str:
+        """Create SVG text describing the edge annotation."""
+        label_escaped = escape(label)
+        offset = cls.EDGE_LABEL_TEXT_OFFSET
+        font_size = cls.EDGE_LABEL_FONT_SIZE
+        if side in {"top", "bottom"}:
+            center_x = (x1 + x2) / 2.0
+            base_y = y1 if side == "top" else y1
+            text_y = base_y + (offset if side == "top" else -offset)
+            baseline = "middle"
+            return (
+                f'    <text x="{center_x}" y="{text_y}" font-family="Arial" '
+                f'font-size="{font_size}" text-anchor="middle" dominant-baseline="{baseline}">{label_escaped}</text>\n'
+            )
+
+        center_y = (y1 + y2) / 2.0
+        if side == "left":
+            text_x = x1 + offset
+            anchor = "start"
+        else:
+            text_x = x1 - offset
+            anchor = "end"
+
+        return (
+            f'    <text x="{text_x}" y="{center_y}" font-family="Arial" '
+            f'font-size="{font_size}" text-anchor="{anchor}" dominant-baseline="middle">{label_escaped}</text>\n'
+        )
+
+        return "".join(svg_parts)
