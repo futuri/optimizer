@@ -3,13 +3,15 @@ from collections import defaultdict
 from html import escape
 from typing import Dict, Iterable, Optional, Tuple
 
+from sale.models.bdferreteria import Producto as ProductoModel
+
 
 class BuildSVG:
     """Render rectangular layouts into simple SVG pages."""
 
     COLOR_CANVAS_MAP: Dict[int, Tuple[float, float]] = {591: (2440.0, 2150.0)}
-    EDGE_COLOR_MAP: Dict[int, str] = {1: "#1565c0", 2: "#1565c0", 3: "#1565c0", 4: "#d32f2f"}
-    EDGE_DEFAULT_COLOR: str = "#2e7d32"
+    EDGE_COLOR_MAP: Dict[int, str] = {1: "#003cff", 2: "#003cff", 3: "#003cff", 4: "#ff0000"}
+    EDGE_DEFAULT_COLOR: str = "#00b909"
     EDGE_STROKE_WIDTH: float = 3.0
     EDGE_INSET: float = 20.0
     EDGE_LABEL_FONT_SIZE: float = 50.0
@@ -20,16 +22,42 @@ class BuildSVG:
         """Build SVG strings grouped by page and print the result."""
         items_list = [raw for raw in (items or []) if isinstance(raw, dict)]
 
-        # Resolve canvas size from first item color or use default
+        # Resolve canvas size from product linked to color if possible
         width, height = (2440.0, 2150.0)
         for item in items_list:
+            color_value = item.get("Color")
             try:
-                color = int(item.get("Color"))
-                if color in cls.COLOR_CANVAS_MAP:
-                    width, height = cls.COLOR_CANVAS_MAP[color]
-                    break
+                color_id = int(color_value)
             except (TypeError, ValueError):
                 continue
+
+            preset = cls.COLOR_CANVAS_MAP.get(color_id)
+            if preset:
+                width, height = preset
+                break
+
+            product = (
+                ProductoModel.objects.using("ferretero")
+                .filter(id=color_id)
+                .values("largo", "ancho")
+                .first()
+            )
+            if not product:
+                continue
+
+            largo, ancho = product.get("largo"), product.get("ancho")
+            if largo is None or ancho is None:
+                continue
+
+            try:
+                board_width = float(largo)
+                board_height = float(ancho)
+            except (TypeError, ValueError):
+                continue
+
+            if board_width > 0 and board_height > 0:
+                width, height = board_width, board_height
+                break
 
         # Group by page
         pages: Dict[int, list] = defaultdict(list)
@@ -108,7 +136,7 @@ class BuildSVG:
             edge_svg = BuildSVG._render_edges(x, y, w, h, edge_values)
 
             body.append(
-                f'  <g>\n' #{transform}
+                f'  <g{transform}>\n'
                 f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" '
                 f'fill="none" stroke="#333" stroke-width="1"/>\n'
                 f'{edge_svg}'
@@ -213,5 +241,3 @@ class BuildSVG:
             f'    <text x="{text_x}" y="{center_y}" font-family="Arial" '
             f'font-size="{font_size}" text-anchor="{anchor}" dominant-baseline="middle">{label_escaped}</text>\n'
         )
-
-        return "".join(svg_parts)
