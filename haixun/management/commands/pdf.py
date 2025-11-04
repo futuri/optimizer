@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from haixun.services.pdf.build import BuildSVG
-from haixun.models.batch import Batch as BatchModel, Outrecs as OutrecsModel
+from haixun.models.batch import Batch as BatchModel, Edgeinfo as EdgeinfoModel, Outrecs as OutrecsModel
 
 
 class Command(BaseCommand):
@@ -30,6 +30,8 @@ class Command(BaseCommand):
             'bitxuanzhuan',
             'paiyno',
             'color',
+            'pmid',
+            'makemodel',
         )
 
         def as_float(value, default=0.0):
@@ -53,8 +55,9 @@ class Command(BaseCommand):
                 return default
             return str(value)
 
-        items = [
-            {
+        items = []
+        for row in as_dicts:
+            item = {
                 'Width': as_float(row['width']),
                 'Height': as_float(row['height']),
                 'X': as_float(row['x']),
@@ -65,8 +68,28 @@ class Command(BaseCommand):
                 'PaiYNo': as_int(row['paiyno']),
                 'Color': as_str(row['color']),
             }
-            for row in as_dicts
-        ]
+
+            makemodel = as_str(row['makemodel']).strip()
+            pmid = as_str(row['pmid']).strip()
+            if makemodel and pmid:
+                cuts = list(
+                    EdgeinfoModel.objects.using(using_alias)
+                    .filter(cutmodelid=pmid, batchid=batch.id)
+                    .values(
+                        'beginhorlx',
+                        'beginverly',
+                        'endhorlx',
+                        'endverly',
+                        'arcrlength',
+                    )
+                )
+                if cuts:
+                    item['Cuts'] = cuts
+
+            items.append(item)
+
+        print(f'Total items to process: {len(items)}')
+        print(items)
 
         if not items:
             self.stdout.write(self.style.WARNING('No se encontraron registros en OutRecs con los filtros indicados.'))
