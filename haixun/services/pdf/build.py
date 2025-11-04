@@ -16,6 +16,8 @@ class BuildSVG:
     EDGE_INSET: float = 20.0
     EDGE_LABEL_FONT_SIZE: float = 50.0
     EDGE_LABEL_TEXT_OFFSET: float = 10.0
+    CUT_STROKE_COLOR: str = "#424242"
+    CUT_STROKE_WIDTH: float = 2.5
 
     @classmethod
     def generate(cls, items: Iterable[Dict]) -> Dict[int, str]:
@@ -110,6 +112,9 @@ class BuildSVG:
             cx, cy = x + w / 2.0, y + h / 2.0
             transform = f' transform="rotate({angle} {cx} {cy})"' if angle else ""
 
+            cuts = item.get("Cuts")
+            geometry_svg = BuildSVG._render_geometry(x, y, cuts)
+
             edge_values = BuildSVG._edge_annotations(item, w, h)
 
             # Build text labels
@@ -134,17 +139,88 @@ class BuildSVG:
                     )
 
             edge_svg = BuildSVG._render_edges(x, y, w, h, edge_values)
+            shape_svg = geometry_svg or (
+                f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" '
+                f'fill="none" stroke="#333" stroke-width="1"/>'
+                "\n"
+            )
 
             body.append(
-                f'  <g{transform}>\n'
-                f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" '
-                f'fill="none" stroke="#333" stroke-width="1"/>\n'
+                f'  <g>\n'
+                f'{shape_svg}'
                 f'{edge_svg}'
                 f'{text_svg}'
                 f'  </g>\n'
             )
 
         return f"{header}{''.join(body)}</svg>"
+
+    @classmethod
+    def _render_geometry(cls, x: float, y: float, cuts: Optional[Iterable[Dict]]) -> str:
+        """Render a custom geometry path when edge cut instructions are provided."""
+        if not cuts:
+            return ""
+
+        segments = []
+        for entry in cuts:
+            start_x = cls._safe_float(entry.get("beginhorlx"))
+            start_y = cls._safe_float(entry.get("beginverly"))
+            end_x = cls._safe_float(entry.get("endhorlx"))
+            end_y = cls._safe_float(entry.get("endverly"))
+            radius = cls._safe_float(entry.get("arcrlength"), allow_zero=True)
+
+            if None in (start_x, start_y, end_x, end_y):
+                continue
+
+            segments.append((start_x, start_y, end_x, end_y, radius or 0.0))
+
+        if not segments:
+            return ""
+
+        path_commands = []
+        first_start_x, first_start_y, *_ = segments[0]
+        current_x = x + first_start_x
+        current_y = y + first_start_y
+        path_commands.append(f"M {current_x:.3f} {current_y:.3f}")
+
+        for start_x, start_y, end_x, end_y, radius in segments:
+            seg_start_x = x + start_x
+            seg_start_y = y + start_y
+            if abs(seg_start_x - current_x) > 1e-3 or abs(seg_start_y - current_y) > 1e-3:
+                path_commands.append(f"M {seg_start_x:.3f} {seg_start_y:.3f}")
+                current_x, current_y = seg_start_x, seg_start_y
+
+            absolute_end_x = x + end_x
+            absolute_end_y = y + end_y
+            if radius:
+                r = abs(radius)
+                sweep = 1 if radius >= 0 else 0
+                path_commands.append(
+                    f"A {r:.3f} {r:.3f} 0 0 {sweep} {absolute_end_x:.3f} {absolute_end_y:.3f}"
+                )
+            else:
+                path_commands.append(f"L {absolute_end_x:.3f} {absolute_end_y:.3f}")
+
+            current_x, current_y = absolute_end_x, absolute_end_y
+
+        first_point = (x + first_start_x, y + first_start_y)
+        if abs(current_x - first_point[0]) < 1e-3 and abs(current_y - first_point[1]) < 1e-3:
+            path_commands.append("Z")
+
+        d_attr = " ".join(path_commands)
+        return (
+            f'    <path d="{d_attr}" fill="none" stroke="{cls.CUT_STROKE_COLOR}" '
+            f'stroke-width="{cls.CUT_STROKE_WIDTH}" stroke-linejoin="round" stroke-linecap="round"/>\n'
+        )
+
+    @staticmethod
+    def _safe_float(value: Optional[object], allow_zero: bool = False) -> Optional[float]:
+        if value in (None, ""):
+            return 0.0 if allow_zero else None
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return 0.0 if allow_zero else None
 
     @classmethod
     def _edge_annotations(cls, item: Dict, width: float, height: float) -> Dict[str, Optional[Tuple[int, str]]]:
