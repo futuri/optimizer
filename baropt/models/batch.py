@@ -1,0 +1,83 @@
+from django.db import models
+
+
+class Batch(models.Model):
+    batchname = models.CharField(max_length=255, blank=True, null=True)
+    batchsavetime = models.DateTimeField(blank=True, null=True)
+    batchremark = models.CharField(max_length=255, blank=True, null=True)
+    accountid = models.CharField(max_length=50, blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = "Batch"
+
+
+class Outrecs(models.Model):
+    orderno = models.BigIntegerField(blank=True, null=True)
+    name = models.CharField(max_length=50, blank=True, null=True)
+    width = models.FloatField(blank=True, null=True)
+    height = models.FloatField(blank=True, null=True)
+    thickness = models.FloatField(blank=True, null=True)
+    num = models.BigIntegerField(blank=True, null=True)
+    makemodel = models.CharField(max_length=50, blank=True, null=True)
+    cutwidth = models.CharField(max_length=50, blank=True, null=True)
+    sglcabinet = models.CharField(max_length=50, blank=True, null=True)
+    isnotxuanz = models.BooleanField(blank=True, null=True)
+    color = models.CharField(max_length=50, blank=True, null=True)
+    barcode = models.CharField(max_length=50, blank=True, null=True)
+    barcode1 = models.CharField(max_length=50, blank=True, null=True)
+    remark = models.CharField(max_length=50, blank=True, null=True)
+    remark1 = models.CharField(max_length=50, blank=True, null=True)
+    remark2 = models.CharField(max_length=50, blank=True, null=True)
+    vi = models.FloatField(blank=True, null=True)
+    pmid = models.CharField(max_length=50, blank=True, null=True)
+    x = models.FloatField(blank=True, null=True)
+    y = models.FloatField(blank=True, null=True)
+    bitxuanzhuan = models.BigIntegerField(blank=True, null=True)
+    bitoverturn = models.BigIntegerField(blank=True, null=True)
+    downcutpoint = models.BigIntegerField(blank=True, null=True)
+    paiyno = models.BigIntegerField(blank=True, null=True)
+    batchid = models.BigIntegerField(blank=True, null=True)
+    dealername = models.CharField(max_length=50, blank=True, null=True)
+    paiyangmaxnum = models.BigIntegerField(blank=True, null=True)
+
+    class Meta:
+        db_table = "OutRecs"
+
+
+class Optsolution(models.Model):
+    originmatinfo = models.CharField(max_length=50, blank=True, null=True)
+    lscutsolution = models.CharField(max_length=1073741823, blank=True, null=True)
+    yuliao = models.FloatField(blank=True, null=True)
+    origmatusenum = models.BigIntegerField(blank=True, null=True)
+    userate = models.CharField(max_length=50, blank=True, null=True)
+    batchid = models.BigIntegerField(blank=True, null=True)
+    originmatcolor = models.CharField(max_length=255, blank=True, null=True)
+
+    class Meta:
+        db_table = "OptSolution"
+
+
+class Inputpminfo(models.Model):
+    orderno = models.BigIntegerField(blank=True, null=True)
+    name = models.CharField(max_length=50, blank=True, null=True)
+    width = models.FloatField(blank=True, null=True)
+    height = models.FloatField(blank=True, null=True)
+    thickness = models.FloatField(blank=True, null=True)
+    num = models.BigIntegerField(blank=True, null=True)
+    makemodel = models.CharField(max_length=50, blank=True, null=True)
+    cutwidth = models.CharField(max_length=50, blank=True, null=True)
+    sglcabinet = models.CharField(max_length=50, blank=True, null=True)
+    isnotxuanz = models.BooleanField(blank=True, null=True)
+    color = models.CharField(max_length=50, blank=True, null=True)
+    barcode = models.CharField(max_length=100, blank=True, null=True)
+    barcode1 = models.CharField(max_length=50, blank=True, null=True)
+    remark = models.CharField(max_length=50, blank=True, null=True)
+    remark1 = models.CharField(max_length=50, blank=True, null=True)
+    remark2 = models.CharField(max_length=50, blank=True, null=True)
+    pmid = models.CharField(max_length=50, blank=True, null=True)
+    batchid = models.BigIntegerField(blank=True, null=True)
+    dealername = models.CharField(max_length=50, blank=True, null=True)
+
+    class Meta:
+        db_table = 'InputPMInfo'

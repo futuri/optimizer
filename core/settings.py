@@ -51,7 +51,8 @@ INSTALLED_APPS = [
     'celery',
     'haixun',
     'optimization',
-    'sale'
+    'sale',
+    'baropt',
 ]
 
 MIDDLEWARE = [
