@@ -196,7 +196,8 @@ class BDFerreteriaUtil():
                                             instalaciones_pendientes[instalacion_manual_id] = {
                                                 'tipo': 'manual',
                                                 'producto': instalacion_manual,
-                                                'mm_total': 0
+                                                'mm_total': 0,
+                                                'material_id': material_id
                                             }
                                         instalaciones_pendientes[instalacion_manual_id]['mm_total'] += mm_manual
 
@@ -209,7 +210,8 @@ class BDFerreteriaUtil():
                                             instalaciones_pendientes[instalacion_auto_id] = {
                                                 'tipo': 'auto',
                                                 'producto': instalacion_auto,
-                                                'mm_total': 0
+                                                'mm_total': 0,
+                                                'material_id': material_id
                                             }
                                         instalaciones_pendientes[instalacion_auto_id]['mm_total'] += mm_auto
 
@@ -240,6 +242,7 @@ class BDFerreteriaUtil():
             for instalacion_id, data in instalaciones_pendientes.items():
                 instalacion = data['producto']
                 mm_total = data['mm_total']
+                material_id = data['material_id']
 
                 mm_con_desperdicio = mm_total * DESPERDICIO_CANTOS
                 metros = round(math.ceil(mm_con_desperdicio / 1000.0), 2)
@@ -250,7 +253,7 @@ class BDFerreteriaUtil():
                     idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                     factor=instalacion.factor,
                     estado=0,
-                    descripcion=instalacion.descripcion + " [#" + str(instalacion_id) + "]",
+                    descripcion=instalacion.descripcion + " [#" + str(material_id) + "]",
                     unidad=instalacion.umedidav,
                     dscto=0,
                     cantidad=float(metros),
