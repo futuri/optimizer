@@ -335,14 +335,14 @@ class BDFerreteriaUtil():
                             'importe': 0
                         }
                     )
-                    
+
                     if created:
                         detalle_adicional.cantidad = cantidad
                         detalle_adicional.importe = precio * decimal.Decimal(cantidad)
                     else:
                         detalle_adicional.cantidad = F('cantidad') + cantidad
                         detalle_adicional.importe = F('importe') + (precio * decimal.Decimal(cantidad))
-                    
+
                     detalle_adicional.save()
 
             #FIN DE SERVICIOS ADICIONALES
@@ -364,6 +364,8 @@ class BDFerreteriaUtil():
             #file.append(f"https://optimizer.savec.pe/api/project/{project_id}_edges.pdf?v={datetime.now().timestamp()}")
             file.append(f"https://optimizer.savec.pe/api/project/{project_id}.xml?v={datetime.now().timestamp()}")
             file.append(f"https://optimizer.savec.pe/api/project/{project_id}.zip?v={datetime.now().timestamp()}")
+            file.append(f"https://optimiza.savec.pe/project/{project_id}/")
+            file.append(f"https://optimiza.savec.pe/conformity/{project_id}.pdf?v={datetime.now().timestamp()}")
             pedido.archivo = ",".join(file)
 
             pedido.save()
