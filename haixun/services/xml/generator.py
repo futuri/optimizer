@@ -54,7 +54,7 @@ class XMLGenerator:
                         plateNickName=plateNickName,  # es la decripcion del tablero
                         width=round(w, 1),
                         depth=round(d, 1),
-                        materialName=name,
+                        materialName="",
                         materialColor=idm,
                         height=height,
                         mapsType=mapsType,

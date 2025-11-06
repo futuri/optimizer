@@ -33,7 +33,7 @@ class OptimizeView(View):
         attrs = {
             'orderID': str(project_id),
             'orderName': str(project.get("name", ""))[:35],
-            'productNumber': str(project_id)[:5],
+            'productNumber': "",#str(project_id)[:5]
             'dealerName': 'SAVEC',
             'customerName': customer
         }
