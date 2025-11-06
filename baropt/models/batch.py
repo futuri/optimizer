@@ -1,5 +1,5 @@
 from django.db import models
-
+from rest_framework import serializers
 
 class Batch(models.Model):
     batchname = models.CharField(max_length=255, blank=True, null=True)
@@ -9,7 +9,6 @@ class Batch(models.Model):
 
     class Meta:
         db_table = "baropt_batch"
-
 
 class Outrecs(models.Model):
     orderno = models.BigIntegerField(blank=True, null=True)
@@ -120,3 +119,39 @@ class Pmproduceinfo(models.Model):
 
     class Meta:
         db_table = 'baropt_pmproduceinfo'
+
+
+
+class BatchSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Batch
+        fields = '__all__'
+
+class BatchSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Batch
+        fields = '__all__'
+
+
+class OutrecsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Outrecs
+        fields = '__all__'
+
+
+class OptsolutionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Optsolution
+        fields = '__all__'
+
+
+class InputpminfoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Inputpminfo
+        fields = '__all__'
+
+
+class PmproduceinfoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Pmproduceinfo
+        fields = '__all__'

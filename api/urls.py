@@ -23,4 +23,6 @@ urlpatterns = [
     path('project/<str:id>', ProjectView.as_view(), name='project'),
     path('screenshot/', ScreenshotView, name='screenshot'),
 
+    path('', include('baropt.urls')),
+
 ]

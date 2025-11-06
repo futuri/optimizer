@@ -50,8 +50,8 @@ class XMLGenerator:
                 plates.append(
                     Plate(
                         plateNumber=f"{counter:03}",
-                        CabinetName=attrs.get('CabinetName',''),
-                        plateNickName=plateNickName,
+                        CabinetName=name,# nombre del tablero
+                        plateNickName=plateNickName,  # es la decripcion del tablero
                         width=round(w, 1),
                         depth=round(d, 1),
                         materialName=name,

@@ -24,6 +24,6 @@ urlpatterns = [
     path('api/', include('api.urls')),
     re_path(r'^static/(?P<path>.*)$', serve, {
         'document_root': settings.STATIC_ROOT,
-        'show_indexes': True,
+        'show_indexes': False,
     }),
 ]
