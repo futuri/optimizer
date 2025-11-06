@@ -21,7 +21,9 @@ class ProjectView(View):
         optimization = OptimizationModel.objects.filter(project=id).first()
         #redirect https://savec.pe/cotizacion/pdf/cotizacion-${pedido.id}.pdf
         #return redirect(f"https://savec.pe/cotizacion/pdf/cotizacion-{optimization.order}.pdf")
-        return redirect(f"https://savec.pe/quotation/pdf/{optimization.order}.pdf")
+        #return redirect(f"https://savec.pe/quotation/pdf/{optimization.order}.pdf")
+
+        return redirect(f"http://sistema.savec.pe/pedido/pdfpedido/{optimization.order}")
 
 
 class ProjectsView(View):
