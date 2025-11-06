@@ -8,8 +8,7 @@ class Batch(models.Model):
     accountid = models.CharField(max_length=50, blank=True, null=True)
 
     class Meta:
-        managed = False
-        db_table = "Batch"
+        db_table = "baropt_batch"
 
 
 class Outrecs(models.Model):
@@ -42,12 +41,12 @@ class Outrecs(models.Model):
     paiyangmaxnum = models.BigIntegerField(blank=True, null=True)
 
     class Meta:
-        db_table = "OutRecs"
+        db_table = "baropt_outrecs"
 
 
 class Optsolution(models.Model):
     originmatinfo = models.CharField(max_length=50, blank=True, null=True)
-    lscutsolution = models.CharField(max_length=1073741823, blank=True, null=True)
+    lscutsolution = models.TextField(blank=True, null=True)
     yuliao = models.FloatField(blank=True, null=True)
     origmatusenum = models.BigIntegerField(blank=True, null=True)
     userate = models.CharField(max_length=50, blank=True, null=True)
@@ -55,7 +54,7 @@ class Optsolution(models.Model):
     originmatcolor = models.CharField(max_length=255, blank=True, null=True)
 
     class Meta:
-        db_table = "OptSolution"
+        db_table = "baropt_optsolution"
 
 
 class Inputpminfo(models.Model):
@@ -80,4 +79,44 @@ class Inputpminfo(models.Model):
     dealername = models.CharField(max_length=50, blank=True, null=True)
 
     class Meta:
-        db_table = 'InputPMInfo'
+        db_table = "baropt_inputpminfo"
+
+
+class Pmproduceinfo(models.Model):
+    orderno = models.BigIntegerField(blank=True, null=True)
+    name = models.CharField(max_length=50, blank=True, null=True)
+    width = models.CharField(max_length=50, blank=True, null=True)
+    height = models.CharField(max_length=50, blank=True, null=True)
+    thickness = models.CharField(max_length=50, blank=True, null=True)
+    num = models.CharField(max_length=50, blank=True, null=True)
+    makemodel = models.CharField(max_length=50, blank=True, null=True)
+    cutwidth = models.CharField(max_length=50, blank=True, null=True)
+    sglcabinet = models.CharField(max_length=50, blank=True, null=True)
+    isnotxuanz = models.BooleanField(blank=True, null=True)
+    color = models.CharField(max_length=50, blank=True, null=True)
+    barcode = models.CharField(max_length=50, blank=True, null=True)
+    barcode1 = models.CharField(max_length=50, blank=True, null=True)
+    remark = models.CharField(max_length=50, blank=True, null=True)
+    remark1 = models.CharField(max_length=50, blank=True, null=True)
+    remark2 = models.CharField(max_length=50, blank=True, null=True)
+    pmid = models.CharField(max_length=50, blank=True, null=True)
+    bandingfront = models.CharField(max_length=50, blank=True, null=True)
+    bandingback = models.CharField(max_length=50, blank=True, null=True)
+    bandingleft = models.CharField(max_length=50, blank=True, null=True)
+    bandingright = models.CharField(max_length=50, blank=True, null=True)
+    batchid = models.BigIntegerField(blank=True, null=True)
+    dealername = models.CharField(max_length=50, blank=True, null=True)
+    cabinetname = models.CharField(max_length=255, blank=True, null=True)
+    orderid = models.CharField(max_length=50, blank=True, null=True)
+    sideflag = models.CharField(max_length=255, blank=True, null=True)
+    bandingfronttype = models.CharField(max_length=255, blank=True, null=True)
+    bandingbacktype = models.CharField(max_length=255, blank=True, null=True)
+    bandinglefttype = models.CharField(max_length=255, blank=True, null=True)
+    bandingrighttype = models.CharField(max_length=255, blank=True, null=True)
+    bandingfrontaction = models.CharField(max_length=255, blank=True, null=True)
+    bandingbackaction = models.CharField(max_length=255, blank=True, null=True)
+    bandingleftaction = models.CharField(max_length=255, blank=True, null=True)
+    bandingrightaction = models.CharField(max_length=255, blank=True, null=True)
+
+    class Meta:
+        db_table = 'baropt_pmproduceinfo'

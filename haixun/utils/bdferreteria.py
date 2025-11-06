@@ -9,13 +9,18 @@ from haixun.models.batch import Optsolution as OptSolutionModel
 from haixun.models.batch import Pmproduceinfo as PmproduceinfoModel
 from api.utils import get_edgebanding_thickness
 from api.utils import edgebanding as EdgebandingUtil
+from baropt.utils.batch import BatchUtil
 import math
 import shutil
 from django.db.models import F
+from baropt.models.batch import Batch as BaroptBatchModel
+from baropt.models.batch import Optsolution as BaroptOptsolutionModel
+from baropt.models.batch import Pmproduceinfo as BaroptPmproduceinfoModel
 
 class BDFerreteriaUtil():
 
     def pedido(project_id, optimization):
+
 
         RUC_ID = 6
         DNI_ID = 1
@@ -86,11 +91,20 @@ class BDFerreteriaUtil():
                 observaciones=''
             )
 
-            # INICIO CONSULTA BATCH HAIXUN
-            batch = BatchModel.objects.using('batch').filter(batchremark=f"OPT{project_id}").first()
+            try:
+                BatchUtil.clone(project_id)
 
-            #batch = BatchModel.objects.using('batch').filter(batchremark='AAAAAA').first()
-            optsolution = OptSolutionModel.objects.using('batch').filter(batchid=batch.id).all()
+                # CONSULTO DIRECTAMENTE LA BD
+                batch = BaroptBatchModel.objects.using('default').filter(batchremark=f"OPT{project_id}").first()
+                optsolution = BaroptOptsolutionModel.objects.using('default').filter(batchid=batch.id).all()
+                pmproduceinfo = BaroptPmproduceinfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
+
+                BatchUtil.clean()
+            except Exception as e:
+                # INICIO CONSULTA BATCH HAIXUN
+                batch = BatchModel.objects.using('batch').filter(batchremark=f"OPT{project_id}").first()
+                optsolution = OptSolutionModel.objects.using('batch').filter(batchid=batch.id).all()
+                pmproduceinfo = PmproduceinfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
 
             # Agrupar por color y sumar cantidades
             tableros = {}
@@ -284,7 +298,6 @@ class BDFerreteriaUtil():
             ]
 
             servicios = {}
-            pmproduceinfo = PmproduceinfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
 
             for pmprodinfo in pmproduceinfo:
                 color = pmprodinfo.color
