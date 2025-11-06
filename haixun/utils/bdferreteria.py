@@ -376,10 +376,11 @@ class BDFerreteriaUtil():
 
             # Agregar archivos adjuntos
             file = []
-            file.append(f"https://optimizer.savec.pe/api/project/{project_id}.pdf?v={datetime.now().timestamp()}")
-            #file.append(f"https://optimizer.savec.pe/api/project/{project_id}_edges.pdf?v={datetime.now().timestamp()}")
-            file.append(f"https://optimizer.savec.pe/api/project/{project_id}.xml?v={datetime.now().timestamp()}")
-            file.append(f"https://optimizer.savec.pe/api/project/{project_id}.zip?v={datetime.now().timestamp()}")
+
+            file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}.pdf?v={datetime.now().timestamp()}")
+            #file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}_edges.pdf?v={datetime.now().timestamp()}")
+            file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}.xml?v={datetime.now().timestamp()}")
+            file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}.zip?v={datetime.now().timestamp()}")
             file.append(f"https://optimiza.savec.pe/project/{project_id}/")
             file.append(f"https://optimiza.savec.pe/conformity/{project_id}.pdf?v={datetime.now().timestamp()}")
             pedido.archivo = ",".join(file)

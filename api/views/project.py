@@ -45,13 +45,14 @@ class ProjectsView(View):
 
 def XMLView(request, id):
     """Vista personalizada para servir PDFs de proyectos"""
-    document_root = os.path.join(settings.STATIC_ROOT, 'projects')
+    document_root = os.path.join(settings.BASE_DIR, 'static', 'projects')
+    
     path = f'{id}/{id}.xml'
     return serve(request, path, document_root=document_root)
 
 def PDFView(request, id):
     """Vista personalizada para servir PDFs de proyectos"""
-    document_root = os.path.join(settings.STATIC_ROOT, 'projects')
+    document_root = os.path.join(settings.BASE_DIR, 'static', 'projects')
     path = f'{id}/{id}.pdf'
     return serve(request, path, document_root=document_root)
 
@@ -80,19 +81,19 @@ def PDFEdgesView(request, id):
 
 def DXFView(request, id):
     """Vista personalizada para servir archivos DXF de proyectos"""
-    document_root = os.path.join(settings.STATIC_ROOT, 'projects')
+    document_root = os.path.join(settings.BASE_DIR, 'static', 'projects')
     path = f'{id}/{id}_dxf.zip'
     return serve(request, path, document_root=document_root)
 
 def GCodeView(request, id):
     """Vista personalizada para servir archivos GCode de proyectos"""
-    document_root = os.path.join(settings.STATIC_ROOT, 'projects')
+    document_root = os.path.join(settings.BASE_DIR, 'static', 'projects')
     path = f'{id}/{id}_gcode.zip'
     return serve(request, path, document_root=document_root)
 
 def ZipView(request, id):
     """Vista personalizada para servir archivos GCode de proyectos"""
-    document_root = os.path.join(settings.STATIC_ROOT, 'projects')
+    document_root = os.path.join(settings.BASE_DIR, 'static', 'projects')
     path = f'{id}/{id}.zip'
     return serve(request, path, document_root=document_root)
 
