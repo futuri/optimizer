@@ -22,7 +22,6 @@ class OptimizeView(View):
         return JsonResponse({"message": "Optimización en proceso"}, status=202)
 
     def post(self, request):
-        print("OptimizeView POST called")
         #json data on body utf-8
         data = json.loads(request.body.decode('utf-8'))
         lines = json_to_lines(data)
