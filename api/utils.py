@@ -89,7 +89,6 @@ def json_to_lines(data: dict) -> list:
     lines = []
 
     for board in data.get("boards", []):
-        uuid = str(board.get("uuid", ""))
         # Obtener datos básicos del tablero
         material = (
             board.get("material", {}).get("id", ""),
@@ -170,7 +169,6 @@ def json_to_lines(data: dict) -> list:
 
         # Construir la línea completa para este tablero
         board_line = [
-            uuid,
             material,
             quantity,
             dimensions,
