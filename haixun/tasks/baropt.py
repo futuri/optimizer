@@ -167,18 +167,13 @@ class BarOpt:
                 select_xml_dlg.set_focus()
                 select_xml_dlg.type_keys(fr"{xml}{{ENTER}}")
 
-                has_content = None
-                attempts = 0
-                while has_content is None and attempts < 30:
-                    try:
-                        row_count = dgvPartsMaterial.item_count()
-                        print(f"Row count: {row_count}")
-                        if row_count > 0:
-                            has_content = True
-                            break
-                    except:
-                        time.sleep(0.5)
-                    attempts += 1
+                # Esperar a que se cargue el contenido con un timeout seguro
+                try:
+                    dgvPartsMaterial.wait('visible', timeout=30)
+                    # Pequeña pausa para asegurar que se renderice el contenido
+                    time.sleep(1)
+                except:
+                    emit_progress(15, "Advertencia: Timeout esperando. No se pudo determinar que la lista esta llena")
 
                 emit_progress(15, "Archivo XML cargado.")
 
