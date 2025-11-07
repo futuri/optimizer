@@ -20,7 +20,7 @@ class XMLGenerator:
         plates: list[Plate] = []
         counter = 0
         for idx, line in enumerate(lines):
-            material, qty, size, mapsType, bandings, plateNickName, points, holes, slottings = line
+            uuid, material, qty, size, mapsType, bandings, plateNickName, points, holes, slottings = line
             idm, name, height = material
 
             # Parece que el optimizador entrega las etiquetas en modo espejo,
@@ -54,7 +54,7 @@ class XMLGenerator:
                         plateNickName=plateNickName,  # es la decripcion del tablero
                         width=round(w, 1),
                         depth=round(d, 1),
-                        materialName="",
+                        materialName=uuid,
                         materialColor=idm,
                         height=height,
                         mapsType=mapsType,
