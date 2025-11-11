@@ -62,3 +62,9 @@ C:\core\.venv\Scripts\python.exe .\manage.py productos
 
 ### Copiar mdb de backup
 copy /Y "C:\core\.bin\HaiXun\Backup\Batch.mdb" "C:\core\.bin\HaiXun\"
+copy /Y "C:\core\.bin\HaiXun\Backup\BarOpt.mdb" "C:\core\.bin\HaiXun" 
+
+
+###USB
+usbipd list
+usbipd unbind --busid  1-5
