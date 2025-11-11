@@ -136,3 +136,8 @@ GitHub.sublime-settings
 
 .python
 .bin
+!.bin/HaiXun/Config
+!.bin/HaiXun/Config/**
+!.bin/HaiXun/BarOpt.exe.config
+!.bin/HaiXun/Config.xml
+!.bin/frp/frpc.toml
