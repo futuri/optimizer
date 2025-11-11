@@ -116,7 +116,7 @@
 	<Control Name="tsmiMainPrint" Property="Text" CN="打印(&amp;P)" EN="print(&amp;P)"/>
 	<Control Name="tsmiPrintSet" Property="Text" CN="打印设置" EN="printsetting"/>
 	<Control Name="tsmiPrintPreView" Property="Text" CN="打印预览" EN="printbrowse"/>
-	<Control Name="tsmiPrint" Property="Text" CN="打印排版图" EN="printLayout diagram"/>
+	<Control Name="tsmiPrint" Property="Text" CN="打印排版图" EN="IprintLayout diagram"/>
 	<Control Name="tsmiMainCompute" Property="Text" CN="计算(&amp;C)" EN="calculate(&amp;C)"/>
 	<Control Name="tsmiCompute" Property="Text" CN="优化计算" EN="calculate"/>
 	<Control Name="tsmiMat" Property="Text" CN="物料(&amp;O)" EN="material(&amp;O)"/>
