@@ -113,58 +113,32 @@ def json_to_lines(data: dict) -> list:
 
         name = board.get("name", "")
 
-        # Procesar puntos (contorno) - manejar null explícitamente
-        points_data = board.get("points")
-        points = None
-        if points_data is not None and isinstance(points_data, list) and len(points_data) > 0:
-            try:
-                points = tuple(
-                    [
-                        (p["start"][0], p["start"][1]),
-                        (p["end"][0], p["end"][1]),
-                        p["arcDirection"],
-                        p["radius"],
-                        p["cutHeight"] 
-                    ]
-                    for p in points_data
-                )
-            except (KeyError, IndexError, TypeError) as e:
-                # Si hay error en la estructura de points, mantener como None
-                points = None
-
         # Procesar perforaciones - manejar null
         holes_data = board.get("holes")
-        holes = None
-        if holes_data is not None and isinstance(holes_data, list) and len(holes_data) > 0:
-            try:
-                holes = tuple(
-                    [
-                        (h["position"][0], h["position"][1]),
-                        h["diameter"],
-                        h["depth"]
-                    ]
-                    for h in holes_data
-                )
-            except (KeyError, IndexError, TypeError) as e:
-                holes = None
+        holes = holes_data if holes_data else None
 
         # Procesar ranuras - manejar null
         slottings_data = board.get("slottings")
-        slottings = None
-        if slottings_data is not None and isinstance(slottings_data, list) and len(slottings_data) > 0:
-            try:
-                slottings = [
-                    [
-                        s["positionSide"],
-                        (s["start"][0], s["start"][1]),
-                        (s["end"][0], s["end"][1]),
-                        (s["width"], s["depth"]),
-                        s["flag"]
-                    ]
-                    for s in slottings_data
-                ]
-            except (KeyError, IndexError, TypeError) as e:
-                slottings = None
+        slottings = slottings_data if slottings_data else None
+
+        # Procesar puntos (contorno) - solo cuando no existan holes o slottings
+        points = None
+        if not holes and not slottings:
+            points_data = board.get("points")
+            if points_data is not None and isinstance(points_data, list) and len(points_data) > 0:
+                try:
+                    points = tuple(
+                        [
+                            (p["start"][0], p["start"][1]),
+                            (p["end"][0], p["end"][1]),
+                            p["arcDirection"],
+                            p["radius"],
+                            p["cutHeight"] 
+                        ]
+                        for p in points_data
+                    )
+                except (KeyError, IndexError, TypeError) as e:
+                    points = None
 
 
         # Construir la línea completa para este tablero

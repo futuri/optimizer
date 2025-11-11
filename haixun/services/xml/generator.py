@@ -46,7 +46,7 @@ class XMLGenerator:
             #print(f"Width: {w} - Depth: {d}")
             #print("\n\n")
 
-            for _ in range(int(qty)):
+            for _ in range(int(qty)): #actulizar esto con la nueva version
                 plates.append(
                     Plate(
                         plateNumber=f"{counter:03}",

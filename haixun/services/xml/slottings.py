@@ -2,18 +2,15 @@ from xml.etree.ElementTree import Element
 from haixun.services.xml.slotting import Slotting
 
 class Slottings:
-    def __init__(self, raws: list[list] | None):
-        # raws: [positionSide, (sx,sy), (ex,ey), (w,d), flag]
+    def __init__(self, raws=None):
+        # raws ahora llega como iterables de dicts listos para el XML
         self.items = []
 
-        if raws is None:
+        if not raws:
             return
 
-        if raws:
-            for pos, start, end, size, flag in raws:
-                self.items.append(
-                    Slotting(pos, start, end, size, flag)
-                )
+        for item in raws:
+            self.items.append(Slotting(**item))
 
     def to_elem(self):
         cont = Element('Slottings')
