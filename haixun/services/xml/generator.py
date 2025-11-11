@@ -46,25 +46,25 @@ class XMLGenerator:
             #print(f"Width: {w} - Depth: {d}")
             #print("\n\n")
 
-            for _ in range(int(qty)): #actulizar esto con la nueva version
-                plates.append(
-                    Plate(
-                        plateNumber=f"{counter:03}",
-                        CabinetName=name,# nombre del tablero
-                        plateNickName=plateNickName,  # es la decripcion del tablero
-                        width=round(w, 1),
-                        depth=round(d, 1),
-                        materialName="",
-                        materialColor=idm,
-                        height=height,
-                        mapsType=mapsType,
-                        bandings=Bandings(bb, br, bf, bl),
-                        slottings=Slottings(slottings),
-                        holes=Holes(holes),
-                        points=Points(points),
-                    )
+            plates.append(
+                Plate(
+                    plateNumber=f"{counter:03}",
+                    CabinetName=name,# nombre del tablero
+                    plateNickName=plateNickName,  # es la decripcion del tablero
+                    width=round(w, 1),
+                    depth=round(d, 1),
+                    materialName="",
+                    materialColor=idm,
+                    height=height,
+                    mapsType=mapsType,
+                    quantity=int(qty),
+                    bandings=Bandings(bb, br, bf, bl),
+                    slottings=Slottings(slottings),
+                    holes=Holes(holes),
+                    points=Points(points),
                 )
-                counter += 1
+            )
+            counter += 1
 
         obj = Plates(
             plate_Remarks=attrs.get('orderName',''),

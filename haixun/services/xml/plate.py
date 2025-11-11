@@ -9,13 +9,13 @@ class Plate:
     def __init__(self, plateNumber: int, CabinetName: str, plateNickName: str = "",
                  width: float = 0, depth: float = 0, height: float = 0, plateFlag: int = 0,
                  materialName: str = "", materialColor: str = "", texTureName: str = "",
-                 mapsType: str = "", bandings=None, holes=None, points=None, slottings=None):
+                 mapsType: str = "", quantity: int = 0, bandings=None, holes=None, points=None, slottings=None):
         self.attrs = _filter_attrs({
             'plateNumber': plateNumber, 'CabinetName': CabinetName,
             'plateNickName': plateNickName, 'width': width,
             'depth': depth, 'height': height, 'plateFlag': plateFlag,
             'materialName': materialName, 'materialColor': materialColor,
-            'texTureName': texTureName, 'mapsType': mapsType,
+            'texTureName': texTureName, 'mapsType': mapsType, 'quantity': quantity,
         })
         self.bandings = bandings or []
         self.holes = holes or []

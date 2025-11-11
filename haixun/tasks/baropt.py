@@ -13,7 +13,7 @@ import os
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
 from haixun.utils.bdferreteria import BDFerreteriaUtil
-from haixun.utils.batch import BatchUtil
+from baropt.utils.batch import BatchUtil
 from api.utils import edgebanding
 import shutil
 from haixun.utils.edges import EdgesUtil
@@ -107,7 +107,7 @@ class BarOpt:
         pdf = f"{path}\\{project_id}.pdf"
 
         #Limpiar informacion anterior si existe
-        BatchUtil.eliminar(project_id)
+        BatchUtil.check()
 
         # Drop file pdf
         if os.path.exists(pdf):

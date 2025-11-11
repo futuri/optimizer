@@ -113,12 +113,6 @@ class BatchUtil:
         backup_path = os.getenv("MDB1_DATABASE_BACKUP")
         target_path = os.getenv("MDB1_DATABASE")
 
-        if not backup_path or not target_path:
-            return
-
-        if not os.path.exists(backup_path):
-            return
-
         if not BatchUtil.is_file_available(target_path):
             return
 
@@ -126,3 +120,27 @@ class BatchUtil:
             shutil.copy2(backup_path, target_path)
         except OSError:
             return
+
+    @staticmethod
+    def check():
+        backup_path = os.getenv("MDB1_DATABASE_BACKUP")
+        target_path = os.getenv("MDB1_DATABASE")
+
+        if not BatchUtil.is_file_available(target_path):
+            return
+
+        if not os.path.exists(target_path):
+            try:
+                shutil.copy2(backup_path, target_path)
+            except OSError:
+                pass
+            return
+
+        try:
+            with open(target_path, "rb") as f:
+                f.read(1)
+        except (OSError, IOError):
+            try:
+                shutil.copy2(backup_path, target_path)
+            except OSError:
+                pass
