@@ -16,5 +16,10 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "eslint.alwaysShowStatus": true
+  "eslint.alwaysShowStatus": true,
+  "git.path": "C:\\core\\.bin\\git\\bin\\git.exe",
+  "git.ignoreMissingGitWarning": true,
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\core\\.bin\\git\\bin;${env:PATH}"
+  }
 }
