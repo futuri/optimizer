@@ -13,6 +13,7 @@ import os
 from django.utils.text import slugify
 
 
+
 @method_decorator(csrf_exempt, name='dispatch')
 class OptimizeView(View):
 
