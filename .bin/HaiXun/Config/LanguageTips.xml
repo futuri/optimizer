@@ -35,17 +35,17 @@
     <MessageInfo Index="32" TitleCN="系统提示" TitleEN="System hints" ContentCN="请检查圆弧起点、终点、圆弧半径不符合画圆弧规范！" ContentEN="Please check the arc starting point, end point and arc radius do not conform to the specification of drawing circle."/>
     <MessageInfo Index="33" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有排版图可预览，请先优化计算！" ContentEN="At present, no typesetting can be printed. Please optimize the calculation first."/>
     <MessageInfo Index="34" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有排版图可打印，请先优化计算！" ContentEN="At present, no typesetting can be printed. Please optimize the calculation first."/>
-    <MessageInfo Index="35" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Printing time:"/>
-    <MessageInfo Index="36" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN="Contract number:"/>
+    <MessageInfo Index="35" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Fecha:"/>
+    <MessageInfo Index="36" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN=""/>
     <MessageInfo Index="37" TitleCN="" TitleEN="" ContentCN="板材使用合计：" ContentEN="Total board usage:"/>
     <MessageInfo Index="38" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有优化结果可导出，请先优化计算！" ContentEN="No optimization results can be exported at the moment, please optimize the calculation first."/>
-    <MessageInfo Index="39" TitleCN="" TitleEN="" ContentCN="板材规格：" ContentEN="Sheet specification:"/>
-    <MessageInfo Index="40" TitleCN="" TitleEN="" ContentCN="使用张数：" ContentEN="Number of sheets used:"/>
-    <MessageInfo Index="41" TitleCN="" TitleEN="" ContentCN="利用率：" ContentEN="Utilization ratio:"/>
-    <MessageInfo Index="42" TitleCN="" TitleEN="" ContentCN="余料：" ContentEN="Remainder:"/>
+    <MessageInfo Index="39" TitleCN="" TitleEN="" ContentCN="板材规格：" ContentEN="Especificaciones:"/>
+    <MessageInfo Index="40" TitleCN="" TitleEN="" ContentCN="使用张数：" ContentEN=" Tableros usados:"/>
+    <MessageInfo Index="41" TitleCN="" TitleEN="" ContentCN="利用率：" ContentEN=" Uso:"/>
+    <MessageInfo Index="42" TitleCN="" TitleEN="" ContentCN="余料：" ContentEN=" Resto:"/>
     <MessageInfo Index="43" TitleCN="" TitleEN="" ContentCN="排样图" ContentEN="layout"/>
-    <MessageInfo Index="44" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Printing time:"/>
-    <MessageInfo Index="45" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN="Contract number:"/>
+    <MessageInfo Index="44" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Fecha:"/>
+    <MessageInfo Index="45" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN=""/>
     <MessageInfo Index="46" TitleCN="系统提示" TitleEN="System hints" ContentCN="是否清除本次优化方案所有数据？" ContentEN="Do you want to clear all the data of this optimization plan?"/>
     <MessageInfo Index="47" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有G代码可以导出，请先优化计算！" ContentEN="No G code can be exported at the moment, please optimize the calculation first."/>
     <MessageInfo Index="48" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有标签可以打印，请先优化计算！" ContentEN="No labels can be printed at the moment, please optimize the calculation first."/>
@@ -117,7 +117,7 @@
 	<MessageInfo Index="114" TitleCN="提示" TitleEN="System hints" ContentCN="半径过小，构不成圆弧！ " ContentEN="Arc data is not up to specification!"/>
 	<MessageInfo Index="115" TitleCN="提示" TitleEN="System hints" ContentCN="公司信息获取失败！ " ContentEN="Corporation info geted failure!"/>
 	<MessageInfo Index="116" TitleCN="提示" TitleEN="System hints" ContentCN="异形处理异常！ " ContentEN="Exception exists when nesting irregular plates!"/>
-	<MessageInfo Index="117" TitleCN="" TitleEN="" ContentCN="颜色：" ContentEN="Color:"/>
+	<MessageInfo Index="117" TitleCN="" TitleEN="" ContentCN="颜色：" ContentEN=" Codigo de tablero:"/>
 	<MessageInfo Index="118" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件厚度{0}与调整至板材厚度{1}不一致，请检查！" ContentEN="The thickness of plate is {0}, the thickness of raw material is {1},please check!"/>
 	<MessageInfo Index="119" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件颜色{0}与调整至板材颜色{1}不一致，是否调整？" ContentEN="The color of plate is {0}, the color of raw material is {1},continue?"/>
 	<MessageInfo Index="120" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件尺寸{0}与调整至板材尺寸{1}不符，请检查！" ContentEN="The thickness of plate is {0}, the thickness of raw material is {1},please check!"/>
