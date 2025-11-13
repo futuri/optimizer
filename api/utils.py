@@ -164,7 +164,8 @@ def group_small_boards_data(
     data: dict,
     saw_width: int = 4,
     small_dim_threshold: int = 100,
-    perimeter_threshold: int = 600
+    perimeter_threshold: int = 600,
+    max_grouping_length: int = 450
 ) -> dict:
     """
     Agrupa piezas pequeñas en el JSON antes de convertir a líneas.
@@ -174,6 +175,9 @@ def group_small_boards_data(
         data (dict): Datos JSON con estructura de boards
         small_dim_threshold (int): Umbral para dimensión pequeña (default: 100)
         perimeter_threshold (int): Umbral de perímetro para agrupar (default: 600)
+        saw_width (int): Ancho de corte de la sierra (default: 4)
+        max_grouping_length (int): Longitud máxima para agrupar piezas (default:
+
         
     Returns:
         dict: Data modificada con boards agrupados
@@ -185,7 +189,7 @@ def group_small_boards_data(
         depth = board.get("dimensions", {}).get("depth", 0)
         width = board.get("dimensions", {}).get("width", 0)
         perimeter = 2 * (depth + width)
-        
+
         # Si no es pieza pequeña, añadir sin cambios
         if depth > small_dim_threshold or width > small_dim_threshold or perimeter >= perimeter_threshold:
             grouped_boards.append(board)
@@ -197,7 +201,7 @@ def group_small_boards_data(
         is_width_small = width <= depth
         
         # Calcular cuántas piezas caben en 450mm
-        pieces_per_group = (450 - saw_width) // (small_dim + saw_width)
+        pieces_per_group = (max_grouping_length - saw_width) // (small_dim + saw_width)
         pieces_per_group = max(1, pieces_per_group)
         
         # Agrupar la cantidad total

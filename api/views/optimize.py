@@ -18,10 +18,6 @@ from optimization.models.config import Config as ConfigModel
 @method_decorator(csrf_exempt, name='dispatch')
 class OptimizeView(View):
 
-    SAW_WIDTH = 4  # Ancho de corte de la sierra
-    SMALL_DIMENSION_THRESHOLD = 100  # Umbral para considerar dimensión pequeña
-    PERIMETER_THRESHOLD = 600  # Umbral de perímetro para agrupar
-
 
     def get(self, request):
         #PARAMETRO
@@ -30,20 +26,27 @@ class OptimizeView(View):
         return JsonResponse({"message": "Optimización en proceso"}, status=202)
 
     def post(self, request):
+
+        saw_width = 4  # ancho de corte de la sierra
+        small_dimension_threshold = 100  # umbral para considerar dimensión pequeña
+        perimeter_threshold = 600  # umbral de perímetro para agrupar
+        max_grouping_length = 450  # longitud máxima para agrupar piezas pequeñas
+
         #json data on body utf-8
         data = json.loads(request.body.decode('utf-8'))
 
         #consulto el default config para obtener los 3 parametros
         try:
             config = ConfigModel.objects.get(default=True)
-            self.SAW_WIDTH = config.saw_width
-            self.SMALL_DIMENSION_THRESHOLD = config.small_dimension_threshold
-            self.PERIMETER_THRESHOLD = config.perimeter_threshold
+            saw_width = config.saw_width
+            small_dimension_threshold = config.small_dimension_threshold
+            perimeter_threshold = config.perimeter_threshold
+            max_grouping_length = config.max_grouping_length
         except ConfigModel.DoesNotExist:
             pass
-        # Agrupar piezas pequeñas antes de convertir a líneas
-        data = group_small_boards_data(data, self.SAW_WIDTH, self.SMALL_DIMENSION_THRESHOLD, self.PERIMETER_THRESHOLD)
 
+        # Agrupar piezas pequeñas antes de convertir a líneas
+        data = group_small_boards_data(data, saw_width, small_dimension_threshold, perimeter_threshold, max_grouping_length)
         
         lines = json_to_lines(data)
         bandings = edgebanding(data)
