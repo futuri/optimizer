@@ -159,6 +159,89 @@ def json_to_lines(data: dict) -> list:
     return lines
 
 
+SIERRA_WIDTH = 4  # Ancho de corte de la sierra
+SMALL_DIMENSION_THRESHOLD = 100  # Umbral para considerar dimensión pequeña
+PERIMETER_THRESHOLD = 600  # Umbral de perímetro para agrupar
+
+
+def group_small_boards_data(
+    data: dict,
+    sierra_width: int = 4,
+    small_dim_threshold: int = 100,
+    perimeter_threshold: int = 600
+) -> dict:
+    """
+    Agrupa piezas pequeñas en el JSON antes de convertir a líneas.
+    Criterios: depth ≤ small_dim_threshold o width ≤ small_dim_threshold o perímetro < perimeter_threshold
+    
+    Args:
+        data (dict): Datos JSON con estructura de boards
+        small_dim_threshold (int): Umbral para dimensión pequeña (default: 100)
+        perimeter_threshold (int): Umbral de perímetro para agrupar (default: 600)
+        
+    Returns:
+        dict: Data modificada con boards agrupados
+    """
+    boards = data.get("boards", [])
+    grouped_boards = []
+    
+    for board in boards:
+        depth = board.get("dimensions", {}).get("depth", 0)
+        width = board.get("dimensions", {}).get("width", 0)
+        perimeter = 2 * (depth + width)
+        
+        # Si no es pieza pequeña, añadir sin cambios
+        if depth > small_dim_threshold and width > small_dim_threshold and perimeter >= perimeter_threshold:
+            grouped_boards.append(board)
+            continue
+        
+        quantity = board.get("quantity", 1)
+        small_dim = min(depth, width)
+        large_dim = max(depth, width)
+        is_width_small = width <= depth
+        
+        # Calcular cuántas piezas caben en 450mm
+        pieces_per_group = (450 - sierra_width) // (small_dim + sierra_width)
+        pieces_per_group = max(1, pieces_per_group)
+        
+        # Agrupar la cantidad total
+        remaining = quantity
+        while remaining > 0:
+            current_group_qty = min(pieces_per_group, remaining)
+            
+            # Calcular nueva dimensión agrupada
+            grouped_width = current_group_qty * small_dim + (current_group_qty - 1) * sierra_width
+            
+            # Reconstruir dimensiones según cuál era pequeña
+            if is_width_small:
+                new_depth = large_dim
+                new_width = grouped_width
+            else:
+                new_depth = grouped_width
+                new_width = large_dim
+            
+            # Crear nombre con info de agrupamiento
+            bandings_tuple = board.get("bandings", {})
+            bandings_str = f"({int(bandings_tuple.get('top', 0))}{int(bandings_tuple.get('bottom', 0))}{int(bandings_tuple.get('left', 0))}{int(bandings_tuple.get('right', 0))})"
+            group_info = f"[{current_group_qty}x{depth}x{width}{bandings_str}]"
+            original_name = board.get("name", "")
+            new_name = f"{group_info} {original_name}" if original_name else group_info
+            
+            # Crear nuevo board agrupado
+            grouped_board = board.copy()
+            grouped_board["quantity"] = 1
+            grouped_board["dimensions"] = {
+                "depth": new_depth,
+                "width": new_width
+            }
+            grouped_board["name"] = new_name
+            
+            grouped_boards.append(grouped_board)
+            remaining -= current_group_qty
+    
+    data["boards"] = grouped_boards
+    return data
+
 # Ejemplos de JSON que maneja correctamente:
 """
 Ejemplo 1 - Points como null:

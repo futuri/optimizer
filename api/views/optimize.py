@@ -6,7 +6,7 @@ from django.http import JsonResponse
 from haixun.services.xml.generator import XMLGenerator
 from haixun.tasks.baropt import BarOpt as BarOptTask
 from optimization.models.optimization import Optimization as OptimizationModel
-from api.utils import json_to_lines, edgebanding
+from api.utils import json_to_lines, edgebanding, group_small_boards_data
 import json
 from django.conf import settings
 import os
@@ -24,6 +24,15 @@ class OptimizeView(View):
     def post(self, request):
         #json data on body utf-8
         data = json.loads(request.body.decode('utf-8'))
+        print("DATA RECIBIDA EN OPTIMIZE VIEW")
+        print(data)
+        print("------")
+        # Agrupar piezas pequeñas antes de convertir a líneas
+        data = group_small_boards_data(data)
+        print(data)
+        print("------")
+
+        
         lines = json_to_lines(data)
         bandings = edgebanding(data)
         project = data.get("project", None)

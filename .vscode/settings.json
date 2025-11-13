@@ -21,5 +21,6 @@
   "git.ignoreMissingGitWarning": true,
   "terminal.integrated.env.windows": {
     "PATH": "C:\\core\\.bin\\git\\bin;${env:PATH}"
-  }
+  },
+  "python.defaultInterpreterPath": "C:\\core\\.venv\\Scripts\\python.exe"
 }
