@@ -159,14 +159,10 @@ def json_to_lines(data: dict) -> list:
     return lines
 
 
-SIERRA_WIDTH = 4  # Ancho de corte de la sierra
-SMALL_DIMENSION_THRESHOLD = 100  # Umbral para considerar dimensión pequeña
-PERIMETER_THRESHOLD = 600  # Umbral de perímetro para agrupar
-
 
 def group_small_boards_data(
     data: dict,
-    sierra_width: int = 4,
+    saw_width: int = 4,
     small_dim_threshold: int = 100,
     perimeter_threshold: int = 600
 ) -> dict:
@@ -201,7 +197,7 @@ def group_small_boards_data(
         is_width_small = width <= depth
         
         # Calcular cuántas piezas caben en 450mm
-        pieces_per_group = (450 - sierra_width) // (small_dim + sierra_width)
+        pieces_per_group = (450 - saw_width) // (small_dim + saw_width)
         pieces_per_group = max(1, pieces_per_group)
         
         # Agrupar la cantidad total
@@ -210,7 +206,7 @@ def group_small_boards_data(
             current_group_qty = min(pieces_per_group, remaining)
             
             # Calcular nueva dimensión agrupada
-            grouped_width = current_group_qty * small_dim + (current_group_qty - 1) * sierra_width
+            grouped_width = current_group_qty * small_dim + (current_group_qty - 1) * saw_width
             
             # Reconstruir dimensiones según cuál era pequeña
             if is_width_small:

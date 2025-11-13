@@ -11,13 +11,14 @@ import json
 from django.conf import settings
 import os
 from django.utils.text import slugify
+from optimization.models.config import Config as ConfigModel
 
 
 
 @method_decorator(csrf_exempt, name='dispatch')
 class OptimizeView(View):
 
-    SIERRA_WIDTH = 4  # Ancho de corte de la sierra
+    SAW_WIDTH = 4  # Ancho de corte de la sierra
     SMALL_DIMENSION_THRESHOLD = 100  # Umbral para considerar dimensión pequeña
     PERIMETER_THRESHOLD = 600  # Umbral de perímetro para agrupar
 
@@ -31,8 +32,17 @@ class OptimizeView(View):
     def post(self, request):
         #json data on body utf-8
         data = json.loads(request.body.decode('utf-8'))
+
+        #consulto el default config para obtener los 3 parametros
+        try:
+            config = ConfigModel.objects.get(default=True)
+            self.SAW_WIDTH = config.saw_width
+            self.SMALL_DIMENSION_THRESHOLD = config.small_dimension_threshold
+            self.PERIMETER_THRESHOLD = config.perimeter_threshold
+        except ConfigModel.DoesNotExist:
+            pass
         # Agrupar piezas pequeñas antes de convertir a líneas
-        data = group_small_boards_data(data, self.SIERRA_WIDTH, self.SMALL_DIMENSION_THRESHOLD, self.PERIMETER_THRESHOLD)
+        data = group_small_boards_data(data, self.SAW_WIDTH, self.SMALL_DIMENSION_THRESHOLD, self.PERIMETER_THRESHOLD)
 
         
         lines = json_to_lines(data)
