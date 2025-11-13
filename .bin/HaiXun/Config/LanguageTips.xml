@@ -37,13 +37,13 @@
     <MessageInfo Index="34" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有排版图可打印，请先优化计算！" ContentEN="At present, no typesetting can be printed. Please optimize the calculation first."/>
     <MessageInfo Index="35" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Fecha:"/>
     <MessageInfo Index="36" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN=""/>
-    <MessageInfo Index="37" TitleCN="" TitleEN="" ContentCN="板材使用合计：" ContentEN="Total board usage:"/>
+    <MessageInfo Index="37" TitleCN="" TitleEN="" ContentCN="板材使用合计：" ContentEN="Total de tablero usado:"/>
     <MessageInfo Index="38" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前没有优化结果可导出，请先优化计算！" ContentEN="No optimization results can be exported at the moment, please optimize the calculation first."/>
     <MessageInfo Index="39" TitleCN="" TitleEN="" ContentCN="板材规格：" ContentEN="Especificaciones:"/>
-    <MessageInfo Index="40" TitleCN="" TitleEN="" ContentCN="使用张数：" ContentEN=" Tableros usados:"/>
+    <MessageInfo Index="40" TitleCN="" TitleEN="" ContentCN="使用张数：" ContentEN=" Usados:"/>
     <MessageInfo Index="41" TitleCN="" TitleEN="" ContentCN="利用率：" ContentEN=" Uso:"/>
     <MessageInfo Index="42" TitleCN="" TitleEN="" ContentCN="余料：" ContentEN=" Resto:"/>
-    <MessageInfo Index="43" TitleCN="" TitleEN="" ContentCN="排样图" ContentEN="layout"/>
+    <MessageInfo Index="43" TitleCN="" TitleEN="" ContentCN="排样图" ContentEN="Diagrama: "/>
     <MessageInfo Index="44" TitleCN="" TitleEN="" ContentCN="打印时间：" ContentEN="Fecha:"/>
     <MessageInfo Index="45" TitleCN="" TitleEN="" ContentCN="合同号：" ContentEN=""/>
     <MessageInfo Index="46" TitleCN="系统提示" TitleEN="System hints" ContentCN="是否清除本次优化方案所有数据？" ContentEN="Do you want to clear all the data of this optimization plan?"/>

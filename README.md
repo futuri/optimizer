@@ -26,6 +26,8 @@ https://www.microsoft.com/en-us/download/details.aspx?id=54920
 
 ### PIP
 C:\core\.venv\Scripts\pip.exe install -r .\requirements.txt
+C:\core\.venv\Scripts\pip.exe install --upgrade pip setuptools wheel
+C:\core\.venv\Scripts\pip.exe install "twisted[tls,http2]" h2 priority
 
 #otra forma
 C:\core\.bin\Python\python.exe -m pip install psutil
@@ -68,3 +70,5 @@ copy /Y "C:\core\.bin\HaiXun\Backup\BarOpt.mdb" "C:\core\.bin\HaiXun"
 ###USB
 usbipd list
 usbipd unbind --busid  1-5
+
+C:\core\.venv\Scripts\python.exe manage.py collectstatic --noinput
