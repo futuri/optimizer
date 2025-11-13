@@ -7,6 +7,10 @@ class Config(models.Model):
 
     name = models.CharField(max_length=100, unique=True, default="default", help_text="Nombre de la configuración")
 
+    enabled = models.BooleanField(
+        default=True, help_text="Indica si esta configuración está habilitada"
+    )
+
     default = models.BooleanField(
         default=True, help_text="Indica si esta es la configuración por defecto"
     )

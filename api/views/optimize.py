@@ -27,6 +27,7 @@ class OptimizeView(View):
 
     def post(self, request):
 
+        enabled = False
         saw_width = 4  # ancho de corte de la sierra
         small_dimension_threshold = 100  # umbral para considerar dimensión pequeña
         perimeter_threshold = 600  # umbral de perímetro para agrupar
@@ -38,6 +39,7 @@ class OptimizeView(View):
         #consulto el default config para obtener los 3 parametros
         try:
             config = ConfigModel.objects.get(default=True)
+            enabled = config.enabled
             saw_width = config.saw_width
             small_dimension_threshold = config.small_dimension_threshold
             perimeter_threshold = config.perimeter_threshold
@@ -45,8 +47,9 @@ class OptimizeView(View):
         except ConfigModel.DoesNotExist:
             pass
 
-        # Agrupar piezas pequeñas antes de convertir a líneas
-        data = group_small_boards_data(data, saw_width, small_dimension_threshold, perimeter_threshold, max_grouping_length)
+        if enabled:
+            # Agrupar piezas pequeñas antes de convertir a líneas
+            data = group_small_boards_data(data, saw_width, small_dimension_threshold, perimeter_threshold, max_grouping_length)
         
         lines = json_to_lines(data)
         bandings = edgebanding(data)

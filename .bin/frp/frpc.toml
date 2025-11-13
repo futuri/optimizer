@@ -8,14 +8,12 @@ localIP = "127.0.0.1"
 localPort = 7000
 remotePort = 9000
 
-
 [[proxies]]
 name = "Terminal"
 type = "tcp"
 localIP = "127.0.0.1"
 localPort = 7681
 remotePort = 9010
-
 
 [[proxies]]
 name = "USBip"
