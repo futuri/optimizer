@@ -15,6 +15,12 @@ from django.utils.text import slugify
 
 @method_decorator(csrf_exempt, name='dispatch')
 class OptimizeView(View):
+
+    SIERRA_WIDTH = 4  # Ancho de corte de la sierra
+    SMALL_DIMENSION_THRESHOLD = 100  # Umbral para considerar dimensión pequeña
+    PERIMETER_THRESHOLD = 600  # Umbral de perímetro para agrupar
+
+
     def get(self, request):
         #PARAMETRO
         project_id = request.GET.get('id')
@@ -24,13 +30,8 @@ class OptimizeView(View):
     def post(self, request):
         #json data on body utf-8
         data = json.loads(request.body.decode('utf-8'))
-        print("DATA RECIBIDA EN OPTIMIZE VIEW")
-        print(data)
-        print("------")
         # Agrupar piezas pequeñas antes de convertir a líneas
-        data = group_small_boards_data(data)
-        print(data)
-        print("------")
+        data = group_small_boards_data(data, self.SIERRA_WIDTH, self.SMALL_DIMENSION_THRESHOLD, self.PERIMETER_THRESHOLD)
 
         
         lines = json_to_lines(data)
