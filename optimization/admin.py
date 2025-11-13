@@ -10,6 +10,6 @@ class OptimizationAdmin(admin.ModelAdmin):
 
 @admin.register(ConfigModel)
 class ConfigModelAdmin(admin.ModelAdmin):
-    list_display = ("name","default","saw_width", "small_dimension_threshold", "perimeter_threshold", "updated_at")
-    fields = ("name","default","saw_width", "small_dimension_threshold", "perimeter_threshold", "created_at", "updated_at")
+    list_display = ("name","default","saw_width", "small_dimension_threshold", "perimeter_threshold", "max_grouping_length", "updated_at")
+    fields = ("name","default","saw_width", "small_dimension_threshold", "perimeter_threshold", "max_grouping_length", "created_at", "updated_at")
     readonly_fields = ("created_at", "updated_at")

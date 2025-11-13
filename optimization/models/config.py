@@ -21,6 +21,10 @@ class Config(models.Model):
     perimeter_threshold = models.IntegerField(
         default=600, help_text="Umbral de perímetro para agrupar en mm"
     )
+    max_grouping_length = models.IntegerField(
+        default=450,
+        help_text="Longitud máxima para agrupar piezas pequeñas en mm",
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
