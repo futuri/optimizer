@@ -62,7 +62,7 @@ class OptimizeView(View):
             'orderName': str(project.get("name", ""))[:40],
             'productNumber': "",
             'dealerName': 'SAVEC',
-            'customerName': customer[:40]
+            'customerName': customer
         }
 
         optimization = OptimizationModel.objects.create(
