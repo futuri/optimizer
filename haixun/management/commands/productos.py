@@ -31,7 +31,7 @@ class Command(BaseCommand):
                 thickness=espesor,
                 stocknumber=9999,
                 color=producto.id,
-                remark=producto.idmarca[:20],
+                remark=producto.idmarca,
                 isoftenuse=True,
                 cateid=1
             )
