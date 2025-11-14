@@ -24,14 +24,14 @@ class Command(BaseCommand):
             #agregar
             OriginmatModel.objects.using('baropt').create(
                 id=producto.id,
-                originmatcode=producto.descripcion.strip(),
+                originmatcode=producto.descripcion.strip()[:40],
                 originmatname=producto.id,
                 length=producto.largo if producto.largo else 0,
                 width=producto.ancho if producto.ancho else 0,
                 thickness=espesor,
                 stocknumber=9999,
                 color=producto.id,
-                remark=producto.idmarca,
+                remark=producto.idmarca[:20],
                 isoftenuse=True,
                 cateid=1
             )
