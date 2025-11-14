@@ -194,9 +194,16 @@ def group_small_boards_data(
         if depth > small_dim_threshold and width > small_dim_threshold and perimeter >= perimeter_threshold:
             grouped_boards.append(board)
             continue
-        
-        # Es pieza pequeña, proceder con agrupamiento
+
+        # Obtener cantidad
         quantity = board.get("quantity", 1)
+        
+        # Si quantity es 1, no hay nada que agrupar
+        if quantity <= 1:
+            grouped_boards.append(board)
+            continue
+        
+        # Es pieza pequeña con quantity > 1, proceder con agrupamiento
         small_dim = min(depth, width)
         large_dim = max(depth, width)
         is_width_small = width <= depth

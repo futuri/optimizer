@@ -6,7 +6,9 @@ from datetime import datetime, timedelta
 import decimal
 from haixun.models.batch import Batch as BatchModel
 from haixun.models.batch import Optsolution as OptSolutionModel
-from haixun.models.batch import Pmproduceinfo as PmproduceinfoModel
+#from haixun.models.batch import Pmproduceinfo as PmproduceinfoModel
+from haixun.models.batch import Inputpminfo as InputpminfoModel
+
 from api.utils import get_edgebanding_thickness
 from api.utils import edgebanding as EdgebandingUtil
 from baropt.utils.batch import BatchUtil
@@ -15,7 +17,9 @@ import shutil
 from django.db.models import F
 from baropt.models.batch import Batch as BaroptBatchModel
 from baropt.models.batch import Optsolution as BaroptOptsolutionModel
-from baropt.models.batch import Pmproduceinfo as BaroptPmproduceinfoModel
+#from baropt.models.batch import Pmproduceinfo as BaroptPmproduceinfoModel
+from baropt.models.batch import Inputpminfo as BaroptInputpminfoModel
+
 
 class BDFerreteriaUtil():
 
@@ -97,14 +101,14 @@ class BDFerreteriaUtil():
                 # CONSULTO DIRECTAMENTE LA BD
                 batch = BaroptBatchModel.objects.using('default').filter(batchremark=f"OPT{project_id}").first()
                 optsolution = BaroptOptsolutionModel.objects.using('default').filter(batchid=batch.id).all()
-                pmproduceinfo = BaroptPmproduceinfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
+                inputpminfo = BaroptInputpminfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
 
                 BatchUtil.clean()
             except Exception as e:
                 # INICIO CONSULTA BATCH HAIXUN
                 batch = BatchModel.objects.using('batch').filter(batchremark=f"OPT{project_id}").first()
                 optsolution = OptSolutionModel.objects.using('batch').filter(batchid=batch.id).all()
-                pmproduceinfo = PmproduceinfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
+                inputpminfo = InputpminfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
 
             # Agrupar por color y sumar cantidades
             tableros = {}
@@ -117,61 +121,85 @@ class BDFerreteriaUtil():
                 use_rate = float(use_rate_str)
 
                 # Si el uso es mayor al 40%, cuenta como tablero entero, sino como medio tablero
-                if use_rate > 40.0:
-                    cantidad = 1.0
-                else:
-                    cantidad = 0.5
+                #if use_rate > 40.0:
+                #    cantidad = 1.0
+                #else:
+                #    cantidad = 0.5
 
-                # Agregar al diccionario agrupado por color
-                if identifier in tableros:
-                    tableros[identifier] += cantidad
-                else:
-                    tableros[identifier] = cantidad
+                # Agregar al diccionario agrupado por identificador
+                if identifier not in tableros:
+                    tableros[identifier] = []
+                tableros[identifier].append(use_rate)
 
             # FINAL CONSULTA BATCH HAIXUN
 
             # Procesar cada color y su cantidad total
-            for identifier, cantidad in tableros.items():
+            for identifier, use_rates in tableros.items():
 
                 # AGREGO TABLERO POR COLOR
                 producto = ProductoModel.objects.using('ferretero').filter(id=identifier).first()
-                if producto:
-                    done = PedidoDetalleModel.objects.using('ferretero').create(
-                        idpedido=pedido.id,
-                        idproducto=producto.id,
-                        idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
-                        factor=1,
-                        estado=0, #lo usaremos para deshabilitar la modificacion de cantidad
-                        descripcion=producto.descripcion + "[#" + str(identifier) +"]",
-                        unidad=producto.umedidav,
-                        dscto=0,
-                        cantidad=float(cantidad),
-                        precio=producto.pventa,
-                        importe=(producto.pventa * decimal.Decimal(float(cantidad)))
-                    )
-            
-                    #AGREGAR CORTE
-                    corte = ProductoModel.objects.using('ferretero').filter(clave=SERVICIO_CORTE).first()
 
-                    precio = corte.pventa
-                    discounted_products = ["T. MELAMINA BLANCO 2.44X2.15 15MM", "T. MELAMINA BLANCO 2.44X2.15 18MM"]
-                    #producto = ProductoModel.objects.filter(id=identifier).get()
-                    if any(discounted_product in producto.descripcion for discounted_product in discounted_products):
-                        precio = corte.pventa / 2  # Descuento del 50%
+                if not producto:
+                    continue
+                
+                # Aplicar lógica de cantidad a cada use_rate considerando permisos del producto
+                cantidad = 0
+                for use_rate in use_rates:
+                    if use_rate > 40.0:
+                        # use_rate > 40% → tablero completo
+                        cant = 1.0
+                    elif use_rate > 25.0 and producto.medio == 1:
+                        # use_rate entre 25% y 40% Y medio habilitado → medio tablero
+                        cant = 0.5
+                    elif use_rate <= 25.0 and producto.cuarto == 1:
+                        # use_rate entre 0% y 25% Y cuarto habilitado → cuarto tablero
+                        cant = 0.25
+                    else:
+                        # Si no cumple las condiciones anteriores, usar tablero completo
+                        cant = 1.0
 
-                    done = PedidoDetalleModel.objects.using('ferretero').create(
-                        idpedido=pedido.id,
-                        idproducto=corte.id,
-                        idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
-                        factor=corte.factor,
-                        estado=1,
-                        descripcion=corte.descripcion + "[#" + str(identifier) + "]",
-                        unidad=corte.umedidav,
-                        dscto=0,
-                        cantidad=float(cantidad),
-                        precio=precio,
-                        importe=(precio * decimal.Decimal(float(cantidad)))
-                    )
+                    cantidad += cant
+
+    
+                done = PedidoDetalleModel.objects.using('ferretero').create(
+                    idpedido=pedido.id,
+                    idproducto=producto.id,
+                    idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
+                    factor=1,
+                    estado=0, #lo usaremos para deshabilitar la modificacion de cantidad
+                    descripcion=producto.descripcion + "[#" + str(identifier) +"]",
+                    unidad=producto.umedidav,
+                    dscto=0,
+                    cantidad=float(cantidad),
+                    precio=producto.pventa,
+                    importe=(producto.pventa * decimal.Decimal(float(cantidad)))
+                )
+        
+                #AGREGAR CORTE
+                if "FOLIO" in producto.descripcion.upper():
+                    continue
+
+                corte = ProductoModel.objects.using('ferretero').filter(clave=SERVICIO_CORTE).first()
+
+                precio = corte.pventa
+                discounted_products = ["T. MELAMINA BLANCO 2.44X2.15 15MM", "T. MELAMINA BLANCO 2.44X2.15 18MM"]
+                #producto = ProductoModel.objects.filter(id=identifier).get()
+                if any(discounted_product in producto.descripcion for discounted_product in discounted_products):
+                    precio = corte.pventa / 2  # Descuento del 50%
+
+                done = PedidoDetalleModel.objects.using('ferretero').create(
+                    idpedido=pedido.id,
+                    idproducto=corte.id,
+                    idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
+                    factor=corte.factor,
+                    estado=1,
+                    descripcion=corte.descripcion + "[#" + str(identifier) + "]",
+                    unidad=corte.umedidav,
+                    dscto=0,
+                    cantidad=float(cantidad),
+                    precio=precio,
+                    importe=(precio * decimal.Decimal(float(cantidad)))
+                )
 
             # Procesar tapacantos
             instalaciones_pendientes = {}
@@ -299,9 +327,9 @@ class BDFerreteriaUtil():
 
             servicios = {}
 
-            for pmprodinfo in pmproduceinfo:
-                color = pmprodinfo.color
-                name = (pmprodinfo.name or "").upper()
+            for ipminfo in inputpminfo:
+                color = ipminfo.color
+                name = (ipminfo.name or "").upper()
 
                 if color not in servicios:
                     servicios[color] = {}
