@@ -1,5 +1,6 @@
 import os
 import shutil
+import time
 
 from django.db import transaction
 
@@ -53,8 +54,11 @@ class BatchUtil:
 
         target_manager = target_model.objects.using(target_db)
         target_manager.filter(batchid=target_batch_id).delete()
+        time.sleep(0.2)  # Esperar a que termine el delete
+        
         if cloned_rows:
             target_manager.bulk_create(cloned_rows)
+            time.sleep(0.2)  # Esperar a que guarde los datos
 
     @staticmethod
     def clone(project_id):
@@ -78,6 +82,7 @@ class BatchUtil:
             ).update_or_create(
                 batchremark=batch_defaults.get("batchremark"), defaults=batch_defaults
             )
+            time.sleep(0.2)  # Esperar a que guarde el batch
 
             BatchUtil.queryset(
                 HaixunOutrecsModel.objects.using("batch").filter(
@@ -87,6 +92,7 @@ class BatchUtil:
                 baropt_batch.id,
                 target_db="default",
             )
+            time.sleep(0.2)  # Esperar a que guarde Outrecs
 
             BatchUtil.queryset(
                 HaixunOptsolutionModel.objects.using("batch").filter(
@@ -96,6 +102,7 @@ class BatchUtil:
                 baropt_batch.id,
                 target_db="default",
             )
+            time.sleep(0.2)  # Esperar a que guarde Optsolution
 
             BatchUtil.queryset(
                 HaixunInputpminfoModel.objects.using("batch").filter(
@@ -105,6 +112,7 @@ class BatchUtil:
                 baropt_batch.id,
                 target_db="default",
             )
+            time.sleep(0.2)  # Esperar a que guarde Inputpminfo
 
         return baropt_batch
 
