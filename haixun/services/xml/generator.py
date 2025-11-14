@@ -50,7 +50,7 @@ class XMLGenerator:
                 Plate(
                     plateNumber=f"{counter:03}",
                     CabinetName=name[:40],  # nombre del tablero
-                    plateNickName=plateNickName[:40],  # descripcion del tablero
+                    plateNickName=plateNickName[:50],  # descripcion del tablero
                     width=round(w, 1),
                     depth=round(d, 1),
                     materialName="",
