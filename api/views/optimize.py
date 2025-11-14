@@ -59,10 +59,10 @@ class OptimizeView(View):
         project_id = project.get("id", "unknown")
         attrs = {
             'orderID': str(project_id),
-            'orderName': str(project.get("name", ""))[:35],
-            'productNumber': "",#str(project_id)[:5]
+            'orderName': str(project.get("name", ""))[:40],
+            'productNumber': "",
             'dealerName': 'SAVEC',
-            'customerName': customer
+            'customerName': customer[:40]
         }
 
         optimization = OptimizationModel.objects.create(

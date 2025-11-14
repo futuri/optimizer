@@ -49,8 +49,8 @@ class XMLGenerator:
             plates.append(
                 Plate(
                     plateNumber=f"{counter:03}",
-                    CabinetName=name,# nombre del tablero
-                    plateNickName=plateNickName,  # es la decripcion del tablero
+                    CabinetName=name[:40],  # nombre del tablero
+                    plateNickName=plateNickName[:40],  # descripcion del tablero
                     width=round(w, 1),
                     depth=round(d, 1),
                     materialName="",
@@ -67,7 +67,7 @@ class XMLGenerator:
             counter += 1
 
         obj = Plates(
-            plate_Remarks=attrs.get('orderName',''),
+            plate_Remarks=attrs.get('orderName','')[:50],
             plates=plates
         )
         order = Order(**attrs, plates=obj)
