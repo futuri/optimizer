@@ -18,7 +18,6 @@ from optimization.models.config import Config as ConfigModel
 @method_decorator(csrf_exempt, name='dispatch')
 class OptimizeView(View):
 
-
     def get(self, request):
         #PARAMETRO
         project_id = request.GET.get('id')
@@ -52,7 +51,7 @@ class OptimizeView(View):
             data = group_small_boards_data(data, saw_width, small_dimension_threshold, perimeter_threshold, max_grouping_length)
         
         lines = json_to_lines(data)
-        bandings = edgebanding(data)
+        #bandings = edgebanding(data)
         project = data.get("project", None)
         customer = data.get("customer", None)
 
