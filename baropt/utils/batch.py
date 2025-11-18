@@ -4,16 +4,25 @@ import time
 
 from django.db import transaction
 
-from haixun.models.batch import Batch as HaixunBatchModel
-from haixun.models.batch import Outrecs as HaixunOutrecsModel
-from haixun.models.batch import Optsolution as HaixunOptsolutionModel
-from haixun.models.batch import Inputpminfo as HaixunInputpminfoModel
-
 from baropt.models.batch import Batch as BaroptBatchModel
 from baropt.models.batch import Outrecs as BaroptOutrecsModel
 from baropt.models.batch import Optsolution as BaroptOptsolutionModel
 from baropt.models.batch import Inputpminfo as BaroptInputpminfoModel
 import msvcrt
+
+from haixun.models.batch import Batch as HaixunBatchModel
+from haixun.models.batch import Convertoutrecs as HaixunConvertoutrecsModel
+from haixun.models.batch import Inputominfo as HaixunInputominfoModel
+from haixun.models.batch import Inputpminfo as HaixunInputpminfoModel
+from haixun.models.batch import Optsolution as HaixunOptSolutionModel
+from haixun.models.batch import Optsolutionstatics as HaixunOptsolutionstaticsModel
+from haixun.models.batch import Orderinfo as HaixunOrderinfoModel
+from haixun.models.batch import Outrecs as HaixunOutrecsModel
+from haixun.models.batch import Plateinfo as HaixunPlateinfoModel
+from haixun.models.batch import Pmproduceinfo as HaixunPmproduceinfoModel
+from haixun.models.batch import Pmproduceinfoyx as HaixunPmproduceinfoyxModel
+from haixun.models.batch import Staticomgcodedxf as HaixunStaticomgcodedxfModel
+
 
 class BatchUtil:
 
@@ -117,20 +126,22 @@ class BatchUtil:
         return baropt_batch
 
     @staticmethod
-    def clean():
+    def clean(project_id):
         backup_path = os.getenv("MDB1_DATABASE_BACKUP")
         target_path = os.getenv("MDB1_DATABASE")
 
         if not BatchUtil.is_file_available(target_path):
+            BatchUtil.delete(project_id)
             return
 
         try:
             shutil.copy2(backup_path, target_path)
         except OSError:
+            BatchUtil.delete(project_id)
             return
 
     @staticmethod
-    def check():
+    def check(project_id):
         backup_path = os.getenv("MDB1_DATABASE_BACKUP")
         target_path = os.getenv("MDB1_DATABASE")
 
@@ -152,3 +163,21 @@ class BatchUtil:
                 shutil.copy2(backup_path, target_path)
             except OSError:
                 pass
+
+    def delete(project_id):
+        # Obtengo el id
+        batch = HaixunBatchModel.objects.using('batch').filter(batchremark=f"OPT{project_id}").first()
+
+        if batch:
+            HaixunConvertoutrecsModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunInputominfoModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunInputpminfoModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunOptSolutionModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunOptsolutionstaticsModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunOrderinfoModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunOutrecsModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunPlateinfoModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunPmproduceinfoModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunPmproduceinfoyxModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunStaticomgcodedxfModel.objects.using('batch').filter(batchid=batch.id).delete()
+            HaixunBatchModel.objects.using('batch').filter(id=batch.id).delete()
