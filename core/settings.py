@@ -32,8 +32,8 @@ SECRET_KEY = env.str('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool('DEBUG', True)
 
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=[])
-CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
+ALLOWED_HOSTS = ['optimizer.savec.pe', '64.227.105.180']
+CSRF_TRUSTED_ORIGINS = ['http://optimizer.savec.pe', 'http://64.227.105.180']
 
 # Application definition
 
