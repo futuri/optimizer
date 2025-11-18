@@ -104,7 +104,7 @@ class BatchUtil:
             time.sleep(0.2)  # Esperar a que guarde Outrecs
 
             BatchUtil.queryset(
-                HaixunOptsolutionModel.objects.using("batch").filter(
+                HaixunOptSolutionModel.objects.using("batch").filter(
                     batchid=haixun_batch.id
                 ),
                 BaroptOptsolutionModel,
@@ -127,23 +127,31 @@ class BatchUtil:
 
     @staticmethod
     def clean(project_id):
-        backup_path = os.getenv("MDB1_DATABASE_BACKUP")
+        backup_path = os.getenv("MDB1_DATABASE_BACKUP", "C:\\core\\.bin\\Backup\\Batch.mdb")
         target_path = os.getenv("MDB1_DATABASE")
 
+        # Validar que las rutas no sean None
+        if not backup_path or not target_path:
+            return
+
         if not BatchUtil.is_file_available(target_path):
-            BatchUtil.delete(project_id)
+            #BatchUtil.delete(project_id)
             return
 
         try:
             shutil.copy2(backup_path, target_path)
         except OSError:
-            BatchUtil.delete(project_id)
+            #BatchUtil.delete(project_id)
             return
 
     @staticmethod
-    def check(project_id):
-        backup_path = os.getenv("MDB1_DATABASE_BACKUP")
+    def check():
+        backup_path = os.getenv("MDB1_DATABASE_BACKUP", "C:\\core\\.bin\\Backup\\Batch.mdb")
         target_path = os.getenv("MDB1_DATABASE")
+
+        # Validar que las rutas no sean None
+        if not backup_path or not target_path:
+            return
 
         if not BatchUtil.is_file_available(target_path):
             return

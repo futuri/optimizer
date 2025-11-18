@@ -222,7 +222,7 @@ class BarOpt:
                 save_optimized_dlg.wait('ready', timeout=30)
                 save_optimized_dlg.wait('visible', timeout=30)
                 save_optimized_dlg.set_focus()
-                save_optimized_dlg.child_window(auto_id="txtBatchRemark").type_keys(fr"OPT{project_id}{{ENTER}}")
+                save_optimized_dlg.child_window(auto_id="txtBatchRemark").type_keys(fr"OPT{optimization_id}{{ENTER}}")
                 #save_optimized_dlg.child_window(auto_id="btnXConfirm").type_keys("{ENTER}")
                 save_optimized_dlg.child_window(auto_id="btnXConfirm").click_input()
                 emit_progress(50, "Optimización guardada.")
@@ -338,21 +338,21 @@ class BarOpt:
                     emit_progress(94, message)
                     if not should_continue:
                         break
-                    time.sleep(0.1)
+                    time.sleep(0.05)
 
                 while True:
                     should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "label")
                     emit_progress(95, message)
                     if not should_continue:
                         break
-                    time.sleep(0.1)
+                    time.sleep(0.05)
 
                 while True:
                     should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "gcode")
                     emit_progress(96, message)
                     if not should_continue:
                         break
-                    time.sleep(0.1)
+                    time.sleep(0.05)
 
             # Mover archivos BMP
             emit_progress(97, "Moviendo archivos de etiquetas...")

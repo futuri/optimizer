@@ -24,7 +24,7 @@ class Command(BaseCommand):
             print(pmproduceinfo)
             print("<----")
 
-            BatchUtil.clean()
+            BatchUtil.clean(project_id)
 
         except Exception as e:
             self.stderr.write(self.style.ERROR(f"Error durante la clonación: {e}"))

@@ -96,17 +96,17 @@ class BDFerreteriaUtil():
             )
 
             try:
-                BatchUtil.clone(project_id)
+                BatchUtil.clone(optimization.id)
 
                 # CONSULTO DIRECTAMENTE LA BD
-                batch = BaroptBatchModel.objects.using('default').filter(batchremark=f"OPT{project_id}").first()
+                batch = BaroptBatchModel.objects.using('default').filter(batchremark=f"OPT{optimization.id}").first()
                 optsolution = BaroptOptsolutionModel.objects.using('default').filter(batchid=batch.id).all()
                 inputpminfo = BaroptInputpminfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
 
-                BatchUtil.clean()
+                BatchUtil.clean(optimization.id)
             except Exception as e:
                 # INICIO CONSULTA BATCH HAIXUN
-                batch = BatchModel.objects.using('batch').filter(batchremark=f"OPT{project_id}").first()
+                batch = BatchModel.objects.using('batch').filter(batchremark=f"OPT{optimization.id}").first()
                 optsolution = OptSolutionModel.objects.using('batch').filter(batchid=batch.id).all()
                 inputpminfo = InputpminfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
 
