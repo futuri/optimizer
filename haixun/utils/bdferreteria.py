@@ -4,6 +4,7 @@ from sale.models.bdferreteria import Producto as ProductoModel
 from sale.models.bdferreteria import PedidoDetalle as PedidoDetalleModel
 from datetime import datetime, timedelta
 import decimal
+import re
 from haixun.models.batch import Batch as BatchModel
 from haixun.models.batch import Optsolution as OptSolutionModel
 #from haixun.models.batch import Pmproduceinfo as PmproduceinfoModel
@@ -22,6 +23,16 @@ from baropt.models.batch import Inputpminfo as BaroptInputpminfoModel
 
 
 class BDFerreteriaUtil():
+
+    def extract_quantity(source):
+        if not source:
+            return 0
+
+        match = re.search(r'\[(\d+)\s*[xX]', source)
+        if match:
+            return int(match.group(1))
+
+        return 0
 
     def pedido(project_id, optimization):
 
