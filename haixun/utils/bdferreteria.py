@@ -131,13 +131,6 @@ class BDFerreteriaUtil():
                 use_rate_str = str(opt.userate).replace('%', '')
                 use_rate = float(use_rate_str)
 
-                # Si el uso es mayor al 40%, cuenta como tablero entero, sino como medio tablero
-                #if use_rate > 40.0:
-                #    cantidad = 1.0
-                #else:
-                #    cantidad = 0.5
-
-                # Agregar al diccionario agrupado por identificador
                 if identifier not in tableros:
                     tableros[identifier] = []
                 tableros[identifier].append(use_rate)
@@ -336,30 +329,35 @@ class BDFerreteriaUtil():
                 ('canal', 'CANAL')
             ]
 
-            servicios = {}
-
             for ipminfo in inputpminfo:
                 color = ipminfo.color
                 name = (ipminfo.name or "").upper()
+                name_quantity = BDFerreteriaUtil.extract_quantity(name)
+                num = ipminfo.num
+
+                try:
+                    multiplier_source = name_quantity if name_quantity > 0 else num
+                    multiplier = int(decimal.Decimal(str(multiplier_source))) if multiplier_source not in (None, '') else 1
+                except (TypeError, decimal.InvalidOperation):
+                    multiplier = 1
+
+                if multiplier < 0:
+                    multiplier = 0
 
                 if color not in servicios:
                     servicios[color] = {}
 
                 # Crear una copia del nombre para ir marcando las coincidencias encontradas
                 remaining_name = name
-                used_services = set()
 
                 for key, service_variant in services_variants:
-                    if key not in used_services and service_variant in remaining_name:
-                        # Contar cuántas veces aparece esta variante
-                        count = remaining_name.count(service_variant)
-                        if count > 0:
+                    if service_variant in remaining_name:
+                        escaped_variant = re.escape(service_variant)
+                        count = len(re.findall(escaped_variant, remaining_name))
+                        if count:
                             servicios[color].setdefault(key, 0)
-                            servicios[color][key] += count
-                            # Marcar como usado para evitar duplicados
-                            used_services.add(key)
-                            # Remover todas las ocurrencias de esta variante
-                            remaining_name = remaining_name.replace(service_variant, '')
+                            servicios[color][key] += count * multiplier
+                            remaining_name = re.sub(escaped_variant, '', remaining_name)
 
             # Insertar servicios en la base de datos
             for color, services_dict in servicios.items():
