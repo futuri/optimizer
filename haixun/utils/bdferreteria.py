@@ -415,7 +415,7 @@ class BDFerreteriaUtil():
             file.append(f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.xml?v={datetime.now().timestamp()}")
             file.append(f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.zip?v={datetime.now().timestamp()}")
             file.append(f"https://optimiza.savec.pe/project/{project_id}/")
-            #file.append(f"https://optimiza.savec.pe/conformity/{project_id}.pdf?v={datetime.now().timestamp()}")
+            file.append(f"https://optimizer.savec.pe/conformity/{project_id}.pdf?v={datetime.now().timestamp()}")
             pedido.archivo = ",".join(file)
 
             pedido.save()

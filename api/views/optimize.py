@@ -153,7 +153,7 @@ class OptimizeView(View):
             xml = XMLGenerator.build(attrs, lines)
 
             directory = os.path.join(
-                settings.BASE_DIR, "static", "projects", str(project_id)
+                settings.BASE_DIR, "static", "optimization", str(optimization.id)
             )
             os.makedirs(directory, exist_ok=True)
 
