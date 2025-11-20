@@ -1,55 +1,51 @@
-
-def edgebanding(panels) -> dict:
-    """
-    Calcula el total de tapacantos por material y tipo a partir de una lista de objetos Panel (modelo Django).
-    Prioriza 'edges' sobre 'borders'.
-    Args:
-        panels (iterable): Queryset o lista de objetos Panel.
-    Returns:
-        dict: Totales agrupados por material y tipo.
-    """
+def edgebanding(data) -> dict:
     result = {}
 
-    for panel in panels:
-        material_id = str(getattr(panel, "material", ""))
-        quantity = getattr(panel, "quantity", 1)
+    for panel in data:
+        # material puede ser FK, usar material_id si existe
+        material = getattr(panel, "material_id", None)
+        if material is None:
+            material = getattr(panel, "material", "")
+        material_id = str(material) if material is not None else ""
         if not material_id:
             continue
+
+        quantity = getattr(panel, "quantity", 1) or 1
 
         edges = getattr(panel, "edges", None)
         borders = getattr(panel, "borders", None)
 
-        # Prioriza edges sobre borders
-        source_data = None
-        if edges is not None and isinstance(edges, dict) and edges:
-            source_data = edges
-        elif borders is not None and isinstance(borders, dict) and borders:
-            source_data = borders
-
+        # usar edges si existe y es dict; sino borders
+        source_data = edges if isinstance(edges, dict) and edges else (
+            borders if isinstance(borders, dict) and borders else None
+        )
         if source_data is None:
             continue
 
         material_totals = {}
+
         for key, item in source_data.items():
+            # item ya es dict (segun tu DB)
             value = item.get("value", "")
-            length = item.get("length", 0)
-            type_key = item.get("type", "manual")
+            length = item.get("length", 0) or 0
+            type_key = item.get("type", "manual") or "manual"
 
             if value not in material_totals:
                 material_totals[value] = {"manual": 0, "auto": 0}
 
-            material_totals[value][type_key] += (length * quantity)
+            material_totals[value][type_key] += length * quantity
 
+        # fusion con resultado general
         if material_totals:
-            if material_id in result:
+            if material_id not in result:
+                result[material_id] = material_totals
+            else:
                 for value, type_data in material_totals.items():
-                    if value in result[material_id]:
+                    if value not in result[material_id]:
+                        result[material_id][value] = type_data
+                    else:
                         result[material_id][value]["manual"] += type_data["manual"]
                         result[material_id][value]["auto"] += type_data["auto"]
-                    else:
-                        result[material_id][value] = type_data
-            else:
-                result[material_id] = material_totals
 
     return result
 

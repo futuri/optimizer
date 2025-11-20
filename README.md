@@ -73,3 +73,10 @@ usbipd bind --busid 1-5
 usbipd unbind --busid 1-5
 
 C:\core\.venv\Scripts\python.exe manage.py collectstatic --noinput
+
+
+C:\core\.bin\git\bin\git.exe checkout 320cac242dcdbdc3adc0a0b94e52d9d4b3e99da7
+
+
+tasklist | findstr BarOpt
+taskkill /F /PID XXXX
