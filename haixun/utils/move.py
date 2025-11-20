@@ -190,15 +190,15 @@ class FileMovement:
 
 
     @staticmethod
-    def move_bmp_files_to_autostick(project_id):
+    def move_bmp_files_to_autostick(optimization_id, project_id):
         """
         Mueve archivos .bmp desde la carpeta files/ hacia la carpeta AutoStickLabel/
 
         Args:
             project_id (int): ID del proyecto
         """
-        project_folder = fr"C:\core\static\projects\{project_id}\files"
-        autostick_folder = fr"C:\core\static\projects\{project_id}\files\AutoStickLabel"
+        project_folder = fr"C:\core\static\optimization\{optimization_id}\files"
+        autostick_folder = fr"C:\core\static\optimization\{optimization_id}\files\AutoStickLabel"
 
         # Crear carpeta AutoStickLabel si no existe
         os.makedirs(autostick_folder, exist_ok=True)
@@ -237,7 +237,7 @@ class FileMovement:
         print(f"Total archivos BMP movidos a AutoStickLabel: {bmp_files_moved}")
 
     @staticmethod
-    def remove_from_desktop_to_project(project_id, prefix=""):
+    def remove_from_desktop_to_project(optimization_id, project_id, prefix=""):
         """Elimina la carpeta temporal del escritorio para un proyecto"""
         desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
 

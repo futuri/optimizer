@@ -24,23 +24,23 @@ from haixun.utils.encoding import EncodingUtils
 class BarOpt:
 
 
-    def remove(project_id, prefix=""):
+    def remove(optimization_id, project_id, prefix=""):
         """
         Elimina archivos desde el escritorio
 
         Args:
             project_id (int): ID del proyecto
         """
-        FileMovement.remove_from_desktop_to_project(project_id, prefix)
+        FileMovement.remove_from_desktop_to_project(optimization_id, project_id, prefix)
 
-    def move_bmp_files(project_id):
+    def move_bmp_files(optimization_id, project_id):
         """
         Mueve archivos .bmp desde la carpeta files/ hacia la carpeta AutoStickLabel/
 
         Args:
             project_id (int): ID del proyecto
         """
-        FileMovement.move_bmp_files_to_autostick(project_id)
+        FileMovement.move_bmp_files_to_autostick(optimization_id, project_id)
 
     def clean_desktop():
         """
@@ -253,7 +253,7 @@ class BarOpt:
 
             with redis.lock("LOCK", blocking=True, timeout=480):
                 emit_progress(41, "Enviando orden de generación de GCode...")
-                BarOpt.remove(project_id, "gcode")
+                BarOpt.remove(optimization_id, project_id, "gcode")
                 # Detectar toolStripMain
                 dlg_uia.set_focus()
                 toolstrip = dlg_uia.child_window(auto_id="toolStripMain")
@@ -295,7 +295,7 @@ class BarOpt:
                 emit_progress(53, "GCode generado.")
 
             with redis.lock("LOCK", blocking=True, timeout=240):
-                BarOpt.remove(project_id, "label")
+                BarOpt.remove(optimization_id, project_id, "label")
                 emit_progress(55, "Enviando orden de generación de etiquetas...")
                 # GENERAR LABELS
                 tsmiBtnMakeBarCode = toolstrip.child_window(title_re="barcode Label")
@@ -332,7 +332,7 @@ class BarOpt:
 
             with redis.lock("LOCK", blocking=True, timeout=120):
                 emit_progress(67, "Enviando orden de generación de DXF...")
-                BarOpt.remove(project_id, "dxf")
+                BarOpt.remove(optimization_id, project_id, "dxf")
                 # GENERAR DXF
                 tsmiBtnMakeDXF = toolstrip.child_window(title_re="generating DXF")
                 tsmiBtnMakeDXF.click_input()
@@ -379,7 +379,7 @@ class BarOpt:
 
             # Mover archivos BMP
             emit_progress(92, "Moviendo archivos de etiquetas...")
-            BarOpt.move_bmp_files(project_id)
+            BarOpt.move_bmp_files(optimization_id, project_id)
 
             emit_progress(95, "Convirtiendo a UTF-8 archivos .nc...")
             EncodingUtils.encode_to_utf8(f"{path}\\files\\")
