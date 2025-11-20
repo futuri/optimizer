@@ -2,7 +2,7 @@ from django.db import models
 from rest_framework import serializers
 from django.utils.text import slugify
 from django.db.models import Q
-from shop.models.empresa import EmpresaModel, EmpresaSerializer
+from shop.models.empresa import EmpresaModel
 from product.models.marca import MarcaModel
 from product.models.tunidad_medida import TUnidadMedidaModel
 from collection.models.subcategoria import SubcategoriaModel

@@ -414,9 +414,10 @@ class ConformityPDFView(View):
                 f.write(rendered_svg)
             """
 
+            inkscape = os.environ.get('INKSCAPE', r"C:\\core\\.bin\\inkscape\\bin\\inkscape.exe")
             subprocess.run(
                 [
-                    "/usr/bin/inkscape",
+                    inkscape,
                     svg_path,
                     "--export-filename=" + pdf_path,
                     "--export-type=pdf",

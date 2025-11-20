@@ -1,5 +1,5 @@
 from django.db import models
-
+from rest_framework import serializers
 
 class Acceso(models.Model):
     valor = models.CharField(max_length=20, blank=True, null=True)
@@ -819,6 +819,12 @@ class Producto(models.Model):
             tcambio = Empresa.objects.filter(id=1).values('tcambio').first()['tcambio']
             return round(self.pventa * tcambio, 2)
         return self.pventa
+
+class ProductoSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Producto
+        fields = '__all__'
 
 class Proveedor(models.Model):
     tdocumento = models.CharField(max_length=3, blank=True, null=True)

@@ -18,7 +18,7 @@ from django.conf import settings
 from django.urls import include, path, re_path
 from django.views.static import serve
 import os
-
+from project.views.conformity import ConformityPDFView
 
 BASE_DIR = settings.BASE_DIR
 STATIC_ROOT_CUSTOM = os.path.join(BASE_DIR, 'static')
@@ -26,6 +26,7 @@ STATIC_ROOT_CUSTOM = os.path.join(BASE_DIR, 'static')
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('api.urls')),
+    path('conformity/<int:id>.pdf', ConformityPDFView.as_view(), name='conformity_pdf'),
     re_path(r'^static/(?P<path>.*)$', serve, {
         'document_root': STATIC_ROOT_CUSTOM,
         'show_indexes': False,
