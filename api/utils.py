@@ -1,16 +1,23 @@
 
-def edgebanding(data: dict) -> dict:
+def edgebanding(panels) -> dict:
+    """
+    Calcula el total de tapacantos por material y tipo a partir de una lista de objetos Panel (modelo Django).
+    Prioriza 'edges' sobre 'borders'.
+    Args:
+        panels (iterable): Queryset o lista de objetos Panel.
+    Returns:
+        dict: Totales agrupados por material y tipo.
+    """
     result = {}
 
-    # Ahora data es una lista de paneles (dicts)
-    for panel in data:
-        material_id = str(panel.get("material", ""))
-        quantity = panel.get("quantity", 1)
+    for panel in panels:
+        material_id = str(getattr(panel, "material", ""))
+        quantity = getattr(panel, "quantity", 1)
         if not material_id:
             continue
 
-        edges = panel.get("edges")
-        borders = panel.get("borders")
+        edges = getattr(panel, "edges", None)
+        borders = getattr(panel, "borders", None)
 
         # Prioriza edges sobre borders
         source_data = None
