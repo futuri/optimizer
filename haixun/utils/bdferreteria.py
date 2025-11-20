@@ -21,6 +21,8 @@ from baropt.models.batch import Optsolution as BaroptOptsolutionModel
 #from baropt.models.batch import Pmproduceinfo as BaroptPmproduceinfoModel
 from baropt.models.batch import Inputpminfo as BaroptInputpminfoModel
 
+from project.models.project import Project as ProjectModel
+
 
 class BDFerreteriaUtil():
 
@@ -76,6 +78,8 @@ class BDFerreteriaUtil():
 
         try:
             cliente = ClienteModel.objects.using('ferretero').filter(id=CLIENTE_WEB).first()
+            project = ProjectModel.objects.filter(id=project_id).first()
+            panels = project.panels.all()
 
             #reviso que un no sea las 8 AM
             if datetime.now().hour < HORA_VALIDEZ_INT:
@@ -112,14 +116,14 @@ class BDFerreteriaUtil():
                 # CONSULTO DIRECTAMENTE LA BD
                 batch = BaroptBatchModel.objects.using('default').filter(batchremark=f"OPT{optimization.id}").first()
                 optsolution = BaroptOptsolutionModel.objects.using('default').filter(batchid=batch.id).all()
-                inputpminfo = BaroptInputpminfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
+                #inputpminfo = BaroptInputpminfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
 
                 BatchUtil.clean(optimization.id)
             except Exception as e:
                 # INICIO CONSULTA BATCH HAIXUN
                 batch = BatchModel.objects.using('batch').filter(batchremark=f"OPT{optimization.id}").first()
                 optsolution = OptSolutionModel.objects.using('batch').filter(batchid=batch.id).all()
-                inputpminfo = InputpminfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
+                #inputpminfo = InputpminfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
 
             # Agrupar por color y sumar cantidades
             tableros = {}
@@ -209,7 +213,7 @@ class BDFerreteriaUtil():
             instalaciones_pendientes = {}
             cantos_pendientes = {}
 
-            edgebandings = EdgebandingUtil(optimization.params)
+            edgebandings = EdgebandingUtil(panels)
             for material_id, cantos in edgebandings.items():
                 for canto_id, tipos in cantos.items():
                     if canto_id != "0":  # Excluir canto_id "0"
@@ -329,38 +333,30 @@ class BDFerreteriaUtil():
                 ('canal', 'CANAL')
             ]
 
-            for ipminfo in inputpminfo:
-                color = ipminfo.color
-                name = (ipminfo.name or "").upper()
-                name_quantity = BDFerreteriaUtil.extract_quantity(name)
-                num = ipminfo.num
+            for panel in panels:
+                material_id = panel.material
+                name = (panel.name or "").upper()
+                quantity = panel.quantity or 1
 
-                try:
-                    multiplier_source = name_quantity if name_quantity > 0 else num
-                    multiplier = int(decimal.Decimal(str(multiplier_source))) if multiplier_source not in (None, '') else 1
-                except (TypeError, decimal.InvalidOperation):
-                    multiplier = 1
+                if material_id not in servicios:
+                    servicios[material_id] = {}
 
-                if multiplier < 0:
-                    multiplier = 0
-
-                if color not in servicios:
-                    servicios[color] = {}
-
-                # Crear una copia del nombre para ir marcando las coincidencias encontradas
                 remaining_name = name
+                used_services = set()
 
                 for key, service_variant in services_variants:
-                    if service_variant in remaining_name:
-                        escaped_variant = re.escape(service_variant)
-                        count = len(re.findall(escaped_variant, remaining_name))
-                        if count:
-                            servicios[color].setdefault(key, 0)
-                            servicios[color][key] += count * multiplier
-                            remaining_name = re.sub(escaped_variant, '', remaining_name)
+                    if key not in used_services and service_variant in remaining_name:
+                        count = remaining_name.count(service_variant)
+                        if count > 0:
+                            incremento = count * quantity
+                            servicios[material_id].setdefault(key, 0)
+                            servicios[material_id][key] += incremento
+                            used_services.add(key)
+                            # remover todas las ocurrencias encontradas
+                            remaining_name = remaining_name.replace(service_variant, '')
 
             # Insertar servicios en la base de datos
-            for color, services_dict in servicios.items():
+            for material_id, services_dict in servicios.items():
                 for servicio_key, cantidad in services_dict.items():
                     producto = ProductoModel.objects.using('ferretero').filter(clave=servicio_key).first()
 
@@ -379,7 +375,7 @@ class BDFerreteriaUtil():
                         defaults={
                             'idestablecimiento': ESTABLECIMIENTO_PRINCIPAL,
                             'factor': factor,
-                            'descripcion': titulo + " [#" + str(color) + "]",
+                            'descripcion': titulo + " [#" + str(material_id) + "]",
                             'unidad': umedidav,
                             'estado': 0,
                             'dscto': 0,
@@ -414,12 +410,12 @@ class BDFerreteriaUtil():
             # Agregar archivos adjuntos
             file = []
 
-            file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}.pdf?v={datetime.now().timestamp()}")
+            file.append(f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.pdf?v={datetime.now().timestamp()}")
             #file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}_edges.pdf?v={datetime.now().timestamp()}")
-            file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}.xml?v={datetime.now().timestamp()}")
-            file.append(f"https://optimizer.savec.pe/static/projects/{project_id}/{project_id}.zip?v={datetime.now().timestamp()}")
+            file.append(f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.xml?v={datetime.now().timestamp()}")
+            file.append(f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.zip?v={datetime.now().timestamp()}")
             file.append(f"https://optimiza.savec.pe/project/{project_id}/")
-            file.append(f"https://optimiza.savec.pe/conformity/{project_id}.pdf?v={datetime.now().timestamp()}")
+            #file.append(f"https://optimiza.savec.pe/conformity/{project_id}.pdf?v={datetime.now().timestamp()}")
             pedido.archivo = ",".join(file)
 
             pedido.save()

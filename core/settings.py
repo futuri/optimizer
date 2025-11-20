@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'optimization',
     'sale',
     'baropt',
+    'project'
 ]
 
 MIDDLEWARE = [

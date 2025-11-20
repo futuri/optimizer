@@ -2,20 +2,17 @@
 def edgebanding(data: dict) -> dict:
     result = {}
 
-    for board in data.get("boards", []):
-        material_id = str(board.get("material", {}).get("id", ""))
-        quantity = board.get("quantity", 1)
+    # Ahora data es una lista de paneles (dicts)
+    for panel in data:
+        material_id = str(panel.get("material", ""))
+        quantity = panel.get("quantity", 1)
         if not material_id:
             continue
 
-        special = board.get("special", {})
-        if not special:
-            continue
+        edges = panel.get("edges")
+        borders = panel.get("borders")
 
-        edges = special.get("edges")
-        borders = special.get("borders")
-
-        #EN ESTA DATA PRIORIZA LOS EDGES(seria cantos especiales) SOBRE LOS BORDERS (seria la usada de 4 caracteres)
+        # Prioriza edges sobre borders
         source_data = None
         if edges is not None and isinstance(edges, dict) and edges:
             source_data = edges

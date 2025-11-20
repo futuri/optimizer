@@ -1,0 +1,107 @@
+{% load utils %}<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="list.svg"
+   xml:space="preserve"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1"
+     inkscape:cx="485"
+     inkscape:cy="180.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1014"
+     inkscape:window-x="0"
+     inkscape:window-y="29"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1"
+     showguides="true">
+     {% for page_num in pages_list %}
+     <inkscape:page
+       x="{{ page_num|multiply:220 }}"
+       y="0"
+       width="210"
+       height="297"
+       id="page{{ page_num|add:1 }}"
+       margin="0"
+       bleed="0" />
+     {% endfor %}
+     <sodipodi:guide
+       position="0,297"
+       orientation="0,793.70079"
+       id="guide39"
+       inkscape:locked="false" /><sodipodi:guide
+       position="210,297"
+       orientation="1122.5197,0"
+       id="guide40"
+       inkscape:locked="false" /><sodipodi:guide
+       position="210,0"
+       orientation="0,-793.70079"
+       id="guide41"
+       inkscape:locked="false" /><sodipodi:guide
+       position="0,0"
+       orientation="-1122.5197,0"
+       id="guide42"
+       inkscape:locked="false" /></sodipodi:namedview><defs
+     id="defs1"><linearGradient
+       id="linearGradient38"
+       inkscape:collect="always"><stop
+         style="stop-color:#cccccc;stop-opacity:1;"
+         offset="0"
+         id="stop38" /><stop
+         style="stop-color:#cccccc;stop-opacity:0;"
+         offset="1"
+         id="stop39" /></linearGradient><radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient38"
+       id="radialGradient39"
+       cx="144.57351"
+       cy="223.45817"
+       fx="144.57351"
+       fy="223.45817"
+       r="52.111551"
+       gradientTransform="matrix(0.22929945,0,0,0.22957452,-15.314811,-33.324354)"
+       gradientUnits="userSpaceOnUse" /></defs><g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+  <!-- Contenido dinámico por página -->
+{% for page_data in pages_data %}
+<g id="page-{{ page_data.page_num|add:1 }}" transform="translate({{ page_data.page_num|multiply:220 }}, 0)">
+
+{% include "includes/header.svg" %}
+
+<!-- Contenido de la página (tableros o paneles) -->
+{% if page_data.type == "board" %}
+  {% include "includes/page_board.svg" %}
+{% else %}
+  {% include "includes/page_panel.svg" %}
+  {% include "includes/legend_edges.svg" %}
+  {% include "includes/legend_board_edges.svg" %}
+  {% include "includes/legend_boards.svg" %}
+{% endif %}
+
+{% include "includes/page_number.svg" %}
+
+</g>
+{% endfor %}
+</g>
+</svg>

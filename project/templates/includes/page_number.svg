@@ -1,0 +1,3 @@
+{% load utils %}
+<!-- Número de página -->
+<text x="201" y="289" style="font-size:3.175px;font-family:'Google Sans Code';fill:#010101;text-anchor:end;">{{ page_data.page_num|add:1 }}/{{ pages_data|length }}</text>

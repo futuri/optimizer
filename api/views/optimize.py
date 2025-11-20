@@ -12,79 +12,185 @@ from django.conf import settings
 import os
 from django.utils.text import slugify
 from optimization.models.config import Config as ConfigModel
+import uuid
+from project.models.panel import Panel as PanelModel
+from project.models.project import Project as ProjectModel
+from project.utils import PanelsUtil, OrderUtil, delete_panel_key
 
 
-
-@method_decorator(csrf_exempt, name='dispatch')
+@method_decorator(csrf_exempt, name="dispatch")
 class OptimizeView(View):
 
     def get(self, request):
-        #PARAMETRO
-        project_id = request.GET.get('id')
+        # PARAMETRO
+        project_id = request.GET.get("id")
 
         return JsonResponse({"message": "Optimización en proceso"}, status=202)
+
+    MELAMINA_BLANCO_18MM = 591
+    TABLEROS_ID = 26
+    TAPACANTOS_ID = 2
 
     def post(self, request):
-
-        enabled = False
-        saw_width = 4  # ancho de corte de la sierra
-        small_dimension_threshold = 100  # umbral para considerar dimensión pequeña
-        perimeter_threshold = 600  # umbral de perímetro para agrupar
-        max_grouping_length = 450  # longitud máxima para agrupar piezas pequeñas
-
-        #json data on body utf-8
-        data = json.loads(request.body.decode('utf-8'))
-
-        #consulto el default config para obtener los 3 parametros
         try:
-            config = ConfigModel.objects.get(default=True)
-            enabled = config.enabled
-            saw_width = config.saw_width
-            small_dimension_threshold = config.small_dimension_threshold
-            perimeter_threshold = config.perimeter_threshold
-            max_grouping_length = config.max_grouping_length
-        except ConfigModel.DoesNotExist:
             pass
+        except Exception as e:
+            return JsonResponse({"status": "error", "message": str(e)}, status=200)
 
-        if enabled:
-            # Agrupar piezas pequeñas antes de convertir a líneas
-            data = group_small_boards_data(data, saw_width, small_dimension_threshold, perimeter_threshold, max_grouping_length)
-        
-        lines = json_to_lines(data)
-        #bandings = edgebanding(data)
-        project = data.get("project", None)
-        customer = data.get("customer", None)
+        id = request.POST.get("id", None)
+        action = request.POST.get("action", "save")
+        name = request.POST.get("name","")
 
-        project_id = project.get("id", "unknown")
-        attrs = {
-            'orderID': str(project_id),
-            'orderName': str(project.get("name", ""))[:40],
-            'productNumber': "",
-            'dealerName': 'SAVEC',
-            'customerName': customer
-        }
+        board_ids = request.POST.getlist("boards")
+        edge_ids = request.POST.getlist("edges")
 
-        optimization = OptimizationModel.objects.create(
-            project=project_id,
-            name=project.get("name", "")[:1000],
-            customer=customer,
-            params=data
+        if id is not None:
+            project = ProjectModel.objects.filter(id=id).first()
+            project.name = name
+            project.boards = board_ids
+            project.edges = edge_ids
+            project.save(update_fields=["name", "boards", "edges"])
+            project.panels.all().delete()
+        else:
+            project = ProjectModel.objects.create(
+                name=name,
+                boards=board_ids,
+                edges=edge_ids,
+            )
+
+        panel_instances = []
+
+        # Procesar paneles con fallback de material
+        # Usar el ID del proyecto creado o el ID existente
+        project_id = project.id
+        panels = PanelsUtil(request.POST, project_id, self.MELAMINA_BLANCO_18MM)
+
+        for panel in panels:
+
+            panel_instances.append(
+                PanelModel(
+                    key=panel.get("key"),
+                    project=project,
+                    material=panel.get("material"),
+                    quantity=panel.get("quantity"),
+                    depth=panel.get("depth"),
+                    width=panel.get("width"),
+                    borders=panel.get("borders"),
+                    edges=panel.get("edges"),
+                    texture=panel.get("texture"),
+                    cuts=panel.get("cuts"),
+                    params=panel.get("params"),
+                    description=panel.get("description"),
+                )
+            )
+
+        panel_instances = list(reversed(panel_instances))
+        if panel_instances:
+            PanelModel.objects.bulk_create(panel_instances)
+            # Invalidar el caché de claves de paneles después de guardar
+            delete_panel_key(project.id)
+
+        data = OrderUtil(
+            panels=panels,
+            project={"id": project.id, "name": project.name},
+            customer_id=1,
         )
-        optimization.mark_preparing()
 
-        xml = XMLGenerator.build(attrs, lines)
+        ########################
+        # INICIO OPTIMIZACION
+        ########################
 
-        directory = os.path.join(settings.BASE_DIR, "static", "projects", str(project_id))
-        os.makedirs(directory, exist_ok=True)
+        try:
+            enabled = False
+            saw_width = 4  # ancho de corte de la sierra
+            small_dimension_threshold = 100  # umbral para considerar dimensión pequeña
+            perimeter_threshold = 600  # umbral de perímetro para agrupar
+            max_grouping_length = 450  # longitud máxima para agrupar piezas pequeñas
 
-        path = os.path.join(directory, f"{project_id}.xml")
-        with open(path, "wb") as f:
-            f.write(xml)
+            # consulto el default config para obtener los 3 parametros
+            try:
+                config = ConfigModel.objects.get(default=True)
+                enabled = config.enabled
+                saw_width = config.saw_width
+                small_dimension_threshold = config.small_dimension_threshold
+                perimeter_threshold = config.perimeter_threshold
+                max_grouping_length = config.max_grouping_length
+            except ConfigModel.DoesNotExist:
+                pass
 
-        #if optimization.files is None:
-        optimization.files = []
-        optimization.files.append(path)
-        optimization.save()
-        BarOptTask.optimize.delay(optimization_id=optimization.id, project_id=str(project_id))
+            if enabled:
+                # Agrupar piezas pequeñas antes de convertir a líneas
+                data = group_small_boards_data(
+                    data,
+                    saw_width,
+                    small_dimension_threshold,
+                    perimeter_threshold,
+                    max_grouping_length,
+                )
 
-        return JsonResponse({"message": "Optimización en proceso"}, status=202)
+            lines = json_to_lines(data)
+            # bandings = edgebanding(data)
+            project = data.get("project", None)
+            customer = data.get("customer", None)
+
+            project_id = project.get("id", "unknown")
+            attrs = {
+                "orderID": str(project_id),
+                "orderName": str(project.get("name", ""))[:40],
+                "productNumber": "",
+                "dealerName": "SAVEC",
+                "customerName": customer,
+            }
+
+            optimization = OptimizationModel.objects.create(
+                project=project_id,
+                name=project.get("name", "")[:1000],
+                customer=customer,
+                params=data,
+            )
+            optimization.mark_preparing()
+
+            xml = XMLGenerator.build(attrs, lines)
+
+            directory = os.path.join(
+                settings.BASE_DIR, "static", "projects", str(project_id)
+            )
+            os.makedirs(directory, exist_ok=True)
+
+            file = os.path.join(directory, f"{project_id}.xml")
+            with open(file, "wb") as f:
+                f.write(xml)
+
+            # if optimization.files is None:
+            optimization.files = []
+            optimization.files.append(file)
+            optimization.save()
+
+            if action == "optimize":
+                BarOptTask.optimize.delay(
+                    optimization_id=optimization.id, project_id=str(project_id)
+                )
+                return JsonResponse(
+                    {
+                        "status": "success",
+                        "project": project_id,
+                        "optimization": optimization.id,
+                    },
+                    status=202,
+                )
+
+            if action == "xml":
+                return JsonResponse(
+                    {
+                        "status": "success",
+                        "project": project_id,
+                        "optimization": optimization.id,
+                        "file": file,
+                    },
+                    status=202,
+                )
+
+            return JsonResponse({"status": "success", "project": project_id}, status=202)
+
+        except Exception as e:
+            return JsonResponse({"status": "error", "message": str(e)}, status=200)

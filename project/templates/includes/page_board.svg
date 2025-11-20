@@ -1,0 +1,79 @@
+{% load utils %}
+<!-- Página de Tablero Completo -->
+<g id="tablero-pagina-{{ page_data.page_num }}" transform="translate(8, 40)">
+  {% for board in page_data.data.boards %}
+  <g id="board-container">
+    <!-- Título del Tablero -->
+    <text x="0" y="0" style="font-size:3.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Tablero #{{ board.paiyno|add:1 }} - {{ board.board_info.descripcion }}</text>
+
+    <!-- Dibujo tablero escalado para caber en la página -->
+    <g transform="translate(0, 5) scale(0.079)">
+      {{ board.drawing_group|safe }}
+    </g>
+
+    <!--Aclaracion de plano-->
+    <g transform="translate(0, 180)">
+      <text x="0" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#808080;">*Plano no muestra lineas de cortes, solo muestra información de las piezas</text>
+    </g>
+
+    <!-- Lista de piezas de tablero -->
+    <g transform="translate(0, 186)">
+      <!-- Encabezados -->
+      <g transform="translate(0, 0)">
+        <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
+        <text x="15" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;"></text>
+        <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
+        <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
+        <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
+        <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Descripción</text>
+      </g>
+
+      <!-- Filas de piezas -->
+      {% for piece in board.pieces %}
+        <g transform="translate(0, {{ 1|add:forloop.counter0|multiply:5.5 }})">
+          <!-- Código -->
+          <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">#{{ piece.code }}</text>
+
+          <!-- Dibujo SVG pequeño -->
+          {% if piece.cuts %}
+            <g transform="translate(15, -3) scale(0.009)">
+              <path d="{{ piece.cuts }}" fill="none" stroke="#1f2937" stroke-width="1.5"></path>
+            </g>
+          {% else %}
+            <g transform="translate(15, -3) scale(0.009)">
+              {% if piece.height > piece.width %}
+                <rect x="0" y="0" width="{{ piece.height }}" height="{{ piece.width }}" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              {% else %}
+                <rect x="0" y="0" width="{{ piece.width }}" height="{{ piece.height }}" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              {% endif %}
+            </g>
+          {% endif %}        <!-- Cantidad -->
+          <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.quantity }}</text>
+
+          <!-- Ancho -->
+          <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.width|stringformat:'d' }}</text>
+
+          <!-- Alto -->
+          <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.height|stringformat:'d' }}</text>
+
+          <!-- Descripción (truncada) -->
+          <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.description|truncatewords:3 }}</text>
+        </g>
+      {% endfor %}
+    </g>
+    <!--
+    <g transform="translate(5, 185)">
+      <text x="0" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
+        Medidas: {{ board.board_width }}mm x {{ board.board_height }}mm x {{ board.board_info.espesor }}mm
+      </text>
+      <text x="0" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
+        Material ID: {{ board.board_info.id }}
+      </text>
+      <text x="0" y="10" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
+        Piezas: {{ board.pieces_count }}
+      </text>
+    </g>
+    -->
+  </g>
+  {% endfor %}
+</g>
