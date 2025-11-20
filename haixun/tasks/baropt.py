@@ -23,49 +23,6 @@ from haixun.utils.encoding import EncodingUtils
 
 class BarOpt:
 
-
-    def remove(optimization_id, project_id, prefix=""):
-        """
-        Elimina archivos desde el escritorio
-
-        Args:
-            project_id (int): ID del proyecto
-        """
-        FileMovement.remove_from_desktop_to_project(optimization_id, project_id, prefix)
-
-    def move_bmp_files(optimization_id, project_id):
-        """
-        Mueve archivos .bmp desde la carpeta files/ hacia la carpeta AutoStickLabel/
-
-        Args:
-            project_id (int): ID del proyecto
-        """
-        FileMovement.move_bmp_files_to_autostick(optimization_id, project_id)
-
-    def clean_desktop():
-        """
-        Elimina todas las carpetas del escritorio de Windows sin excepción
-        El escritorio debe mantenerse limpio en ambiente controlado
-        """
-        desktop_path = r"C:\Users\SAVEC\Desktop"
-
-        try:
-            if os.path.exists(desktop_path):
-                for item in os.listdir(desktop_path):
-                    item_path = os.path.join(desktop_path, item)
-
-                    # Solo eliminar carpetas, no archivos
-                    if os.path.isdir(item_path):
-                        try:
-                            shutil.rmtree(item_path)
-                            print(f"Eliminada carpeta del escritorio: {item}")
-                        except Exception as e:
-                            print(f"Error eliminando carpeta {item}: {str(e)}")
-
-                print("Limpieza del escritorio completada")
-        except Exception as e:
-            print(f"Error durante limpieza del escritorio: {str(e)}")
-
     @shared_task(name="haixun.baropt.optimize", queue="default")
     def optimize(optimization_id, project_id):
         redis = Redis()
@@ -253,7 +210,7 @@ class BarOpt:
 
             with redis.lock("LOCK", blocking=True, timeout=480):
                 emit_progress(41, "Enviando orden de generación de GCode...")
-                BarOpt.remove(optimization_id, project_id, "gcode")
+                FileMovement.remove_from_desktop_to_project(optimization_id, project_id, "gcode")
                 # Detectar toolStripMain
                 dlg_uia.set_focus()
                 toolstrip = dlg_uia.child_window(auto_id="toolStripMain")
@@ -284,7 +241,7 @@ class BarOpt:
                 gcode_folder_dlg.wait('visible', timeout=30)
                 gcode_folder_dlg.set_focus()
                 gcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                gcode_folder_dlg.type_keys(fr"gcode_{project_id}{{ENTER}}")
+                gcode_folder_dlg.type_keys(fr"gcode_{optimization_id}_{project_id}{{ENTER}}")
                 time.sleep(0.5)  # Esperar un momento
                 gcode_folder_dlg.child_window(title="Aceptar").click_input()
 
@@ -295,7 +252,7 @@ class BarOpt:
                 emit_progress(53, "GCode generado.")
 
             with redis.lock("LOCK", blocking=True, timeout=240):
-                BarOpt.remove(optimization_id, project_id, "label")
+                FileMovement.remove_from_desktop_to_project(optimization_id, project_id, "label")
                 emit_progress(55, "Enviando orden de generación de etiquetas...")
                 # GENERAR LABELS
                 tsmiBtnMakeBarCode = toolstrip.child_window(title_re="barcode Label")
@@ -316,7 +273,7 @@ class BarOpt:
                 barcode_folder_dlg.wait('visible', timeout=30)
                 barcode_folder_dlg.set_focus()
                 barcode_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                barcode_folder_dlg.type_keys(fr"label_{project_id}{{ENTER}}")
+                barcode_folder_dlg.type_keys(fr"label_{optimization_id}_{project_id}{{ENTER}}")
                 time.sleep(0.5)
                 barcode_folder_dlg.child_window(title="Aceptar").click_input()
                 emit_progress(61, "Esperando generación de etiquetas...")
@@ -332,7 +289,7 @@ class BarOpt:
 
             with redis.lock("LOCK", blocking=True, timeout=120):
                 emit_progress(67, "Enviando orden de generación de DXF...")
-                BarOpt.remove(optimization_id, project_id, "dxf")
+                FileMovement.remove_from_desktop_to_project(optimization_id, project_id, "dxf")
                 # GENERAR DXF
                 tsmiBtnMakeDXF = toolstrip.child_window(title_re="generating DXF")
                 tsmiBtnMakeDXF.click_input()
@@ -343,7 +300,7 @@ class BarOpt:
                 dxf_folder_dlg.wait('visible', timeout=30)
                 dxf_folder_dlg.set_focus()
                 dxf_folder_dlg.child_window(title="Crear &nueva carpeta").click_input()
-                dxf_folder_dlg.type_keys(fr"dxf_{project_id}{{ENTER}}")
+                dxf_folder_dlg.type_keys(fr"dxf_{optimization_id}_{project_id}{{ENTER}}")
                 time.sleep(0.5)  # Esperar un momento para que se cree la carpeta
                 dxf_folder_dlg.child_window(title="Aceptar").click_input()
                 emit_progress(71, "Esperando generación de DXF...")
@@ -357,21 +314,21 @@ class BarOpt:
             with redis.lock("LOCK", blocking=True, timeout=240):
 
                 while True:
-                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "dxf")
+                    should_continue, message = FileMovement.move_from_desktop_to_project(optimization_id, project_id, "dxf")
                     emit_progress(80, message)
                     if not should_continue:
                         break
                     time.sleep(0.05)
 
                 while True:
-                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "label")
+                    should_continue, message = FileMovement.move_from_desktop_to_project(optimization_id, project_id, "label")
                     emit_progress(85, message)
                     if not should_continue:
                         break
                     time.sleep(0.05)
 
                 while True:
-                    should_continue, message = FileMovement.move_from_desktop_to_project(project_id, "gcode")
+                    should_continue, message = FileMovement.move_from_desktop_to_project(optimization_id, project_id, "gcode")
                     emit_progress(90, message)
                     if not should_continue:
                         break
@@ -379,7 +336,7 @@ class BarOpt:
 
             # Mover archivos BMP
             emit_progress(92, "Moviendo archivos de etiquetas...")
-            BarOpt.move_bmp_files(optimization_id, project_id)
+            FileMovement.move_bmp_files_to_autostick(optimization_id, project_id)
 
             emit_progress(95, "Convirtiendo a UTF-8 archivos .nc...")
             EncodingUtils.encode_to_utf8(f"{path}\\files\\")
@@ -394,9 +351,6 @@ class BarOpt:
             print(f"-> Error: {e}")
             optimization.mark_failed(notes=str(e))
             emit_error(f"Error: {str(e)}")
-
-            # Limpiar todas las carpetas del escritorio cuando hay error
-            #BarOpt.clean_desktop()
 
         finally:
             win32.kill()

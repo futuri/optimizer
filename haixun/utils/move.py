@@ -84,7 +84,7 @@ class FileMovement:
         return False
 
     @staticmethod
-    def move_from_desktop_to_project(project_id, prefix=""):
+    def move_from_desktop_to_project(optimization_id, project_id, prefix=""):
         """
         Mueve un elemento por llamada y devuelve una tupla ``(continuar, mensaje)``.
 
@@ -97,8 +97,8 @@ class FileMovement:
             mensaje descriptivo. Devuelve ``False`` cuando no quedan elementos o la
             carpeta origen ya no existe.
         """
-        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
-        project_folder = fr"C:\core\static\projects\{project_id}\files"
+        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{optimization_id}_{project_id}"
+        project_folder = fr"C:\core\static\optimization\{optimization_id}\files"
 
         if not os.path.exists(desktop_folder):
             return False, f"Carpeta temporal no encontrada: {desktop_folder}"
@@ -239,7 +239,7 @@ class FileMovement:
     @staticmethod
     def remove_from_desktop_to_project(optimization_id, project_id, prefix=""):
         """Elimina la carpeta temporal del escritorio para un proyecto"""
-        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{project_id}"
+        desktop_folder = fr"C:\Users\SAVEC\Desktop\{prefix}_{optimization_id}_{project_id}"
 
         if os.path.exists(desktop_folder):
             try:
