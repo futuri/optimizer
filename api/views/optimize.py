@@ -16,6 +16,7 @@ import uuid
 from project.models.panel import Panel as PanelModel
 from project.models.project import Project as ProjectModel
 from project.utils import PanelsUtil, OrderUtil, delete_panel_key
+import traceback
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -33,68 +34,69 @@ class OptimizeView(View):
 
     def post(self, request):
         try:
-            pass
-        except Exception as e:
-            return JsonResponse({"status": "error", "message": str(e)}, status=200)
+            id = request.POST.get("id", None)
+            action = request.POST.get("action", "save")
+            name = request.POST.get("name", "")
 
-        id = request.POST.get("id", None)
-        action = request.POST.get("action", "save")
-        name = request.POST.get("name","")
+            board_ids = request.POST.getlist("boards")
+            edge_ids = request.POST.getlist("edges")
 
-        board_ids = request.POST.getlist("boards")
-        edge_ids = request.POST.getlist("edges")
-
-        if id is not None:
-            project = ProjectModel.objects.filter(id=id).first()
-            project.name = name
-            project.boards = board_ids
-            project.edges = edge_ids
-            project.save(update_fields=["name", "boards", "edges"])
-            project.panels.all().delete()
-        else:
-            project = ProjectModel.objects.create(
-                name=name,
-                boards=board_ids,
-                edges=edge_ids,
-            )
-
-        panel_instances = []
-
-        # Procesar paneles con fallback de material
-        # Usar el ID del proyecto creado o el ID existente
-        project_id = project.id
-        panels = PanelsUtil(request.POST, project_id, self.MELAMINA_BLANCO_18MM)
-
-        for panel in panels:
-
-            panel_instances.append(
-                PanelModel(
-                    key=panel.get("key"),
-                    project=project,
-                    material=panel.get("material"),
-                    quantity=panel.get("quantity"),
-                    depth=panel.get("depth"),
-                    width=panel.get("width"),
-                    borders=panel.get("borders"),
-                    edges=panel.get("edges"),
-                    texture=panel.get("texture"),
-                    cuts=panel.get("cuts"),
-                    params=panel.get("params"),
-                    description=panel.get("description"),
+            if id is not None:
+                project = ProjectModel.objects.filter(id=id).first()
+                project.name = name
+                project.boards = board_ids
+                project.edges = edge_ids
+                project.save(update_fields=["name", "boards", "edges"])
+                project.panels.all().delete()
+            else:
+                project = ProjectModel.objects.create(
+                    name=name,
+                    boards=board_ids,
+                    edges=edge_ids,
                 )
+
+            panel_instances = []
+
+            # Procesar paneles con fallback de material
+            # Usar el ID del proyecto creado o el ID existente
+            project_id = project.id
+            panels = PanelsUtil(request.POST, project_id, self.MELAMINA_BLANCO_18MM)
+
+            for panel in panels:
+
+                panel_instances.append(
+                    PanelModel(
+                        key=panel.get("key"),
+                        project=project,
+                        material=panel.get("material"),
+                        quantity=panel.get("quantity"),
+                        depth=panel.get("depth"),
+                        width=panel.get("width"),
+                        borders=panel.get("borders"),
+                        edges=panel.get("edges"),
+                        texture=panel.get("texture"),
+                        cuts=panel.get("cuts"),
+                        params=panel.get("params"),
+                        description=panel.get("description"),
+                    )
+                )
+
+            panel_instances = list(reversed(panel_instances))
+            if panel_instances:
+                PanelModel.objects.bulk_create(panel_instances)
+                # Invalidar el caché de claves de paneles después de guardar
+                delete_panel_key(project.id)
+
+            data = OrderUtil(
+                panels=panels,
+                project={"id": project.id, "name": project.name},
+                customer_id=1,
             )
-
-        panel_instances = list(reversed(panel_instances))
-        if panel_instances:
-            PanelModel.objects.bulk_create(panel_instances)
-            # Invalidar el caché de claves de paneles después de guardar
-            delete_panel_key(project.id)
-
-        data = OrderUtil(
-            panels=panels,
-            project={"id": project.id, "name": project.name},
-            customer_id=1,
-        )
+        except Exception as e:
+            trace = traceback.format_exc()
+            return JsonResponse(
+                {"status": "error", "message": str(e), "trace": trace}, status=200
+            )
 
         ########################
         # INICIO OPTIMIZACION
@@ -190,7 +192,12 @@ class OptimizeView(View):
                     status=202,
                 )
 
-            return JsonResponse({"status": "success", "project": project_id}, status=202)
+            return JsonResponse(
+                {"status": "success", "project": project_id}, status=202
+            )
 
         except Exception as e:
-            return JsonResponse({"status": "error", "message": str(e)}, status=200)
+            trace = traceback.format_exc()
+            return JsonResponse(
+                {"status": "error", "message": str(e), "trace": trace}, status=200
+            )
