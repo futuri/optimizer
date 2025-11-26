@@ -143,3 +143,5 @@ GitHub.sublime-settings
 !.bin/HaiXun/BarOpt.exe.config
 !.bin/HaiXun/Config.xml
 !.bin/frp/frpc.toml
+
+/staticfiles

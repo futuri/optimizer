@@ -22,3 +22,9 @@ localIP = "127.0.0.1"
 localPort = 3240
 remotePort = 9020
 
+[[proxies]]
+name = "RDP"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 3389
+remotePort = 9030
