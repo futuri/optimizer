@@ -157,7 +157,7 @@ def PanelsUtil(request_data: Dict, project_id: int, fallback_material_id: Any = 
         texture = rotate_value != "on"
 
         panel = {
-            'material': str(material_id) if material_id else "591",
+            'material': str(material_id) if material_id else "blanco18",
             'quantity': int(quantity_value) if quantity_value else 1,
             'depth': int(depth_value) if depth_value else None,
             'width': int(width_value) if width_value else None,
@@ -457,6 +457,8 @@ def OrderUtil(panels, project: Dict[str, Any], customer_id: int = 1) -> Dict[str
             "name": tablero.get('name'),
             "height": tablero.get('height')
         }
+
+        print("Material processed:", material)
         #{
         #    "name": "",
         #    "color": "blanco",

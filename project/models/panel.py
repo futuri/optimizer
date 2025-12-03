@@ -5,7 +5,7 @@ from rest_framework import serializers
 class Panel(models.Model):
     key = models.CharField(max_length=10, blank=True, null=True)
     project = models.ForeignKey('project.project', on_delete=models.CASCADE, related_name="panels")
-    material = models.CharField(max_length=5, blank=True, null=True)
+    material = models.CharField(max_length=255, blank=True, null=True)
     quantity = models.PositiveIntegerField(default=1, blank=True, null=True)
     depth = models.PositiveIntegerField(blank=True, null=True)
     width = models.PositiveIntegerField(blank=True, null=True)

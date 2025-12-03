@@ -28,7 +28,7 @@ class OptimizeView(View):
 
         return JsonResponse({"message": "Optimización en proceso"}, status=202)
 
-    MELAMINA_BLANCO_18MM = 591
+    MELAMINA_BLANCO_18MM = 'blanco18'
     TABLEROS_ID = 26
     TAPACANTOS_ID = 2
 

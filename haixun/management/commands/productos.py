@@ -24,7 +24,7 @@ class Command(BaseCommand):
 
             #agregar
             try:
-                color = slugify(producto.clave).lower() if producto.clave and len(producto.clave) >= 2 else producto.id
+                color = producto.clave.lower() if producto.clave else producto.id
                 OriginmatModel.objects.using('baropt').create(
                     id=producto.id,
                     originmatcode=producto.descripcion.strip()[:40],
