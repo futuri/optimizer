@@ -95,9 +95,7 @@ def json_to_lines(data: dict) -> list:
             board.get("material", {}).get("name", ""),
             board.get("material", {}).get("height", 18)
         )
-        print("----------__>")
-        print(material)
-        print("----------__>")
+
         quantity = board.get("quantity", 1)
         dimensions = (
             board.get("dimensions", {}).get("depth", 0),

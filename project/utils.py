@@ -437,7 +437,6 @@ def OrderUtil(panels, project: Dict[str, Any], customer_id: int = 1) -> Dict[str
     boards = []
 
     for panel in panels:
-        print("Processing panel:", panel)
         if not panel.get('depth') or not panel.get('width'):
             continue
 
@@ -458,7 +457,6 @@ def OrderUtil(panels, project: Dict[str, Any], customer_id: int = 1) -> Dict[str
             "height": tablero.get('height')
         }
 
-        print("Material processed:", material)
         #{
         #    "name": "",
         #    "color": "blanco",
@@ -512,9 +510,6 @@ def OrderUtil(panels, project: Dict[str, Any], customer_id: int = 1) -> Dict[str
 
         if machinings["slottings"]:
             board["slottings"] = machinings["slottings"]
-
-        print("\n\nMachinings slottings:", machinings["slottings"])
-        print("\n\n")
 
         if machinings["holes"]:
             board["holes"] = machinings["holes"]
