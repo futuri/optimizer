@@ -117,7 +117,7 @@
 	<MessageInfo Index="114" TitleCN="提示" TitleEN="System hints" ContentCN="半径过小，构不成圆弧！ " ContentEN="Arc data is not up to specification!"/>
 	<MessageInfo Index="115" TitleCN="提示" TitleEN="System hints" ContentCN="公司信息获取失败！ " ContentEN="Corporation info geted failure!"/>
 	<MessageInfo Index="116" TitleCN="提示" TitleEN="System hints" ContentCN="异形处理异常！ " ContentEN="Exception exists when nesting irregular plates!"/>
-	<MessageInfo Index="117" TitleCN="" TitleEN="" ContentCN="颜色：" ContentEN=" Codigo de tablero:"/>
+	<MessageInfo Index="117" TitleCN="" TitleEN="" ContentCN="颜色：" ContentEN=" Clave de tablero:"/>
 	<MessageInfo Index="118" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件厚度{0}与调整至板材厚度{1}不一致，请检查！" ContentEN="The thickness of plate is {0}, the thickness of raw material is {1},please check!"/>
 	<MessageInfo Index="119" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件颜色{0}与调整至板材颜色{1}不一致，是否调整？" ContentEN="The color of plate is {0}, the color of raw material is {1},continue?"/>
 	<MessageInfo Index="120" TitleCN="系统提示" TitleEN="System hints" ContentCN="当前板件尺寸{0}与调整至板材尺寸{1}不符，请检查！" ContentEN="The thickness of plate is {0}, the thickness of raw material is {1},please check!"/>
