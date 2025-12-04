@@ -160,7 +160,7 @@ class BDFerreteriaUtil:
                 # AGREGO TABLERO POR COLOR
                 producto = (
                     ProductoModel.objects.using("ferretero")
-                    .filter(id=identifier)
+                    .filter(clave=identifier)
                     .first()
                 )
 

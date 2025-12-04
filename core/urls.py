@@ -17,6 +17,7 @@ from django.contrib import admin
 from django.conf import settings
 from django.urls import include, path, re_path
 from django.views.static import serve
+from django.views.generic import TemplateView
 import os
 from project.views.conformity import ConformityPDFView
 
@@ -24,6 +25,7 @@ BASE_DIR = settings.BASE_DIR
 STATIC_ROOT_CUSTOM = os.path.join(BASE_DIR, 'static')
 
 urlpatterns = [
+    path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
     path('admin/', admin.site.urls),
     path('api/', include('api.urls')),
     path('conformity/<int:id>.pdf', ConformityPDFView.as_view(), name='conformity_pdf'),
