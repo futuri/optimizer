@@ -152,7 +152,7 @@ class OptimizeView(View):
             )
             optimization.mark_preparing()
 
-            xml = XMLGenerator.build(attrs, lines)
+            xml = XMLGenerator.build(attrs, lines, config)
 
             directory = os.path.join(
                 settings.BASE_DIR, "static", "optimization", str(optimization.id)

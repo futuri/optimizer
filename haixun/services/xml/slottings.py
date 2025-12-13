@@ -2,7 +2,7 @@ from xml.etree.ElementTree import Element
 from haixun.services.xml.slotting import Slotting
 
 class Slottings:
-    def __init__(self, raws=None):
+    def __init__(self, raws=None, drillDiameter=6):
         # raws ahora llega como iterables de dicts listos para el XML
         self.items = []
 
@@ -10,7 +10,7 @@ class Slottings:
             return
 
         for item in raws:
-            self.items.append(Slotting(**item))
+            self.items.append(Slotting(**item, drillDiameter=drillDiameter))
 
     def to_elem(self):
         cont = Element('Slottings')

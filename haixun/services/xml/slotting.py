@@ -13,12 +13,13 @@ class Slotting:
         slottingWidth,
         slottingDepth,
         slottingFlag,
+        drillDiameter=6,
         **_ignored
     ):
         self.attrs = _filter_attrs({
             'positionSide': positionSide,
-            'slottingStartX': slottingStartX,
-            'slottingStartY': slottingStartY,
+            'slottingStartX': slottingStartX - (drillDiameter / 2),
+            'slottingStartY': slottingStartY - (drillDiameter / 2),
             'slottingStartZ': slottingStartZ,
             'slottingEndX': slottingEndX,
             'slottingEndY': slottingEndY,

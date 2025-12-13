@@ -6,6 +6,7 @@ from haixun.services.xml.plates import Plates
 from haixun.services.xml.points import Points
 from haixun.services.xml.holes import Holes
 from haixun.services.xml.slottings import Slottings
+from optimization.models.config import Config as ConfigModel
 
 class XMLGenerator:
     def __init__(self, order: Order):
@@ -16,7 +17,7 @@ class XMLGenerator:
         return tostring(tree.getroot(), encoding='utf-8', xml_declaration=True)
 
     @staticmethod
-    def build(attrs: dict, lines: list[list]) -> bytes:
+    def build(attrs: dict, lines: list[list], config: ConfigModel) -> bytes:
         plates: list[Plate] = []
         counter = 0
         for idx, line in enumerate(lines):
@@ -59,7 +60,7 @@ class XMLGenerator:
                     mapsType=mapsType,
                     quantity=int(qty),
                     bandings=Bandings(bb, br, bf, bl),
-                    slottings=Slottings(slottings),
+                    slottings=Slottings(slottings, config.drill_diameter),
                     holes=Holes(holes),
                     points=Points(points),
                 )

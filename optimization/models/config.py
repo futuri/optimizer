@@ -15,6 +15,10 @@ class Config(models.Model):
         default=True, help_text="Indica si esta es la configuración por defecto"
     )
 
+    drill_diameter = models.IntegerField(
+        default=6, help_text="Diámetro de la broca en mm"
+    )
+
     saw_width = models.IntegerField(
         default=4, help_text="Ancho de corte de la sierra en mm"
     )
