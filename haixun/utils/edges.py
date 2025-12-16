@@ -302,7 +302,7 @@ class EdgesUtil:
             
             try:
                 print(f"Converting page {page_index} SVG to PDF con inkscape")
-                inkscape_path = r'C:\core\.bin\inkscape\bin\inkscape.exe'
+                inkscape_path = os.environ.get('INKSCAPE', r'C:\core\.bin\inkscape\bin\inkscape.exe')
                 subprocess.run([
                     inkscape_path,
                     '--export-type=pdf',

@@ -3,6 +3,7 @@ from pywinauto import Application, mouse, keyboard
 from pywinauto.findwindows import ElementNotFoundError
 from optimization.models.optimization import Optimization as OptimizationModel
 import time
+import os
 import ctypes
 from redis import Redis
 import threading
@@ -59,7 +60,7 @@ class BarOpt:
         optimization.mark_started()
         emit_progress(1, "Iniciando optimización...")
 
-        path = f"C:\\core\\static\\optimization\\{optimization_id}"
+        path = os.path.join(os.environ.get('CORE_PATH', 'C:\\core'), 'static', 'optimization', str(optimization_id))
         xml = f"{path}\\{project_id}.xml"
         pdf = f"{path}\\{project_id}.pdf"
 
@@ -81,7 +82,8 @@ class BarOpt:
         ctypes.windll.user32.SetProcessDPIAware()
         emit_progress(1, "Iniciando BarOpt...")
 
-        win32 = Application(backend="win32").start(r"C:\core\.bin\HaiXun\BarOpt.exe")
+        baropt_exe = os.path.join(os.environ.get('CORE_PATH', 'C:\\core'), '.bin', 'HaiXun', 'BarOpt.exe')
+        win32 = Application(backend="win32").start(baropt_exe)
         uia = Application(backend="uia").connect(process=win32.process)
 
         try:
@@ -179,9 +181,44 @@ class BarOpt:
                 save_dlg.wait('visible', timeout=30)
                 save_dlg.set_focus()
                 save_dlg.type_keys(fr"{pdf}{{ENTER}}")
+
+                # VERIFICO SI HAY ERROR
+                error_dlg = None
+                attempts = 0
+                while error_dlg is None and attempts < 5:
+                    try:
+                        error_dlg = win32.window(title='System hints')
+                        error_dlg.wait('visible', timeout=1)
+                        error_dlg.set_focus()
+                        
+                        # Recorrer todos los elementos internos del diálogo
+                        error_message = ""
+                        try:
+                            # Obtener todos los child windows
+                            for child in error_dlg.children():
+                                # Ignorar el botón y otros elementos
+                                if child.element_info.name != "Aceptar":
+                                    text = child.window_text()
+                                    # Tomar el texto más largo (que será el mensaje)
+                                    if len(text) > len(error_message):
+                                        error_message = text
+                        except:
+                            pass
+                        
+                        if not error_message:
+                            error_message = "Las coordenadas son incorrectas."
+                        
+                        emit_error(f"Error: {error_message}")
+                        win32.kill()
+                        break
+                    except:
+                        time.sleep(0.5)
+                    attempts += 1
+                # FIN VERIFICO SI HAY ERROR
+
                 emit_progress(29, "Diagrama PDF guardado.")
 
-            with redis.lock("LOCK", blocking=True, timeout=120):
+            with redis.lock("LOCK", blocking=True, timeout=90):
                 emit_progress(31, "Enviando orden de guardado de optimización...")
                 dlg_win32.set_focus()
                 dlg_win32.type_keys('%f')
@@ -196,6 +233,21 @@ class BarOpt:
                 save_optimized_dlg.child_window(auto_id="txtBatchRemark").type_keys(fr"OPT{optimization_id}{{ENTER}}")
                 #save_optimized_dlg.child_window(auto_id="btnXConfirm").type_keys("{ENTER}")
                 save_optimized_dlg.child_window(auto_id="btnXConfirm").click_input()
+
+                success_dlg = None
+                attempts = 0
+                while success_dlg is None and attempts < 5:
+                    try:
+                        success_dlg = win32.window(title='Tips')
+                        success_dlg.wait('visible', timeout=1)
+                        success_dlg.set_focus()
+                        success_dlg.child_window(title="Aceptar").click_input()
+                        break
+                    except:
+                        emit_progress(64, "Esperando confirmación de etiquetas...")
+                        time.sleep(0.5)
+                    attempts += 1
+
                 emit_progress(35, "Optimización guardada.")
 
             with redis.lock("LOCK", blocking=True, timeout=60):
@@ -249,6 +301,20 @@ class BarOpt:
                     emit_progress(51, "BarOpt escribiendo GCode en disco…")
                     time.sleep(0.5)
 
+                complete_dlg = None
+                attempts = 0
+                while complete_dlg is None and attempts < 30:
+                    try:
+                        complete_dlg = win32.window(title='System hints')
+                        complete_dlg.wait('visible', timeout=3)
+                        complete_dlg.set_focus()
+                        complete_dlg.child_window(title="Aceptar").click_input()
+                        break
+                    except:
+                        emit_progress(51, "Esperando confirmación de GCode...")
+                        time.sleep(0.5)
+                    attempts += 1
+
                 emit_progress(53, "GCode generado.")
 
             with redis.lock("LOCK", blocking=True, timeout=240):
@@ -282,6 +348,20 @@ class BarOpt:
                     emit_progress(63, "BarOpt escribiendo etiquetas en disco…")
                     time.sleep(0.5)
 
+                export_dlg = None
+                attempts = 0
+                while export_dlg is None and attempts < 5:
+                    try:
+                        export_dlg = win32.window(title='Tips')
+                        export_dlg.wait('visible', timeout=1)
+                        export_dlg.set_focus()
+                        export_dlg.child_window(title="Aceptar").click_input()
+                        break
+                    except:
+                        emit_progress(64, "Esperando confirmación de etiquetas...")
+                        time.sleep(0.5)
+                    attempts += 1
+
                 frmBarLable_dlg.close()
 
                 emit_progress(65, "Etiquetas generadas.")
@@ -308,6 +388,20 @@ class BarOpt:
                 while ProcessUtil.writing_disk(win32.process):
                     emit_progress(73, "BarOpt escribiendo DXF en disco…")
                     time.sleep(0.5)
+
+                complete_dlg = None
+                attempts = 0
+                while complete_dlg is None and attempts < 5:
+                    try:
+                        complete_dlg = win32.window(title='System hints')
+                        complete_dlg.wait('visible', timeout=1)
+                        complete_dlg.set_focus()
+                        complete_dlg.child_window(title="Aceptar").click_input()
+                        break
+                    except:
+                        emit_progress(64, "Esperando confirmación final...")
+                        time.sleep(0.5)
+                    attempts += 1
 
                 emit_progress(75, "Archivos DXF generados.")
 
