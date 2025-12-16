@@ -236,7 +236,7 @@ class BarOpt:
 
                 success_dlg = None
                 attempts = 0
-                while success_dlg is None and attempts < 5:
+                while success_dlg is None and attempts < 10:
                     try:
                         success_dlg = win32.window(title='Tips')
                         success_dlg.wait('visible', timeout=1)
@@ -244,7 +244,7 @@ class BarOpt:
                         success_dlg.child_window(title="Aceptar").click_input()
                         break
                     except:
-                        emit_progress(64, "Esperando confirmación de etiquetas...")
+                        emit_progress(34, "Esperando confirmación de guardado...")
                         time.sleep(0.5)
                     attempts += 1
 
@@ -350,7 +350,7 @@ class BarOpt:
 
                 export_dlg = None
                 attempts = 0
-                while export_dlg is None and attempts < 5:
+                while export_dlg is None and attempts < 10:
                     try:
                         export_dlg = win32.window(title='Tips')
                         export_dlg.wait('visible', timeout=1)
@@ -391,7 +391,7 @@ class BarOpt:
 
                 complete_dlg = None
                 attempts = 0
-                while complete_dlg is None and attempts < 5:
+                while complete_dlg is None and attempts < 10:
                     try:
                         complete_dlg = win32.window(title='System hints')
                         complete_dlg.wait('visible', timeout=1)

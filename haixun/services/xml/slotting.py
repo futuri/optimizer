@@ -21,7 +21,7 @@ class Slotting:
             'slottingStartX': slottingStartX + (drillDiameter / 2),
             'slottingStartY': slottingStartY,
             'slottingStartZ': slottingStartZ,
-            'slottingEndX': slottingEndX + (drillDiameter / 2),
+            'slottingEndX': slottingEndX,# + (drillDiameter / 2),
             'slottingEndY': slottingEndY,
             'slottingEndZ': slottingEndZ,
             'slottingWidth': slottingWidth,
