@@ -221,10 +221,11 @@ class BarOpt:
             emit_progress(17, "Optimizando...")
 
             # VERIFICO SI HAY ERROR
-            check_error(title='Please check', message="Existe un error en las medidas de las piezas.", timeout=5, retries=3)
+            check_error(title='Please check', message="Existe un error en las medidas de las piezas.", timeout=1, retries=3)
 
             #optProgress_dlg = win32.window(auto_id="OptProgress")
 
+            """
             attempts = 0
             optProgress_dlg = None
             print("[DEBUG] Buscando barra de progreso de optimización...")
@@ -239,6 +240,13 @@ class BarOpt:
                     time.sleep(0.5)
                 attempts += 1
 
+                    #dlg.set_focus()
+                    #msg = ""
+                    #for child in dlg.children():
+                    #    text = child.window_text()
+                    #    if text and len(text) > len(msg):
+                    #        msg = text
+                    
             if optProgress_dlg is None:
                 print("[DEBUG] Barra de progreso NO encontrada después de 5 intentos")
             else:
@@ -246,6 +254,7 @@ class BarOpt:
 
             #4 minutos = 240 segundos
             #240 segundos ÷ 0.5 segundos/iteración = 480 iteraciones
+            
             attempts = 0
             while optProgress_dlg is not None and attempts < 360:
                 try:
@@ -262,18 +271,21 @@ class BarOpt:
             if attempts >= 360:
                 print(f"[DEBUG] TIMEOUT - Barra no se cerró después de {attempts * 0.5}s")
                 raise Exception("Timeout en optimización (>3 minutos)")
-            
+            """
+
             print("[DEBUG] Optimización finalizó correctamente")
 
             emit_progress(19, "Optimización completada.")
 
-            # VERIFICO SI HAY ERROR
-            check_error(title='System hints', message="Un corte especial es incorrecto en alguna de las piezas.", retries=5)
 
             while tab_control.get_selected_tab() == current_tab:
                 time.sleep(0.5)
 
             emit_progress(21, "Cambiando a pestaña de resultados.")
+
+            # VERIFICO SI HAY ERROR
+            check_error(title='System hints', message="Un corte especial es incorrecto en alguna de las piezas.", timeout=1, retries=3)
+
 
             ##########
             # ACCION
