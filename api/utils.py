@@ -186,6 +186,13 @@ def group_small_boards_data(
     boards = data.get("boards", [])
     grouped_boards = []
     
+    no_group_keywords = [
+        "CORTEESPECIALD", "CORTEESPECIALG", "C45JALADORD", "C45JALADOR",
+        "HUECO BISAGRA", "HUECOBISAGRA", "CORTE ESPECIAL", "CORTEESPECIAL",
+        "ENGROSADO", "CORTE 45", "C45UNION", "CORTE45", "CANTOD", "CANTOG",
+        "RANURA", "CANAL"
+    ]
+    
     for board in boards:
         depth = board.get("dimensions", {}).get("depth", 0)
         width = board.get("dimensions", {}).get("width", 0)
@@ -193,6 +200,27 @@ def group_small_boards_data(
 
         # Si no es pieza pequeña, añadir sin cambios
         if depth > small_dim_threshold and width > small_dim_threshold and perimeter >= perimeter_threshold:
+            grouped_boards.append(board)
+            continue
+
+        # REGLAS PARA EVITAR AGRUPAR
+
+        # Validar si nombre contiene palabras especiales
+        name = board.get("name", "").upper()
+        if any(keyword in name for keyword in no_group_keywords):
+            grouped_boards.append(board)
+            continue
+
+        # Validar que points, holes y slottings estén vacíos
+        points = board.get("points")
+        holes = board.get("holes")
+        slottings = board.get("slottings")
+        
+        has_points = points and (not isinstance(points, list) or len(points) > 0)
+        has_holes = holes and (not isinstance(holes, list) or len(holes) > 0)
+        has_slottings = slottings and (not isinstance(slottings, list) or len(slottings) > 0)
+        
+        if has_points or has_holes or has_slottings:
             grouped_boards.append(board)
             continue
 
@@ -204,6 +232,9 @@ def group_small_boards_data(
             grouped_boards.append(board)
             continue
         
+        # FIN REGLAS 
+
+
         # Es pieza pequeña con quantity > 1, proceder con agrupamiento
         small_dim = min(depth, width)
         large_dim = max(depth, width)
