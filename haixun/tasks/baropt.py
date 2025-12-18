@@ -56,13 +56,13 @@ class BarOpt:
                     dlg = win32.window(title=title)
                     dlg.wait('visible', timeout=timeout)
                     dlg.set_focus()
-                    
+
                     msg = ""
                     for child in dlg.children():
                         text = child.window_text()
                         if text and len(text) > len(msg):
                             msg = text
-                    
+
                     error_msg = f"Error: {msg or message}"
                     emit_error(error_msg)
                     win32.kill()
@@ -267,21 +267,18 @@ class BarOpt:
                     emit_progress(min(18 + (elapsed / 240), 19), f"Optimizando ({int(elapsed)}s)...")
                     time.sleep(0.5)
                 attempts += 1
-            
+
             if attempts >= 360:
                 print(f"[DEBUG] TIMEOUT - Barra no se cerró después de {attempts * 0.5}s")
                 raise Exception("Timeout en optimización (>3 minutos)")
             """
 
-            print("[DEBUG] Optimización finalizó correctamente")
-
-            emit_progress(19, "Optimización completada.")
-
+            check_dialog(title='tip', percent=19, message="Verificando mensaje de optimización", retries=3)
 
             while tab_control.get_selected_tab() == current_tab:
                 time.sleep(0.5)
 
-            emit_progress(21, "Cambiando a pestaña de resultados.")
+            emit_progress(20, "Optimización completada.")
 
             # VERIFICO SI HAY ERROR
             check_error(title='System hints', message="Un corte especial es incorrecto en alguna de las piezas.", timeout=1, retries=3)
