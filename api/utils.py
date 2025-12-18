@@ -215,11 +215,11 @@ def group_small_boards_data(
         points = board.get("points")
         holes = board.get("holes")
         slottings = board.get("slottings")
-        
+
         has_points = points and (not isinstance(points, list) or len(points) > 0)
         has_holes = holes and (not isinstance(holes, list) or len(holes) > 0)
         has_slottings = slottings and (not isinstance(slottings, list) or len(slottings) > 0)
-        
+
         if has_points or has_holes or has_slottings:
             grouped_boards.append(board)
             continue
@@ -233,7 +233,7 @@ def group_small_boards_data(
                 has_invalid_thickness = False
                 for key, edge_item in edge_data.items():
                     if isinstance(edge_item, dict):
-                        thickness = str(edge_item.get("thickness", "0"))
+                        thickness = str(edge_item.get("banding", "0"))
                         if thickness not in ("0", "4"):
                             has_invalid_thickness = True
                             break
