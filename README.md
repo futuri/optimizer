@@ -80,3 +80,12 @@ C:\core\.bin\git\bin\git.exe checkout 320cac242dcdbdc3adc0a0b94e52d9d4b3e99da7
 
 tasklist | findstr BarOpt
 taskkill /F /PID XXXX
+
+
+# eliminar proceso
+C:\core>tasklist /v | findstr /i "BarOpt.exe"
+BarOpt.exe                   41024 Console                    1   155,752 KB Unknown   DESKTOP-BJS8778\SAVEC                                   0:00:15 N/D
+BarOpt.exe                   42152 Console                    1   151,348 KB Unknown         DESKTOP-BJS8778\SAVEC                                   0:00:17 N/D
+
+
+C:\core>taskkill /PID 42152 /F
