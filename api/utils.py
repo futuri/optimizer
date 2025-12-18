@@ -224,6 +224,23 @@ def group_small_boards_data(
             grouped_boards.append(board)
             continue
 
+        # Validar special (edges/borders) - si tiene thickness diferente de "4" o "0" no agrupar
+        special = board.get("special")
+        if special:
+            # edges tiene prioridad sobre borders
+            edge_data = special.get("edges") if special.get("edges") else special.get("borders")
+            if edge_data and isinstance(edge_data, dict):
+                has_invalid_thickness = False
+                for key, edge_item in edge_data.items():
+                    if isinstance(edge_item, dict):
+                        thickness = str(edge_item.get("thickness", "0"))
+                        if thickness not in ("0", "4"):
+                            has_invalid_thickness = True
+                            break
+                if has_invalid_thickness:
+                    grouped_boards.append(board)
+                    continue
+
         # Obtener cantidad
         quantity = board.get("quantity", 1)
         

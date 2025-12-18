@@ -11,6 +11,7 @@ from .views.project import (
     #ZipView,
     ScreenshotView,
 )
+from .views.reboot import RebootView
 
 urlpatterns = [
     path('optimize/', OptimizeView.as_view(), name='optimize'),
@@ -24,7 +25,7 @@ urlpatterns = [
     #re_path(r'^project/(?P<id>\d+)\.zip$', ZipView, name='zip'),
     path('project/<str:id>', ProjectView.as_view(), name='project'),
     path('screenshot/', ScreenshotView, name='screenshot'),
-
+    path('reboot/', RebootView, name='reboot'),
     path('', include('baropt.urls')),
 
 ]

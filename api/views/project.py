@@ -3,7 +3,6 @@ from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 from django.http import JsonResponse
 from django.shortcuts import redirect
-from sale.models.bdferreteria import Pedido as PedidoModel
 from optimization.models.optimization import Optimization as OptimizationModel
 from django.conf import settings
 from django.http import Http404

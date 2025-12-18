@@ -807,6 +807,7 @@ class Producto(models.Model):
     rotacion = models.IntegerField(blank=True, null=True)
     cuarto = models.IntegerField(blank=True, null=True)
     medio = models.IntegerField(blank=True, null=True)
+    canto = models.CharField(max_length=1, blank=True, null=True)
     fregistro = models.DateTimeField()
 
     class Meta:
