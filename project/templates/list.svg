@@ -79,7 +79,11 @@
        fy="223.45817"
        r="52.111551"
        gradientTransform="matrix(0.22929945,0,0,0.22957452,-15.314811,-33.324354)"
-       gradientUnits="userSpaceOnUse" /></defs><g
+       gradientUnits="userSpaceOnUse" /></defs><defs>
+        <pattern id="diag-stripe" width="25" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="1" height="1"/>
+        </pattern>
+    </defs><g
      inkscape:label="Capa 1"
      inkscape:groupmode="layer"
      id="layer1">

@@ -1,12 +1,12 @@
 {% load utils %}
 <!-- Leyenda de Tableros -->
-<g id="legend-boards-{{ page_data.page_num }}" transform="translate(144, 260)">
+<g id="legend-boards-{{ page_data.page_num }}" transform="translate(124, 260)">
   <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Tableros usados:</text>
 
   {% for board in boards_legend %}
   <g transform="translate(0, {{ forloop.counter|multiply:4 }})">
     <text x="0" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">{{ board.id }}:</text>
-    <text x="6" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">{{ board.descripcion }}</text>
+    <text x="15" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">{{ board.descripcion|material }}</text>
   </g>
   {% endfor %}
 </g>

@@ -1,12 +1,12 @@
 {% load utils %}
 <!-- Leyenda de Bordes -->
-<g id="legend-board-edges-{{ page_data.page_num }}" transform="translate(72, 260)">
+<g id="legend-board-edges-{{ page_data.page_num }}" transform="translate(65, 260)">
   <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cantos usados de Tableros:</text>
 
   {% for edge in board_edges_legend %}
   <g transform="translate(0, {{ forloop.counter|multiply:4 }})">
     <text x="0" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">{{ edge.id }}:</text>
-    <text x="6" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">{{ edge.descripcion }}</text>
+    <text x="8" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">{{ edge.descripcion|material }}</text>
   </g>
   {% endfor %}
 </g>

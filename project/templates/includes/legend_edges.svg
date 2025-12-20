@@ -5,8 +5,8 @@
 
   {% for edge in edges_legend %}
     <g transform="translate(0, {{ forloop.counter|multiply:4 }})">
-      <text x="0" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">{{ edge.label }}:</text>
-      <text x="4" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">({{ edge.id }}) {{ edge.descripcion }}</text>
+      <text x="0" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:{{ edge.canto|color_canto }};font-weight:bold;">{{ edge.label }}:</text>
+      <text x="4" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:{{ edge.canto|color_canto }};">({{ edge.id }}) {{ edge.descripcion|material }}</text>
     </g>
   {% endfor %}
 </g>

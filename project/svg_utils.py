@@ -11,7 +11,7 @@ PANEL_SVG_HEIGHT = 80
 PANEL_OUTLINE_STROKE_WIDTH = 2
 PANEL_BORDER_STROKE_WIDTH = 2
 PANEL_EDGE_STROKE_WIDTH = 2
-PANEL_LABEL_FONT_SIZE = 75
+PANEL_LABEL_FONT_SIZE = 150
 
 
 def extract_panel_key_letter(name):
@@ -54,12 +54,13 @@ def extract_svg_fragment(payload):
     return None
 
 
-def build_label_element(x, y, text, anchor="middle", baseline="middle"):
-    """Crea un elemento de texto SVG"""
+def build_label_element(x, y, text, anchor="middle", baseline="middle", width=None, height=None):
+    """Crea un elemento de texto SVG con tamaño basado en dimensiones"""
+    font_size = min(height, width) * 0.20
     return (
         f"<text x=\"{float(x):g}\" y=\"{float(y):g}\" "
         f"text-anchor=\"{anchor}\" dominant-baseline=\"{baseline}\" "
-        f"font-size=\"{PANEL_LABEL_FONT_SIZE}\" "
+        f"font-size=\"{float(font_size):g}\" "
         f">{escape(text)}</text>"
     )
 
@@ -92,7 +93,7 @@ def parse_fragment_coords(fragment):
     return None
 
 
-def build_edge_label(fragment, label_text, fallback_center):
+def build_edge_label(fragment, label_text, fallback_center, width=None, height=None):
     """Construye etiqueta para un borde (edge)"""
     coords = parse_fragment_coords(fragment)
     if coords:
@@ -117,101 +118,110 @@ def build_edge_label(fragment, label_text, fallback_center):
         anchor = "middle"
         baseline = "middle"
 
-    return build_label_element(midpoint_x, midpoint_y, str(label_text), anchor, baseline)
+    return build_label_element(midpoint_x, midpoint_y, str(label_text), anchor, baseline, width, height)
 
 
-def build_border_elements(horizontal_span, vertical_span, borders, edges):
-    """Construye elementos SVG para bordes y cantos"""
+def get_color_for_banding(banding):
+    """Genera un color basado en el banding: 0=plomo, 1-3=rojo, 4=azul"""
+    try:
+        banding_val = int(banding) if banding else 0
+    except (ValueError, TypeError):
+        banding_val = 0
+    
+    if banding_val == 0:
+        return "#888888"
+    elif banding_val in (1, 2, 3):
+        return "#dc2626"
+    elif banding_val == 4:
+        return "#2563eb"
+    return "#888888"
+
+
+def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=None, width=None):
+    """Construye elementos SVG para bordes y cantos - cada línea con su propio color"""
     if edges:
-        fragments = []
+        elements = []
         labels = []
+        
+        edge_gap = PANEL_EDGE_GAP_RATIO
+        available_span = min(horizontal_span, vertical_span)
+        if edge_gap * 2 >= available_span:
+            edge_gap = max(0.0, available_span / 2 - 0.1)
+
+        scale_x = 1.0
+        scale_y = 1.0
+        translate_x = 0.0
+        translate_y = 0.0
+
+        if horizontal_span > 0 and edge_gap > 0 and horizontal_span > edge_gap * 2:
+            scale_x = (horizontal_span - 2 * edge_gap) / horizontal_span
+            translate_x = edge_gap
+
+        if vertical_span > 0 and edge_gap > 0 and vertical_span > edge_gap * 2:
+            scale_y = (vertical_span - 2 * edge_gap) / vertical_span
+            translate_y = edge_gap
+
+        transform_parts = []
+        if not (abs(scale_x - 1.0) < 1e-6 and abs(scale_y - 1.0) < 1e-6):
+            transform_parts.append(f"scale({float(scale_x):g},{float(scale_y):g})")
+        if not (abs(translate_x) < 1e-6 and abs(translate_y) < 1e-6):
+            transform_parts.append(f"translate({float(translate_x):g},{float(translate_y):g})")
+
+        transform_attr = f' transform="{" ".join(transform_parts)}"' if transform_parts else ""
+
         if isinstance(edges, dict):
             items = sorted(
                 edges.items(),
                 key=lambda item: int(item[0]) if str(item[0]).isdigit() else item[0],
             )
             for _, edge_payload in items:
-                fragment = extract_svg_fragment(edge_payload)
-                if fragment:
-                    fragments.append(fragment)
-                    label_value = None
-                    if isinstance(edge_payload, dict):
-                        label_value = edge_payload.get("value") or edge_payload.get("thickness")
-                    if label_value:
+                if isinstance(edge_payload, dict):
+                    figure = edge_payload.get("figure")
+                    banding = edge_payload.get("banding")
+                    color = get_color_for_banding(banding)
+                    
+                    if figure:
+                        element = f'<g fill="none" stroke="{color}" stroke-width="{float(PANEL_EDGE_STROKE_WIDTH):g}"{transform_attr}>{figure}</g>'
+                        elements.append(element)
+                    
+                    label_value = edge_payload.get("thickness")
+                    if label_value and figure:
                         labels.append(
                             build_edge_label(
-                                fragment,
+                                figure,
                                 label_value,
                                 (horizontal_span / 2, vertical_span / 2),
+                                depth,
+                                width,
                             )
                         )
         else:
             for edge_payload in edges:
-                fragment = extract_svg_fragment(edge_payload)
-                if fragment:
-                    fragments.append(fragment)
-                    label_value = None
-                    if isinstance(edge_payload, dict):
-                        label_value = edge_payload.get("value") or edge_payload.get("thickness")
-                    if label_value:
+                if isinstance(edge_payload, dict):
+                    figure = edge_payload.get("figure")
+                    banding = edge_payload.get("banding")
+                    color = get_color_for_banding(banding)
+                    
+                    if figure:
+                        element = f'<g fill="none" stroke="{color}" stroke-width="{float(PANEL_EDGE_STROKE_WIDTH):g}"{transform_attr}>{figure}</g>'
+                        elements.append(element)
+                    
+                    label_value = edge_payload.get("thickness")
+                    if label_value and figure:
                         labels.append(
                             build_edge_label(
-                                fragment,
+                                figure,
                                 label_value,
                                 (horizontal_span / 2, vertical_span / 2),
+                                depth,
+                                width,
                             )
                         )
-        if fragments:
-            edge_gap = PANEL_EDGE_GAP_RATIO
-            available_span = min(horizontal_span, vertical_span)
-            if edge_gap * 2 >= available_span:
-                edge_gap = max(0.0, available_span / 2 - 0.1)
 
-            scale_x = 1.0
-            scale_y = 1.0
-            translate_x = 0.0
-            translate_y = 0.0
-
-            if horizontal_span > 0 and edge_gap > 0 and horizontal_span > edge_gap * 2:
-                scale_x = (horizontal_span - 2 * edge_gap) / horizontal_span
-                translate_x = edge_gap
-
-            if vertical_span > 0 and edge_gap > 0 and vertical_span > edge_gap * 2:
-                scale_y = (vertical_span - 2 * edge_gap) / vertical_span
-                translate_y = edge_gap
-
-            transform_parts = []
-            if not (abs(scale_x - 1.0) < 1e-6 and abs(scale_y - 1.0) < 1e-6):
-                transform_parts.append(
-                    f"scale({float(scale_x):g},{float(scale_y):g})"
-                )
-            if not (abs(translate_x) < 1e-6 and abs(translate_y) < 1e-6):
-                transform_parts.append(
-                    f"translate({float(translate_x):g},{float(translate_y):g})"
-                )
-
-            transform_attr = (
-                f" {' '.join(transform_parts)}" if transform_parts else ""
-            )
-            transform_attr = f" transform=\"{transform_attr.strip()}\"" if transform_attr else ""
-
-            groups = [
-                '<g fill="none" stroke="#f97316" stroke-width="'
-                + f"{float(PANEL_EDGE_STROKE_WIDTH):g}"
-                + '"'
-                + transform_attr
-                + ">"
-                + "".join(fragments)
-                + "</g>"
-            ]
+        if elements:
+            groups = elements[:]
             if labels:
-                groups.append(
-                    '<g'
-                    + transform_attr
-                    + ">"
-                    + "".join(labels)
-                    + "</g>"
-                )
+                groups.append(f'<g{transform_attr}>{"".join(labels)}</g>')
             return groups
         return []
 
@@ -259,7 +269,7 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges):
         },
     }
 
-    lines = []
+    elements = []
     labels = []
     if isinstance(borders, dict):
         items = borders.items()
@@ -274,12 +284,19 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges):
         start, end = orientation_meta["line"]
         start_x, start_y = start
         end_x, end_y = end
-        lines.append(
-            (
-                f"<line x1=\"{float(start_x):g}\" y1=\"{float(start_y):g}\" "
-                f"x2=\"{float(end_x):g}\" y2=\"{float(end_y):g}\"></line>"
-            )
+        
+        banding = None
+        if isinstance(border, dict):
+            banding = border.get("banding")
+        
+        color = get_color_for_banding(banding)
+        
+        line_element = (
+            f'<line x1="{float(start_x):g}" y1="{float(start_y):g}" '
+            f'x2="{float(end_x):g}" y2="{float(end_y):g}" '
+            f'fill="none" stroke="{color}" stroke-width="{float(PANEL_BORDER_STROKE_WIDTH):g}"></line>'
         )
+        elements.append(line_element)
 
         label_text = None
         if isinstance(border, dict):
@@ -297,23 +314,17 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges):
                     str(label_text),
                     orientation_meta["anchor"],
                     orientation_meta["baseline"],
+                    depth,
+                    width,
                 )
             )
 
-    if not lines:
+    if not elements:
         return []
 
-    groups = [
-        '<g fill="none" stroke="#2563eb" stroke-width="'
-        + f"{float(PANEL_BORDER_STROKE_WIDTH):g}"
-        + '">'
-        + "".join(lines)
-        + "</g>"
-    ]
+    groups = elements[:]
     if labels:
-        groups.append(
-            '<g>' + "".join(labels) + "</g>"
-        )
+        groups.append('<g>' + "".join(labels) + "</g>")
 
     return groups
 
@@ -353,10 +364,12 @@ def build_panel_svg_group(group, x=0, y=0):
             vertical_span,
             group.get("borders"),
             group.get("edges"),
+            group.get("depth"),
+            group.get("width"),
         )
     )
 
-    return group_tag + "".join(elements) + "</g>"
+    return group_tag + "" .join(elements) + "</g>"
 
 
 def build_panel_svg(group):
@@ -391,6 +404,8 @@ def build_panel_svg(group):
             vertical_span,
             group.get("borders"),
             group.get("edges"),
+            group.get("depth"),
+            group.get("width"),
         )
     )
 
@@ -405,12 +420,12 @@ def build_panel_svg(group):
 
 def build_outrec_rect(outrec, board_width, board_height, project_id=None):
     """Construye rectángulo de pieza (outrec) con rotación según bitxuanzhuan"""
-    width = float(outrec.get("width", 0))
-    height = float(outrec.get("height", 0))
-    x = float(outrec.get("x", 0))
-    y = float(outrec.get("y", 0))
-    bitxuanzhuan = int(outrec.get("bitxuanzhuan", 1))
-    name = outrec.get("name", "")
+    width = float(outrec.width)
+    height = float(outrec.height)
+    x = float(outrec.x)
+    y = float(outrec.y)
+    bitxuanzhuan = int(outrec.bitxuanzhuan)
+    name = outrec.name
 
     center_x = x + width / 2
     center_y = y + height / 2
@@ -454,16 +469,9 @@ def build_board_svg_group(board_data, board_index, project_id=None):
     board_height = float(board_data.get("board_height", 2150))
     outrecs = board_data.get("outrecs", [])
 
-    # Patrón de rayado diagonal
-    pattern = f'''<defs>
-        <pattern id="diag-stripe-{board_index}" width="25" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="1" height="1"/>
-        </pattern>
-    </defs>'''
-
-    elements = [pattern]
+    elements = []
     elements.append(
-        f'<rect x="0" y="0" width="{board_width:g}" height="{board_height:g}" fill="url(#diag-stripe-{board_index})" stroke="#6c6a66" stroke-width="2"></rect>'
+        f'<rect x="0" y="0" width="{board_width:g}" height="{board_height:g}" fill="url(#diag-stripe)" stroke="#6c6a66" stroke-width="2"></rect>'
     )
 
     for outrec in outrecs:

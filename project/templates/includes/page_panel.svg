@@ -1,43 +1,56 @@
 {% load utils %}
 <!-- Página de Paneles -->
-<g id="panel-pagina-{{ page_data.page_num }}" transform="translate(10, 40)">
+<g id="panel-pagina-{{ page_data.page_num }}" transform="translate(7, 40)">
   <g id="panel-table-{{ page_data.page_num }}">
     <!-- Encabezados de columna -->
     <text x="2" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
-    <text x="8" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;"></text>
     <text x="35" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Material</text>
-    <text x="98" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Largo</text>
-    <text x="111" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
-    <text x="124" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Descripción</text>
 
     <!-- Línea separadora -->
     <line x1="0" y1="2" x2="198" y2="2" style="stroke:#6c6a66;stroke-width:0.2"/>
 
     <!-- Filas de paneles -->
     {% for panel in page_data.data.panels %}
-      <g transform="translate(0, {{ forloop.counter0|multiply:22|add:8 }})">
+      <g transform="translate(0, {{ forloop.counter0|multiply:30|add:10 }})">
         <!-- Cantidad -->
-        <text x="2" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#000000;">{{ panel.quantity }}</text>
+        <text x="2" y="0" style="font-size:3.5px;font-family:'Google Sans Code';fill:#000000;">{{ panel.quantity }}</text>
         <!-- Dibujo (SVG group del panel) -->
-        <g transform="translate(8, -6)">
-          <svg x="0" y="0" width="20" height="15" viewBox="0 0 {{ panel.depth|default:100 }} {{ panel.width|default:100 }}" preserveAspectRatio="xMidYMid meet">
+        <g transform="translate(8, -7)">
+          <svg x="0" y="0" width="45" height="25" viewBox="0 0 {{ panel.depth|default:100 }} {{ panel.width|default:100 }}" preserveAspectRatio="xMidYMid meet">
             {{ panel.drawing_group|safe }}
           </svg>
         </g>
         <!-- Material -->
-        <text x="16" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
+        <text x="37" y="-3" style="font-size:3.1px;font-weight:600;font-family:'Google Sans Code';fill:#000000;">
           {% if panel.material %}{{ panel.material.descripcion }}{% else %}-{% endif %}
         </text>
-        <!-- Largo -->
-        <text x="98" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">{{ panel.depth|default:"-" }}</text>
-        <!-- Ancho -->
-        <text x="111" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">{{ panel.width|default:"-" }}</text>
+
         <!-- Descripción -->
-        <text x="111" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
-          {{ panel.description|default:""|truncatechars:30 }}
+        <text x="38" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">
+          Descripción:
         </text>
+        <text x="61" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#000000;">
+          {{ panel.description|default:"" }}
+        </text>
+
+        <!-- Largo -->
+        <text x="58" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Largo:</text>
+        <text x="69" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">{{ panel.depth|default:"-" }}</text>
+        <!-- Ancho -->
+        <text x="80" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Ancho:</text>
+        <text x="91" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">{{ panel.width|default:"-" }}</text>
+        <!-- ID -->
+        <text x="58" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Id:</text>
+        <text x="64" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">{{ panel.material.id }}</text>
+        <!-- Clave -->
+        <text x="73" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Clave:</text>
+        <text x="84" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">{{ panel.material.clave }}</text>
+        <!-- Etiqueta -->
+        <text x="58" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Etiqueta:</text>
+        <text x="74" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">#{{ panel.key }}</text>
+
         <!-- Línea separadora -->
-        <line x1="0" y1="10" x2="198" y2="10" style="stroke:#e0e0e0;stroke-width:0.1"/>
+        <line x1="0" y1="20" x2="198" y2="20" style="stroke:#e0e0e0;stroke-width:0.1"/>
       </g>
     {% endfor %}
   </g>

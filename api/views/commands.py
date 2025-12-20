@@ -1,9 +1,10 @@
 import subprocess
 import base64
 from django.http import JsonResponse, HttpResponse
-from rest_framework.decorators import api_view
+from django.http import FileResponse
+from PIL import ImageGrab
+import io
 
-@api_view(['POST', 'GET'])
 def RebootView(request):
     auth_header = request.META.get('HTTP_AUTHORIZATION', '')
     
@@ -30,3 +31,15 @@ def RebootView(request):
         return JsonResponse({'status': 'success', 'message': 'Sistema reiniciando'})
     except Exception as e:
         return JsonResponse({'status': 'error', 'message': str(e)}, status=500)
+
+def ScreenshotView(request):
+    # pip install pillow
+    img = ImageGrab.grab()
+
+    # Convierte a bytes en memoria
+    buffer = io.BytesIO()
+    img.save(buffer, format="PNG")
+    buffer.seek(0)
+
+    # Devuelve imagen directa
+    return FileResponse(buffer, content_type="image/png")
