@@ -417,11 +417,10 @@ class ConformityPDFView(View):
                 f.write(rendered_svg)
             
             # Guardar en static para debug
-            debug_svg_path = os.path.join("static", f"debug_conformidad_{project.id}.svg")
-            with open(debug_svg_path, "w", encoding="utf-8") as f:
-                f.write(rendered_svg)
+            #debug_svg_path = os.path.join("static", f"debug_conformidad_{project.id}.svg")
+            #with open(debug_svg_path, "w", encoding="utf-8") as f:
+            #    f.write(rendered_svg)
             
-
             inkscape = os.environ.get('INKSCAPE', r"C:\\core\\.bin\\inkscape\\bin\\inkscape.exe")
             
             import time
