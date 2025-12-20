@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="list.svg"
+   xml:space="preserve"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1"
+     inkscape:cx="485"
+     inkscape:cy="180.5"
+     inkscape:window-width="1920"
+     inkscape:window-height="1014"
+     inkscape:window-x="0"
+     inkscape:window-y="29"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1"
+     showguides="true">
+     
+     <inkscape:page
+       x="0"
+       y="0"
+       width="210"
+       height="297"
+       id="page1"
+       margin="0"
+       bleed="0" />
+     
+     <inkscape:page
+       x="220"
+       y="0"
+       width="210"
+       height="297"
+       id="page2"
+       margin="0"
+       bleed="0" />
+     
+     <sodipodi:guide
+       position="0,297"
+       orientation="0,793.70079"
+       id="guide39"
+       inkscape:locked="false" /><sodipodi:guide
+       position="210,297"
+       orientation="1122.5197,0"
+       id="guide40"
+       inkscape:locked="false" /><sodipodi:guide
+       position="210,0"
+       orientation="0,-793.70079"
+       id="guide41"
+       inkscape:locked="false" /><sodipodi:guide
+       position="0,0"
+       orientation="-1122.5197,0"
+       id="guide42"
+       inkscape:locked="false" /></sodipodi:namedview><defs
+     id="defs1"><linearGradient
+       id="linearGradient38"
+       inkscape:collect="always"><stop
+         style="stop-color:#cccccc;stop-opacity:1;"
+         offset="0"
+         id="stop38" /><stop
+         style="stop-color:#cccccc;stop-opacity:0;"
+         offset="1"
+         id="stop39" /></linearGradient><radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient38"
+       id="radialGradient39"
+       cx="144.57351"
+       cy="223.45817"
+       fx="144.57351"
+       fy="223.45817"
+       r="52.111551"
+       gradientTransform="matrix(0.22929945,0,0,0.22957452,-15.314811,-33.324354)"
+       gradientUnits="userSpaceOnUse" /></defs><defs>
+        <pattern id="diag-stripe" width="25" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="1" height="1"/>
+        </pattern>
+    </defs><g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+  <!-- Contenido dinámico por página -->
+
+<g id="page-1" transform="translate(0, 0)">
+
+
+<!-- Encabezado de página (repetido en cada página) -->
+<g id="header-page-0">
+<rect
+     style="fill:#ffffff;stroke:#6c6a66;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+     id="rect1"
+     width="198.22668"
+     height="23.938433"
+     x="5.8866653"
+     y="6.0865464" /><path
+     id="lineas"
+     style="fill:url(#radialGradient39);stroke-width:1"
+     d="M 32.705963,7.7928822e-7 V 0.04444376 4.2697693 H 28.712421 V 0.13333874 0.08889209 h -0.0889 V 0.13333904 4.2697699 H 24.630716 V 0.13333874 0.08889209 h -0.0887 V 0.13333874 4.2697696 H 20.549204 V 0.13333874 0.08889209 h -0.0889 V 0.13333874 4.2697696 H 16.467505 V 0.13333874 0.08889209 h -0.0889 V 0.13333874 4.2697696 h -3.99264 V 0.13333874 0.08889209 h -0.0889 V 0.13333874 4.2697696 H 8.3035411 V 0.13333874 0.08889209 H 8.2146532 V 0.13333874 4.2697696 H 4.222021 V 0.13333874 0.08889209 H 4.1331301 V 0.13333904 4.2697699 H 0 v 0.088895 H 4.1331301 V 8.3514735 H 0 v 0.088888 H 4.1331301 V 12.433721 H 0 v 0.0889 h 4.1331301 v 3.992817 H 0 v 0.0889 H 4.1331301 V 20.59715 H 0 v 0.0887 h 4.1331301 v 3.992801 H 0 v 0.0889 h 4.1331301 v 3.992806 H 0.08889429 a 0.04442595,0.04442595 0 0 0 -0.04444695,0.04446 0.04442595,0.04442595 0 0 0 0.04444695,0.04444 H 4.1331301 v 3.993356 H 0 v 0.0889 h 4.1331301 v 4.110159 0.04444 h 0.08889 v -0.04444 -4.110179 h 3.9926282 v 4.110183 0.04444 h 0.088888 v -0.04444 -4.110179 H 12.29708 v 4.110183 0.04444 h 0.08889 v -0.04444 -4.110179 h 3.992628 v 4.110183 0.04444 h 0.0889 v -0.04444 -4.110179 H 20.4603 v 4.110183 0.04444 h 0.0889 v -0.04444 -4.110179 h 3.992809 v 4.110183 0.04444 h 0.0887 v -0.04444 -4.110179 h 3.992809 v 4.110182 0.04444 h 0.0889 v -0.04444 -4.110178 h 3.993541 v 4.021282 0.04446 h 0.0887 v -0.04446 -4.021282 h 4.113661 v -0.0889 h -4.113658 v -3.993358 h 4.202551 a 0.04442595,0.04442595 0 0 0 0.04446,-0.04444 0.04442595,0.04442595 0 0 0 -0.04446,-0.04446 h -4.202551 v -3.992807 h 4.113661 v -0.0889 h -4.113661 v -3.992807 h 4.113661 v -0.08868 h -4.113645 v -3.992814 h 4.113661 v -0.0889 h -4.113663 v -3.99281 h 4.113661 v -0.0889 h -4.11368 V 8.4403585 h 4.113662 V 8.3514705 H 32.794674 V 4.3586644 h 4.113661 V 4.26977 H 32.794674 V 0.04444446 7.7928822e-7 Z M 4.222021,4.3586644 H 8.2146482 V 8.3514725 H 4.222021 Z m 4.0815201,0 H 12.297087 V 8.3514725 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.9928081 h -3.992629 z m 4.081523,0 h 3.992808 v 3.9928081 h -3.992808 z m 4.081705,0 h 3.992807 v 3.9928081 h -3.992807 z m 4.081516,0 h 3.992807 v 3.9928081 h -3.992807 z m 4.081702,0 h 3.993543 V 8.3514725 H 28.712421 Z M 4.222021,8.4403664 H 8.2146482 V 12.433727 H 4.222021 Z m 4.0815201,0 H 12.297087 V 12.433727 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.9933606 h -3.992629 z m 4.081523,0 h 3.992808 v 3.9933606 h -3.992808 z m 4.081705,0 h 3.992807 v 3.9933606 h -3.992807 z m 4.081516,0 h 3.992807 v 3.9933606 h -3.992807 z m 4.081702,0 h 3.993543 V 12.433727 H 28.712421 Z M 4.222021,12.522615 h 3.9926272 v 3.992817 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.992817 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992817 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992817 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992817 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992817 h -3.992807 z m 4.081702,0 h 3.993543 v 3.992817 H 28.712421 Z M 4.222021,16.604322 h 3.9926272 v 3.992812 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.992812 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992812 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992812 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992812 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992812 h -3.992807 z m 4.081702,0 h 3.993543 v 3.992812 H 28.712421 Z M 4.222021,20.685845 H 8.2146482 V 24.67865 H 4.222021 Z m 4.0815201,0 H 12.297087 V 24.67865 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992805 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992805 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992805 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992805 h -3.992807 z m 4.081702,0 h 3.993543 V 24.67865 H 28.712421 Z M 4.222021,24.767546 h 3.9926272 v 3.992807 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.992807 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992807 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992807 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992807 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992807 h -3.992807 z m 4.081702,0 h 3.993543 v 3.992807 H 28.71242 Z M 4.222021,28.849241 h 3.9926272 v 3.993361 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.993361 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.993361 h -3.992629 z m 4.081523,0 h 3.992808 v 3.993361 h -3.992808 z m 4.081705,0 h 3.992807 v 3.993361 h -3.992807 z m 4.081516,0 h 3.992807 v 3.993361 h -3.992807 z m 4.081702,0 h 3.993543 v 3.993361 H 28.71242 Z" /><path
+     id="logo"
+     style="fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:1.5875;stroke-linecap:round;stroke-linejoin:round"
+     d="m 18.081508,10.12871 -6.790459,3.609904 2.963298,1.571065 3.967568,-2.10978 6.298301,3.368997 v -3.016505 z m 0.161837,4.778965 -2.372117,1.261434 8.648988,4.598654 v -2.522868 z m -6.952296,0.515068 v 2.522867 l 6.27687,3.33722 2.372118,-1.261433 z m 0,4.198867 v 3.017243 l 6.438708,3.423681 6.790459,-3.610642 -2.962559,-1.570327 -3.968307,2.109779 z" /><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.393955"
+     y="17.577354"
+     id="fecha"><tspan
+       sodipodi:role="line"
+       id="tspan43"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.393955"
+       y="17.577354">20/12/2025 17:29</tspan></text><text
+     xml:space="preserve"
+     style="font-size:4.7625px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#6c6a66;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.376492"
+     y="12.142455"
+     id="titulo"><tspan
+       sodipodi:role="line"
+       id="tspan44"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.7625px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code Bold';fill:#6c6a66;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.376492"
+       y="12.142455">Proyecto prueba de Heber</tspan></text><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.592129"
+     y="23.184662"
+     id="numero"><tspan
+       sodipodi:role="line"
+       id="tspan72"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.592129"
+       y="23.184662">Proyecto: 30</tspan></text><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.592129"
+     y="28.184662"
+     id="cotizacion"><tspan
+       sodipodi:role="line"
+       id="tspan-cotizacion"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.592129"
+       y="28.184662">                    </tspan></text><path
+     style="fill:#ffffff;stroke:#807e7a;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+     d="M 30.121275,6.0865464 V 30.02498"
+     id="path1" /><text
+     xml:space="preserve"
+     style="font-size:2.85179px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.66354;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:9.98127, 9.98127"
+     x="181.23309"
+     y="27.681902"
+     id="text1"><tspan
+       sodipodi:role="line"
+       id="tspan1"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.85179px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.66354"
+       x="181.23309"
+       y="27.681902">www.savec.pe</tspan></text><path
+     d="m 178.7937,28.136919 c -0.68635,0 -1.24275,-0.556397 -1.24275,-1.242754 0,-0.686357 0.5564,-1.242754 1.24275,-1.242754 v 0 c 0.68636,0 1.24276,0.556397 1.24276,1.242754 0,0.686357 -0.5564,1.242754 -1.24276,1.242754 z m 0.96314,-0.994203 c 0.02,-0.07459 0.0315,-0.160219 0.0315,-0.248551 0,-0.08833 -0.0115,-0.173958 -0.0331,-0.255496 l 0.002,0.0069 h -0.47473 c 0.006,0.07436 0.009,0.161097 0.009,0.248551 0,0.08745 -0.003,0.174187 -0.009,0.260078 l 6.6e-4,-0.01153 h 0.47473 z m -0.10191,0.248551 h -0.40016 c -0.0231,0.162837 -0.0644,0.309834 -0.12247,0.448017 l 0.004,-0.01181 c 0.22152,-0.08327 0.40091,-0.236132 0.51568,-0.431519 z m -1.09983,-0.248551 h 0.47722 c 0.006,-0.07444 0.0101,-0.161065 0.0101,-0.248551 0,-0.08749 -0.004,-0.174114 -0.0109,-0.25974 l 7.5e-4,0.01119 h -0.47722 c -0.006,0.07444 -0.0101,0.161065 -0.0101,0.248551 0,0.08749 0.004,0.174114 0.0109,0.25974 z m 0.0311,0.248551 c 0.051,0.298261 0.14044,0.497102 0.20754,0.497102 0.0671,0 0.15659,-0.198841 0.20754,-0.497102 z m -0.75559,-0.248551 h 0.47473 c -0.005,-0.07436 -0.009,-0.161097 -0.009,-0.248551 0,-0.08745 0.003,-0.174187 0.009,-0.260078 l -6.5e-4,0.01153 h -0.47474 c -0.02,0.07459 -0.0315,0.160219 -0.0315,0.248551 0,0.08833 0.0115,0.173958 0.0331,0.255496 l -0.002,-0.0069 z m 0.10191,0.248551 c 0.11732,0.200079 0.29671,0.352942 0.51135,0.433931 l 0.007,0.0023 c -0.0522,-0.1193 -0.092,-0.26843 -0.11806,-0.436202 h -0.40016 z m 1.72245,-0.994204 c -0.11732,-0.200079 -0.29671,-0.352942 -0.51135,-0.433931 l -0.007,-0.0023 c 0.0522,0.1193 0.092,0.26843 0.11807,0.436202 h 0.40016 z m -1.06877,0 h 0.41509 c -0.051,-0.298261 -0.14043,-0.497102 -0.20754,-0.497102 -0.0671,0 -0.15658,0.198841 -0.20754,0.497102 z m -0.65368,0 h 0.40016 c 0.0249,-0.167772 0.0659,-0.316902 0.11806,-0.436202 -0.22151,0.08327 -0.4009,0.236132 -0.51568,0.431519 z"
+     id="path1-6"
+     style="stroke-width:0.00456895" /><text
+     xml:space="preserve"
+     style="font-size:2.85179px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.66354;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:9.98127, 9.98127"
+     x="183.12054"
+     y="23.06081"
+     id="text2"><tspan
+       sodipodi:role="line"
+       id="tspan2"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.85179px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.66354"
+       x="183.12054"
+       y="23.06081">991 444 120</tspan></text><path
+     d="m 181.64824,21.055784 c -0.26446,-0.265004 -0.61614,-0.410757 -0.99101,-0.410757 -0.77183,0 -1.40011,0.628282 -1.40011,1.40066 0,0.246786 0.0646,0.48805 0.18716,0.700054 l -0.19875,0.726002 0.74256,-0.194889 c 0.20483,0.111523 0.43505,0.170597 0.66914,0.170597 h 5.5e-4 c 0,0 0,0 0,0 0.77183,0 1.40066,-0.628282 1.40066,-1.40066 0,-0.374319 -0.14575,-0.726002 -0.4102,-0.991007 z m -0.99046,2.155371 v 0 c -0.20924,0 -0.41407,-0.05631 -0.59295,-0.162315 l -0.0425,-0.0254 -0.44057,0.115387 0.1176,-0.429528 -0.0276,-0.04417 c -0.11704,-0.184951 -0.17832,-0.399163 -0.17832,-0.619448 0,-0.642084 0.52228,-1.164364 1.16491,-1.164364 0.31083,0 0.60344,0.12146 0.82317,0.341193 0.21974,0.220285 0.34065,0.512343 0.34065,0.823723 -5.6e-4,0.642636 -0.52284,1.164916 -1.16437,1.164916 z m 0.63822,-0.872307 c -0.0348,-0.01767 -0.20703,-0.102137 -0.23906,-0.113731 -0.032,-0.01159 -0.0552,-0.01767 -0.0789,0.01767 -0.0232,0.03478 -0.0906,0.113731 -0.11098,0.137471 -0.0204,0.02319 -0.0409,0.0265 -0.0756,0.0088 -0.0348,-0.01767 -0.14796,-0.05466 -0.28157,-0.17391 -0.10379,-0.09275 -0.17446,-0.207586 -0.19489,-0.242368 -0.0204,-0.03478 -0.002,-0.0541 0.0155,-0.07122 0.016,-0.01546 0.0348,-0.04086 0.0524,-0.06128 0.0177,-0.02043 0.0232,-0.03478 0.0348,-0.05852 0.0116,-0.02319 0.006,-0.04361 -0.003,-0.06128 -0.009,-0.01767 -0.0789,-0.18992 -0.10766,-0.260036 -0.0281,-0.06846 -0.0574,-0.05907 -0.0789,-0.06018 -0.0204,-0.0011 -0.0436,-0.0011 -0.0668,-0.0011 -0.0232,0 -0.0613,0.0088 -0.0933,0.04361 -0.032,0.03478 -0.12257,0.119805 -0.12257,0.292058 0,0.172253 0.12533,0.338433 0.14299,0.362173 0.0177,0.02319 0.24679,0.377079 0.59792,0.528353 0.0834,0.03589 0.14851,0.05742 0.19931,0.07398 0.0839,0.0265 0.1601,0.02264 0.22028,0.0138 0.0674,-0.0099 0.20704,-0.08447 0.2363,-0.16618 0.0293,-0.08171 0.0293,-0.151825 0.0204,-0.16618 -0.008,-0.01546 -0.0315,-0.02429 -0.0668,-0.04196 z"
+     id="path1-7"
+     style="stroke-width:0.00552093" /><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.592129"
+     y="27.814871"
+     id="text5"><tspan
+       sodipodi:role="line"
+       id="tspan5"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.592129"
+       y="27.814871"></tspan></text>
+</g>
+
+
+<!-- Contenido de la página (tableros o paneles) -->
+
+  
+<!-- Página de Tablero Completo -->
+<g id="tablero-pagina-0" transform="translate(8, 40)">
+  
+  <g id="board-container">
+    <!-- Título del Tablero -->
+    <text x="0" y="0" style="font-size:3.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Tablero #1 - T. MELAMINA BLANCO 2.44X2.15 18MM</text>
+
+    <!-- Dibujo tablero escalado para caber en la página -->
+    <g transform="translate(0, 5) scale(0.079)">
+      <g id="board-0"><rect x="0" y="0" width="2440" height="2150" fill="url(#diag-stripe)" stroke="#6c6a66" stroke-width="2"></rect><rect x="3" y="3" width="500" height="500" fill="white" stroke="#1f2937" stroke-width="1.5"></rect><text x="253" y="247" text-anchor="middle" dominant-baseline="middle" font-size="40" fill="#1f2937">#B</text><text x="253" y="8" text-anchor="middle" dominant-baseline="hanging" font-size="40" fill="#999">500</text><text x="8" y="253" text-anchor="start" dominant-baseline="middle" font-size="40" fill="#999">500</text><rect x="3" y="511" width="1800" height="20" fill="white" stroke="#1f2937" stroke-width="1.5"></rect><text x="903" y="515" text-anchor="middle" dominant-baseline="middle" font-size="40" fill="#1f2937">#A</text><text x="903" y="516" text-anchor="middle" dominant-baseline="hanging" font-size="40" fill="#999">1800</text><text x="8" y="521" text-anchor="start" dominant-baseline="middle" font-size="40" fill="#999">20</text><rect x="3" y="539" width="1800" height="50" fill="white" stroke="#1f2937" stroke-width="1.5"></rect><text x="903" y="558" text-anchor="middle" dominant-baseline="middle" font-size="40" fill="#1f2937">#C</text><text x="903" y="544" text-anchor="middle" dominant-baseline="hanging" font-size="40" fill="#999">1800</text><text x="8" y="564" text-anchor="start" dominant-baseline="middle" font-size="40" fill="#999">50</text></g>
+    </g>
+
+    <!--Aclaracion de plano-->
+    <g transform="translate(0, 180)">
+      <text x="0" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#808080;">*Plano no muestra lineas de cortes, solo muestra información de las piezas</text>
+    </g>
+
+    <!-- Lista de piezas de tablero -->
+    <g transform="translate(0, 186)">
+      <!-- Encabezados -->
+      <g transform="translate(0, 0)">
+        <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
+        <text x="15" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;"></text>
+        <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
+        <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
+        <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
+        <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Descripción</text>
+      </g>
+
+      <!-- Filas de piezas -->
+      
+        <g transform="translate(0, 5)">
+          <!-- Código -->
+          <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">#B</text>
+
+          <!-- Dibujo SVG pequeño -->
+          
+            <g transform="translate(15, -3) scale(0.009)">
+              
+                <rect x="0" y="0" width="500.0" height="500.0" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              
+            </g>
+                  <!-- Cantidad -->
+          <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">1</text>
+
+          <!-- Ancho -->
+          <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">500</text>
+
+          <!-- Alto -->
+          <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">500</text>
+
+          <!-- Descripción (truncada) -->
+          <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;"></text>
+        </g>
+      
+        <g transform="translate(0, 10)">
+          <!-- Código -->
+          <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">#A</text>
+
+          <!-- Dibujo SVG pequeño -->
+          
+            <g transform="translate(15, -3) scale(0.009)">
+              
+                <rect x="0" y="0" width="1800.0" height="20.0" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              
+            </g>
+                  <!-- Cantidad -->
+          <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">1</text>
+
+          <!-- Ancho -->
+          <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">1800</text>
+
+          <!-- Alto -->
+          <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">20</text>
+
+          <!-- Descripción (truncada) -->
+          <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;"></text>
+        </g>
+      
+        <g transform="translate(0, 15)">
+          <!-- Código -->
+          <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">#C</text>
+
+          <!-- Dibujo SVG pequeño -->
+          
+            <g transform="translate(15, -3) scale(0.009)">
+              
+                <rect x="0" y="0" width="1800.0" height="50.0" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              
+            </g>
+                  <!-- Cantidad -->
+          <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">1</text>
+
+          <!-- Ancho -->
+          <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">1800</text>
+
+          <!-- Alto -->
+          <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">50</text>
+
+          <!-- Descripción (truncada) -->
+          <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;"></text>
+        </g>
+      
+    </g>
+    <!--
+    <g transform="translate(5, 185)">
+      <text x="0" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
+        Medidas: 2440mm x 2150mm x 18mm
+      </text>
+      <text x="0" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
+        Material ID: blanco18
+      </text>
+      <text x="0" y="10" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">
+        Piezas: 
+      </text>
+    </g>
+    -->
+  </g>
+  
+</g>
+
+
+
+
+<!-- Número de página -->
+<text x="201" y="289" style="font-size:3.175px;font-family:'Google Sans Code';fill:#010101;text-anchor:end;">1/2</text>
+
+
+</g>
+
+<g id="page-2" transform="translate(220, 0)">
+
+
+<!-- Encabezado de página (repetido en cada página) -->
+<g id="header-page-1">
+<rect
+     style="fill:#ffffff;stroke:#6c6a66;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+     id="rect1"
+     width="198.22668"
+     height="23.938433"
+     x="5.8866653"
+     y="6.0865464" /><path
+     id="lineas"
+     style="fill:url(#radialGradient39);stroke-width:1"
+     d="M 32.705963,7.7928822e-7 V 0.04444376 4.2697693 H 28.712421 V 0.13333874 0.08889209 h -0.0889 V 0.13333904 4.2697699 H 24.630716 V 0.13333874 0.08889209 h -0.0887 V 0.13333874 4.2697696 H 20.549204 V 0.13333874 0.08889209 h -0.0889 V 0.13333874 4.2697696 H 16.467505 V 0.13333874 0.08889209 h -0.0889 V 0.13333874 4.2697696 h -3.99264 V 0.13333874 0.08889209 h -0.0889 V 0.13333874 4.2697696 H 8.3035411 V 0.13333874 0.08889209 H 8.2146532 V 0.13333874 4.2697696 H 4.222021 V 0.13333874 0.08889209 H 4.1331301 V 0.13333904 4.2697699 H 0 v 0.088895 H 4.1331301 V 8.3514735 H 0 v 0.088888 H 4.1331301 V 12.433721 H 0 v 0.0889 h 4.1331301 v 3.992817 H 0 v 0.0889 H 4.1331301 V 20.59715 H 0 v 0.0887 h 4.1331301 v 3.992801 H 0 v 0.0889 h 4.1331301 v 3.992806 H 0.08889429 a 0.04442595,0.04442595 0 0 0 -0.04444695,0.04446 0.04442595,0.04442595 0 0 0 0.04444695,0.04444 H 4.1331301 v 3.993356 H 0 v 0.0889 h 4.1331301 v 4.110159 0.04444 h 0.08889 v -0.04444 -4.110179 h 3.9926282 v 4.110183 0.04444 h 0.088888 v -0.04444 -4.110179 H 12.29708 v 4.110183 0.04444 h 0.08889 v -0.04444 -4.110179 h 3.992628 v 4.110183 0.04444 h 0.0889 v -0.04444 -4.110179 H 20.4603 v 4.110183 0.04444 h 0.0889 v -0.04444 -4.110179 h 3.992809 v 4.110183 0.04444 h 0.0887 v -0.04444 -4.110179 h 3.992809 v 4.110182 0.04444 h 0.0889 v -0.04444 -4.110178 h 3.993541 v 4.021282 0.04446 h 0.0887 v -0.04446 -4.021282 h 4.113661 v -0.0889 h -4.113658 v -3.993358 h 4.202551 a 0.04442595,0.04442595 0 0 0 0.04446,-0.04444 0.04442595,0.04442595 0 0 0 -0.04446,-0.04446 h -4.202551 v -3.992807 h 4.113661 v -0.0889 h -4.113661 v -3.992807 h 4.113661 v -0.08868 h -4.113645 v -3.992814 h 4.113661 v -0.0889 h -4.113663 v -3.99281 h 4.113661 v -0.0889 h -4.11368 V 8.4403585 h 4.113662 V 8.3514705 H 32.794674 V 4.3586644 h 4.113661 V 4.26977 H 32.794674 V 0.04444446 7.7928822e-7 Z M 4.222021,4.3586644 H 8.2146482 V 8.3514725 H 4.222021 Z m 4.0815201,0 H 12.297087 V 8.3514725 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.9928081 h -3.992629 z m 4.081523,0 h 3.992808 v 3.9928081 h -3.992808 z m 4.081705,0 h 3.992807 v 3.9928081 h -3.992807 z m 4.081516,0 h 3.992807 v 3.9928081 h -3.992807 z m 4.081702,0 h 3.993543 V 8.3514725 H 28.712421 Z M 4.222021,8.4403664 H 8.2146482 V 12.433727 H 4.222021 Z m 4.0815201,0 H 12.297087 V 12.433727 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.9933606 h -3.992629 z m 4.081523,0 h 3.992808 v 3.9933606 h -3.992808 z m 4.081705,0 h 3.992807 v 3.9933606 h -3.992807 z m 4.081516,0 h 3.992807 v 3.9933606 h -3.992807 z m 4.081702,0 h 3.993543 V 12.433727 H 28.712421 Z M 4.222021,12.522615 h 3.9926272 v 3.992817 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.992817 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992817 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992817 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992817 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992817 h -3.992807 z m 4.081702,0 h 3.993543 v 3.992817 H 28.712421 Z M 4.222021,16.604322 h 3.9926272 v 3.992812 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.992812 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992812 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992812 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992812 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992812 h -3.992807 z m 4.081702,0 h 3.993543 v 3.992812 H 28.712421 Z M 4.222021,20.685845 H 8.2146482 V 24.67865 H 4.222021 Z m 4.0815201,0 H 12.297087 V 24.67865 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992805 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992805 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992805 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992805 h -3.992807 z m 4.081702,0 h 3.993543 V 24.67865 H 28.712421 Z M 4.222021,24.767546 h 3.9926272 v 3.992807 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.992807 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.992807 h -3.992629 z m 4.081523,0 h 3.992808 v 3.992807 h -3.992808 z m 4.081705,0 h 3.992807 v 3.992807 h -3.992807 z m 4.081516,0 h 3.992807 v 3.992807 h -3.992807 z m 4.081702,0 h 3.993543 v 3.992807 H 28.71242 Z M 4.222021,28.849241 h 3.9926272 v 3.993361 H 4.222021 Z m 4.0815201,0 h 3.9935459 v 3.993361 H 8.3035411 Z m 4.0824329,0 h 3.992629 v 3.993361 h -3.992629 z m 4.081523,0 h 3.992808 v 3.993361 h -3.992808 z m 4.081705,0 h 3.992807 v 3.993361 h -3.992807 z m 4.081516,0 h 3.992807 v 3.993361 h -3.992807 z m 4.081702,0 h 3.993543 v 3.993361 H 28.71242 Z" /><path
+     id="logo"
+     style="fill:#b3b3b3;fill-opacity:1;stroke:none;stroke-width:1.5875;stroke-linecap:round;stroke-linejoin:round"
+     d="m 18.081508,10.12871 -6.790459,3.609904 2.963298,1.571065 3.967568,-2.10978 6.298301,3.368997 v -3.016505 z m 0.161837,4.778965 -2.372117,1.261434 8.648988,4.598654 v -2.522868 z m -6.952296,0.515068 v 2.522867 l 6.27687,3.33722 2.372118,-1.261433 z m 0,4.198867 v 3.017243 l 6.438708,3.423681 6.790459,-3.610642 -2.962559,-1.570327 -3.968307,2.109779 z" /><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.393955"
+     y="17.577354"
+     id="fecha"><tspan
+       sodipodi:role="line"
+       id="tspan43"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.393955"
+       y="17.577354">20/12/2025 17:29</tspan></text><text
+     xml:space="preserve"
+     style="font-size:4.7625px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#6c6a66;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.376492"
+     y="12.142455"
+     id="titulo"><tspan
+       sodipodi:role="line"
+       id="tspan44"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:4.7625px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code Bold';fill:#6c6a66;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.376492"
+       y="12.142455">Proyecto prueba de Heber</tspan></text><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.592129"
+     y="23.184662"
+     id="numero"><tspan
+       sodipodi:role="line"
+       id="tspan72"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.592129"
+       y="23.184662">Proyecto: 30</tspan></text><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.592129"
+     y="28.184662"
+     id="cotizacion"><tspan
+       sodipodi:role="line"
+       id="tspan-cotizacion"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.592129"
+       y="28.184662">                    </tspan></text><path
+     style="fill:#ffffff;stroke:#807e7a;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+     d="M 30.121275,6.0865464 V 30.02498"
+     id="path1" /><text
+     xml:space="preserve"
+     style="font-size:2.85179px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.66354;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:9.98127, 9.98127"
+     x="181.23309"
+     y="27.681902"
+     id="text1"><tspan
+       sodipodi:role="line"
+       id="tspan1"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.85179px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.66354"
+       x="181.23309"
+       y="27.681902">www.savec.pe</tspan></text><path
+     d="m 178.7937,28.136919 c -0.68635,0 -1.24275,-0.556397 -1.24275,-1.242754 0,-0.686357 0.5564,-1.242754 1.24275,-1.242754 v 0 c 0.68636,0 1.24276,0.556397 1.24276,1.242754 0,0.686357 -0.5564,1.242754 -1.24276,1.242754 z m 0.96314,-0.994203 c 0.02,-0.07459 0.0315,-0.160219 0.0315,-0.248551 0,-0.08833 -0.0115,-0.173958 -0.0331,-0.255496 l 0.002,0.0069 h -0.47473 c 0.006,0.07436 0.009,0.161097 0.009,0.248551 0,0.08745 -0.003,0.174187 -0.009,0.260078 l 6.6e-4,-0.01153 h 0.47473 z m -0.10191,0.248551 h -0.40016 c -0.0231,0.162837 -0.0644,0.309834 -0.12247,0.448017 l 0.004,-0.01181 c 0.22152,-0.08327 0.40091,-0.236132 0.51568,-0.431519 z m -1.09983,-0.248551 h 0.47722 c 0.006,-0.07444 0.0101,-0.161065 0.0101,-0.248551 0,-0.08749 -0.004,-0.174114 -0.0109,-0.25974 l 7.5e-4,0.01119 h -0.47722 c -0.006,0.07444 -0.0101,0.161065 -0.0101,0.248551 0,0.08749 0.004,0.174114 0.0109,0.25974 z m 0.0311,0.248551 c 0.051,0.298261 0.14044,0.497102 0.20754,0.497102 0.0671,0 0.15659,-0.198841 0.20754,-0.497102 z m -0.75559,-0.248551 h 0.47473 c -0.005,-0.07436 -0.009,-0.161097 -0.009,-0.248551 0,-0.08745 0.003,-0.174187 0.009,-0.260078 l -6.5e-4,0.01153 h -0.47474 c -0.02,0.07459 -0.0315,0.160219 -0.0315,0.248551 0,0.08833 0.0115,0.173958 0.0331,0.255496 l -0.002,-0.0069 z m 0.10191,0.248551 c 0.11732,0.200079 0.29671,0.352942 0.51135,0.433931 l 0.007,0.0023 c -0.0522,-0.1193 -0.092,-0.26843 -0.11806,-0.436202 h -0.40016 z m 1.72245,-0.994204 c -0.11732,-0.200079 -0.29671,-0.352942 -0.51135,-0.433931 l -0.007,-0.0023 c 0.0522,0.1193 0.092,0.26843 0.11807,0.436202 h 0.40016 z m -1.06877,0 h 0.41509 c -0.051,-0.298261 -0.14043,-0.497102 -0.20754,-0.497102 -0.0671,0 -0.15658,0.198841 -0.20754,0.497102 z m -0.65368,0 h 0.40016 c 0.0249,-0.167772 0.0659,-0.316902 0.11806,-0.436202 -0.22151,0.08327 -0.4009,0.236132 -0.51568,0.431519 z"
+     id="path1-6"
+     style="stroke-width:0.00456895" /><text
+     xml:space="preserve"
+     style="font-size:2.85179px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.66354;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:9.98127, 9.98127"
+     x="183.12054"
+     y="23.06081"
+     id="text2"><tspan
+       sodipodi:role="line"
+       id="tspan2"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:2.85179px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.66354"
+       x="183.12054"
+       y="23.06081">991 444 120</tspan></text><path
+     d="m 181.64824,21.055784 c -0.26446,-0.265004 -0.61614,-0.410757 -0.99101,-0.410757 -0.77183,0 -1.40011,0.628282 -1.40011,1.40066 0,0.246786 0.0646,0.48805 0.18716,0.700054 l -0.19875,0.726002 0.74256,-0.194889 c 0.20483,0.111523 0.43505,0.170597 0.66914,0.170597 h 5.5e-4 c 0,0 0,0 0,0 0.77183,0 1.40066,-0.628282 1.40066,-1.40066 0,-0.374319 -0.14575,-0.726002 -0.4102,-0.991007 z m -0.99046,2.155371 v 0 c -0.20924,0 -0.41407,-0.05631 -0.59295,-0.162315 l -0.0425,-0.0254 -0.44057,0.115387 0.1176,-0.429528 -0.0276,-0.04417 c -0.11704,-0.184951 -0.17832,-0.399163 -0.17832,-0.619448 0,-0.642084 0.52228,-1.164364 1.16491,-1.164364 0.31083,0 0.60344,0.12146 0.82317,0.341193 0.21974,0.220285 0.34065,0.512343 0.34065,0.823723 -5.6e-4,0.642636 -0.52284,1.164916 -1.16437,1.164916 z m 0.63822,-0.872307 c -0.0348,-0.01767 -0.20703,-0.102137 -0.23906,-0.113731 -0.032,-0.01159 -0.0552,-0.01767 -0.0789,0.01767 -0.0232,0.03478 -0.0906,0.113731 -0.11098,0.137471 -0.0204,0.02319 -0.0409,0.0265 -0.0756,0.0088 -0.0348,-0.01767 -0.14796,-0.05466 -0.28157,-0.17391 -0.10379,-0.09275 -0.17446,-0.207586 -0.19489,-0.242368 -0.0204,-0.03478 -0.002,-0.0541 0.0155,-0.07122 0.016,-0.01546 0.0348,-0.04086 0.0524,-0.06128 0.0177,-0.02043 0.0232,-0.03478 0.0348,-0.05852 0.0116,-0.02319 0.006,-0.04361 -0.003,-0.06128 -0.009,-0.01767 -0.0789,-0.18992 -0.10766,-0.260036 -0.0281,-0.06846 -0.0574,-0.05907 -0.0789,-0.06018 -0.0204,-0.0011 -0.0436,-0.0011 -0.0668,-0.0011 -0.0232,0 -0.0613,0.0088 -0.0933,0.04361 -0.032,0.03478 -0.12257,0.119805 -0.12257,0.292058 0,0.172253 0.12533,0.338433 0.14299,0.362173 0.0177,0.02319 0.24679,0.377079 0.59792,0.528353 0.0834,0.03589 0.14851,0.05742 0.19931,0.07398 0.0839,0.0265 0.1601,0.02264 0.22028,0.0138 0.0674,-0.0099 0.20704,-0.08447 0.2363,-0.16618 0.0293,-0.08171 0.0293,-0.151825 0.0204,-0.16618 -0.008,-0.01546 -0.0315,-0.02429 -0.0668,-0.04196 z"
+     id="path1-7"
+     style="stroke-width:0.00552093" /><text
+     xml:space="preserve"
+     style="font-size:3.70417px;line-height:0;font-family:'Google Sans';-inkscape-font-specification:'Google Sans';text-align:start;letter-spacing:0px;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#010101;fill-opacity:1;stroke:#ff0000;stroke-width:1.85208;stroke-linecap:square;stroke-miterlimit:0;stroke-dasharray:11.1125, 11.1125"
+     x="33.592129"
+     y="27.814871"
+     id="text5"><tspan
+       sodipodi:role="line"
+       id="tspan5"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
+       x="33.592129"
+       y="27.814871"></tspan></text>
+</g>
+
+
+<!-- Contenido de la página (tableros o paneles) -->
+
+  
+<!-- Página de Paneles -->
+<g id="panel-pagina-1" transform="translate(7, 40)">
+  <g id="panel-table-1">
+    <!-- Encabezados de columna -->
+    <text x="2" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
+    <text x="35" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Material</text>
+
+    <!-- Línea separadora -->
+    <line x1="0" y1="2" x2="198" y2="2" style="stroke:#6c6a66;stroke-width:0.2"/>
+
+    <!-- Filas de paneles -->
+    
+      <g transform="translate(0, 10)">
+        <!-- Cantidad -->
+        <text x="2" y="0" style="font-size:3.5px;font-family:'Google Sans Code';fill:#000000;">1</text>
+        <!-- Dibujo (SVG group del panel) -->
+        <g transform="translate(8, -7)">
+          <svg x="0" y="0" width="45" height="25" viewBox="0 0 1800 20" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0,0)"><rect x="0" y="0" width="1800" height="20" fill="none" stroke="#1f2937" stroke-width="2"></rect><line x1="6.66667" y1="6.66667" x2="1793.33" y2="6.66667" fill="none" stroke="#dc2626" stroke-width="2"></line><line x1="6.66667" y1="13.3333" x2="1793.33" y2="13.3333" fill="none" stroke="#dc2626" stroke-width="2"></line><line x1="6.66667" y1="6.66667" x2="6.66667" y2="13.3333" fill="none" stroke="#dc2626" stroke-width="2"></line><line x1="1793.33" y1="6.66667" x2="1793.33" y2="13.3333" fill="none" stroke="#2563eb" stroke-width="2"></line><g><text x="900" y="20.6667" text-anchor="middle" dominant-baseline="hanging" font-size="168.655" >1</text><text x="900" y="5.33333" text-anchor="middle" dominant-baseline="baseline" font-size="168.655" >2</text><text x="16.6667" y="10" text-anchor="start" dominant-baseline="middle" font-size="168.655" >1</text><text x="1783.33" y="10" text-anchor="end" dominant-baseline="middle" font-size="168.655" >4</text></g></g>
+          </svg>
+        </g>
+        <!-- Material -->
+        <text x="37" y="-3" style="font-size:3.1px;font-weight:600;font-family:'Google Sans Code';fill:#000000;">
+          T. MELAMINA BLANCO 2.44X2.15 18MM
+        </text>
+
+        <!-- Descripción -->
+        <text x="38" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">
+          Descripción:
+        </text>
+        <text x="61" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#000000;">
+          
+        </text>
+
+        <!-- Largo -->
+        <text x="58" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Largo:</text>
+        <text x="69" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">1800</text>
+        <!-- Ancho -->
+        <text x="80" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Ancho:</text>
+        <text x="91" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">20</text>
+        <!-- ID -->
+        <text x="58" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Id:</text>
+        <text x="64" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">591</text>
+        <!-- Clave -->
+        <text x="73" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Clave:</text>
+        <text x="84" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">blanco18</text>
+        <!-- Etiqueta -->
+        <text x="58" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Etiqueta:</text>
+        <text x="74" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">#A</text>
+
+        <!-- Línea separadora -->
+        <line x1="0" y1="20" x2="198" y2="20" style="stroke:#e0e0e0;stroke-width:0.1"/>
+      </g>
+    
+      <g transform="translate(0, 40)">
+        <!-- Cantidad -->
+        <text x="2" y="0" style="font-size:3.5px;font-family:'Google Sans Code';fill:#000000;">1</text>
+        <!-- Dibujo (SVG group del panel) -->
+        <g transform="translate(8, -7)">
+          <svg x="0" y="0" width="45" height="25" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0,0)"><rect x="0" y="0" width="500" height="500" fill="none" stroke="#1f2937" stroke-width="2"></rect><line x1="80" y1="80" x2="420" y2="80" fill="none" stroke="#dc2626" stroke-width="2"></line><line x1="80" y1="420" x2="420" y2="420" fill="none" stroke="#dc2626" stroke-width="2"></line><line x1="80" y1="80" x2="80" y2="420" fill="none" stroke="#888888" stroke-width="2"></line><line x1="420" y1="80" x2="420" y2="420" fill="none" stroke="#dc2626" stroke-width="2"></line><g><text x="250" y="94" text-anchor="middle" dominant-baseline="hanging" font-size="64" >2</text><text x="250" y="412" text-anchor="middle" dominant-baseline="baseline" font-size="64" >1</text><text x="90" y="250" text-anchor="start" dominant-baseline="middle" font-size="64" >0</text><text x="410" y="250" text-anchor="end" dominant-baseline="middle" font-size="64" >1</text></g></g>
+          </svg>
+        </g>
+        <!-- Material -->
+        <text x="37" y="-3" style="font-size:3.1px;font-weight:600;font-family:'Google Sans Code';fill:#000000;">
+          T. MELAMINA BLANCO 2.44X2.15 18MM
+        </text>
+
+        <!-- Descripción -->
+        <text x="38" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">
+          Descripción:
+        </text>
+        <text x="61" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#000000;">
+          
+        </text>
+
+        <!-- Largo -->
+        <text x="58" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Largo:</text>
+        <text x="69" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">500</text>
+        <!-- Ancho -->
+        <text x="80" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Ancho:</text>
+        <text x="91" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">500</text>
+        <!-- ID -->
+        <text x="58" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Id:</text>
+        <text x="64" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">591</text>
+        <!-- Clave -->
+        <text x="73" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Clave:</text>
+        <text x="84" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">blanco18</text>
+        <!-- Etiqueta -->
+        <text x="58" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Etiqueta:</text>
+        <text x="74" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">#B</text>
+
+        <!-- Línea separadora -->
+        <line x1="0" y1="20" x2="198" y2="20" style="stroke:#e0e0e0;stroke-width:0.1"/>
+      </g>
+    
+      <g transform="translate(0, 70)">
+        <!-- Cantidad -->
+        <text x="2" y="0" style="font-size:3.5px;font-family:'Google Sans Code';fill:#000000;">1</text>
+        <!-- Dibujo (SVG group del panel) -->
+        <g transform="translate(8, -7)">
+          <svg x="0" y="0" width="45" height="25" viewBox="0 0 1800 50" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0,0)"><rect x="0" y="0" width="1800" height="50" fill="none" stroke="#1f2937" stroke-width="2"></rect><line x1="16.6667" y1="16.6667" x2="1783.33" y2="16.6667" fill="none" stroke="#2563eb" stroke-width="2"></line><line x1="16.6667" y1="33.3333" x2="1783.33" y2="33.3333" fill="none" stroke="#2563eb" stroke-width="2"></line><line x1="16.6667" y1="16.6667" x2="16.6667" y2="33.3333" fill="none" stroke="#2563eb" stroke-width="2"></line><line x1="1783.33" y1="16.6667" x2="1783.33" y2="33.3333" fill="none" stroke="#dc2626" stroke-width="2"></line><g><text x="900" y="30.6667" text-anchor="middle" dominant-baseline="hanging" font-size="106.667" >4</text><text x="900" y="25.3333" text-anchor="middle" dominant-baseline="baseline" font-size="106.667" >4</text><text x="26.6667" y="25" text-anchor="start" dominant-baseline="middle" font-size="106.667" >4</text><text x="1773.33" y="25" text-anchor="end" dominant-baseline="middle" font-size="106.667" >1</text></g></g>
+          </svg>
+        </g>
+        <!-- Material -->
+        <text x="37" y="-3" style="font-size:3.1px;font-weight:600;font-family:'Google Sans Code';fill:#000000;">
+          T. MELAMINA BLANCO 2.44X2.15 18MM
+        </text>
+
+        <!-- Descripción -->
+        <text x="38" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">
+          Descripción:
+        </text>
+        <text x="61" y="1" style="font-size:3px;font-family:'Google Sans Code';fill:#000000;">
+          
+        </text>
+
+        <!-- Largo -->
+        <text x="58" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Largo:</text>
+        <text x="69" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">1800</text>
+        <!-- Ancho -->
+        <text x="80" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Ancho:</text>
+        <text x="91" y="5" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">50</text>
+        <!-- ID -->
+        <text x="58" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Id:</text>
+        <text x="64" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">591</text>
+        <!-- Clave -->
+        <text x="73" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Clave:</text>
+        <text x="84" y="9" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">blanco18</text>
+        <!-- Etiqueta -->
+        <text x="58" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#2c2c2c;">Etiqueta:</text>
+        <text x="74" y="13" style="font-size:3px;font-family:'Google Sans Code';fill:#010101;">#C</text>
+
+        <!-- Línea separadora -->
+        <line x1="0" y1="20" x2="198" y2="20" style="stroke:#e0e0e0;stroke-width:0.1"/>
+      </g>
+    
+  </g>
+</g>
+
+  
+<!-- Leyenda de Cantos -->
+<g id="legend-edges-1" transform="translate(5, 260)">
+  <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cantos usados:</text>
+
+  
+    <g transform="translate(0, 4)">
+      <text x="0" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#2563eb;font-weight:bold;">A:</text>
+      <text x="4" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#2563eb;">(397) T. DUNA DELGADO 0.45X22 SUYAY</text>
+    </g>
+  
+</g>
+
+  
+<!-- Leyenda de Bordes -->
+<g id="legend-board-edges-1" transform="translate(65, 260)">
+  <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cantos usados de Tableros:</text>
+
+  
+</g>
+
+  
+<!-- Leyenda de Tableros -->
+<g id="legend-boards-1" transform="translate(124, 260)">
+  <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Tableros usados:</text>
+
+  
+  <g transform="translate(0, 4)">
+    <text x="0" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">blanco18:</text>
+    <text x="15" y="0" style="font-size:2.2px;font-family:'Google Sans Code';fill:#010101;">T. M. BLANCO 2.44X2.15 18MM</text>
+  </g>
+  
+</g>
+
+
+
+
+<!-- Número de página -->
+<text x="201" y="289" style="font-size:3.175px;font-family:'Google Sans Code';fill:#010101;text-anchor:end;">2/2</text>
+
+
+</g>
+
+</g>
+</svg>

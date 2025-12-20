@@ -4,7 +4,7 @@
   <g id="panel-table-{{ page_data.page_num }}">
     <!-- Encabezados de columna -->
     <text x="2" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
-    <text x="35" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Material</text>
+    <text x="55" y="0" style="font-size:2.5px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Material</text>
 
     <!-- Línea separadora -->
     <line x1="0" y1="2" x2="198" y2="2" style="stroke:#6c6a66;stroke-width:0.2"/>
@@ -16,7 +16,7 @@
         <text x="2" y="0" style="font-size:3.5px;font-family:'Google Sans Code';fill:#000000;">{{ panel.quantity }}</text>
         <!-- Dibujo (SVG group del panel) -->
         <g transform="translate(8, -7)">
-          <svg x="0" y="0" width="45" height="25" viewBox="0 0 {{ panel.depth|default:100 }} {{ panel.width|default:100 }}" preserveAspectRatio="xMidYMid meet">
+          <svg x="0" y="0" width="45" height="25" viewBox="0 0 150 100" preserveAspectRatio="xMidYMid meet">
             {{ panel.drawing_group|safe }}
           </svg>
         </g>

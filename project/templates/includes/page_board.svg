@@ -18,29 +18,43 @@
 
     <!-- Lista de piezas de tablero -->
     <g transform="translate(0, 186)">
-      <!-- Encabezados -->
+      <!-- Encabezados Columna 1 -->
       <g transform="translate(0, 0)">
         <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
-        <text x="15" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;"></text>
-        <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
-        <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
-        <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
-        <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Descripción</text>
+        <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
+        <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
+        <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
       </g>
 
-      <!-- Filas de piezas -->
-      {% for piece in board.pieces %}
+      <!-- Encabezados Columna 2 -->
+      <g transform="translate(70, 0)">
+        <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
+        <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
+        <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
+        <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
+      </g>
+
+      <!-- Encabezados Columna 3 -->
+      <g transform="translate(140, 0)">
+        <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
+        <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
+        <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
+        <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
+      </g>
+
+      <!-- Columna 1 -->
+      {% for piece in board.pieces|slice:":12" %}
         <g transform="translate(0, {{ 1|add:forloop.counter0|multiply:5.5 }})">
           <!-- Código -->
           <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">#{{ piece.code }}</text>
 
           <!-- Dibujo SVG pequeño -->
           {% if piece.cuts %}
-            <g transform="translate(15, -3) scale(0.009)">
+            <g transform="translate(10, -3) scale(0.009)">
               <path d="{{ piece.cuts }}" fill="none" stroke="#1f2937" stroke-width="1.5"></path>
             </g>
           {% else %}
-            <g transform="translate(15, -3) scale(0.009)">
+            <g transform="translate(10, -3) scale(0.009)">
               {% if piece.height > piece.width %}
                 <rect x="0" y="0" width="{{ piece.height }}" height="{{ piece.width }}" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
               {% else %}
@@ -48,18 +62,81 @@
               {% endif %}
             </g>
           {% endif %}        <!-- Cantidad -->
-          <text x="45" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.quantity }}</text>
+          <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.quantity }}</text>
 
           <!-- Ancho -->
-          <text x="60" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.width|stringformat:'d' }}</text>
+          <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.width|stringformat:'d' }}</text>
 
           <!-- Alto -->
-          <text x="80" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.height|stringformat:'d' }}</text>
-
-          <!-- Descripción (truncada) -->
-          <text x="100" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.description|truncatewords:3 }}</text>
+          <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.height|stringformat:'d' }}</text>
         </g>
       {% endfor %}
+
+      <!-- Columna 2 -->
+      {% for piece in board.pieces|slice:"12:24" %}
+        <g transform="translate(70, {{ 1|add:forloop.counter0|multiply:5.5 }})">
+          <!-- Código -->
+          <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">#{{ piece.code }}</text>
+
+          <!-- Dibujo SVG pequeño -->
+          {% if piece.cuts %}
+            <g transform="translate(10, -3) scale(0.009)">
+              <path d="{{ piece.cuts }}" fill="none" stroke="#1f2937" stroke-width="1.5"></path>
+            </g>
+          {% else %}
+            <g transform="translate(10, -3) scale(0.009)">
+              {% if piece.height > piece.width %}
+                <rect x="0" y="0" width="{{ piece.height }}" height="{{ piece.width }}" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              {% else %}
+                <rect x="0" y="0" width="{{ piece.width }}" height="{{ piece.height }}" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              {% endif %}
+            </g>
+          {% endif %}        <!-- Cantidad -->
+          <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.quantity }}</text>
+
+          <!-- Ancho -->
+          <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.width|stringformat:'d' }}</text>
+
+          <!-- Alto -->
+          <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.height|stringformat:'d' }}</text>
+        </g>
+      {% endfor %}
+
+      <!-- Columna 3 -->
+      {% for piece in board.pieces|slice:"24:36" %}
+        <g transform="translate(140, {{ 1|add:forloop.counter0|multiply:5.5 }})">
+          <!-- Código -->
+          <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">#{{ piece.code }}</text>
+
+          <!-- Dibujo SVG pequeño -->
+          {% if piece.cuts %}
+            <g transform="translate(10, -3) scale(0.009)">
+              <path d="{{ piece.cuts }}" fill="none" stroke="#1f2937" stroke-width="1.5"></path>
+            </g>
+          {% else %}
+            <g transform="translate(10, -3) scale(0.009)">
+              {% if piece.height > piece.width %}
+                <rect x="0" y="0" width="{{ piece.height }}" height="{{ piece.width }}" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              {% else %}
+                <rect x="0" y="0" width="{{ piece.width }}" height="{{ piece.height }}" fill="none" stroke="#1f2937" stroke-width="0.1"></rect>
+              {% endif %}
+            </g>
+          {% endif %}        <!-- Cantidad -->
+          <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.quantity }}</text>
+
+          <!-- Ancho -->
+          <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.width|stringformat:'d' }}</text>
+
+          <!-- Alto -->
+          <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;">{{ piece.height|stringformat:'d' }}</text>
+        </g>
+      {% endfor %}
+
+      {% if board.pieces|length > 36 %}
+      <g transform="translate(0, 73)">
+        <text x="0" y="0" style="font-size:3px;font-family:'Google Sans Code';fill:#808080;">*Ver listado de piezas para ver mayor detalle</text>
+      </g>
+      {% endif %}
     </g>
     <!--
     <g transform="translate(5, 185)">

@@ -3,15 +3,21 @@ Utilidades para generación de SVG de paneles
 """
 from django.utils.html import escape
 import re
+import math
 
-PANEL_BORDER_GAP_RATIO = 80
-PANEL_EDGE_GAP_RATIO = 40
+PANEL_BORDER_GAP_RATIO = 10
+PANEL_EDGE_GAP_RATIO = 10
 PANEL_SVG_WIDTH = 80
 PANEL_SVG_HEIGHT = 80
 PANEL_OUTLINE_STROKE_WIDTH = 2
 PANEL_BORDER_STROKE_WIDTH = 2
 PANEL_EDGE_STROKE_WIDTH = 2
 PANEL_LABEL_FONT_SIZE = 150
+
+# ViewBox normalizado para paneles en PDF
+PANEL_VIEWBOX_WIDTH = 150
+PANEL_VIEWBOX_HEIGHT = 100
+PANEL_NORMALIZED_FONT_SIZE = 14
 
 
 def extract_panel_key_letter(name):
@@ -55,12 +61,10 @@ def extract_svg_fragment(payload):
 
 
 def build_label_element(x, y, text, anchor="middle", baseline="middle", width=None, height=None):
-    """Crea un elemento de texto SVG con tamaño basado en dimensiones"""
-    font_size = min(height, width) * 0.20
     return (
         f"<text x=\"{float(x):g}\" y=\"{float(y):g}\" "
         f"text-anchor=\"{anchor}\" dominant-baseline=\"{baseline}\" "
-        f"font-size=\"{float(font_size):g}\" "
+        f"font-size=\"{float(PANEL_NORMALIZED_FONT_SIZE):g}\" "
         f">{escape(text)}</text>"
     )
 
@@ -105,11 +109,11 @@ def build_edge_label(fragment, label_text, fallback_center, width=None, height=N
         if dx >= dy * 1.2:
             anchor = "middle"
             baseline = "hanging"
-            midpoint_y -= 8
+            midpoint_y -= 0
         elif dy >= dx * 1.2:
             anchor = "start"
             baseline = "middle"
-            midpoint_x += 8
+            midpoint_x += 0
         else:
             anchor = "middle"
             baseline = "middle"
@@ -137,7 +141,7 @@ def get_color_for_banding(banding):
     return "#888888"
 
 
-def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=None, width=None):
+def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=None, width=None, return_labels_separate=False):
     """Construye elementos SVG para bordes y cantos - cada línea con su propio color"""
     if edges:
         elements = []
@@ -181,7 +185,7 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=
                     color = get_color_for_banding(banding)
                     
                     if figure:
-                        element = f'<g fill="none" stroke="{color}" stroke-width="{float(PANEL_EDGE_STROKE_WIDTH):g}"{transform_attr}>{figure}</g>'
+                        element = f'<g fill="none" stroke="{color}" stroke-width="{float(PANEL_EDGE_STROKE_WIDTH):g}" vector-effect="non-scaling-stroke"{transform_attr}>{figure}</g>'
                         elements.append(element)
                     
                     label_value = edge_payload.get("thickness")
@@ -203,7 +207,7 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=
                     color = get_color_for_banding(banding)
                     
                     if figure:
-                        element = f'<g fill="none" stroke="{color}" stroke-width="{float(PANEL_EDGE_STROKE_WIDTH):g}"{transform_attr}>{figure}</g>'
+                        element = f'<g fill="none" stroke="{color}" stroke-width="{float(PANEL_EDGE_STROKE_WIDTH):g}" vector-effect="non-scaling-stroke"{transform_attr}>{figure}</g>'
                         elements.append(element)
                     
                     label_value = edge_payload.get("thickness")
@@ -219,28 +223,38 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=
                         )
 
         if elements:
+            if return_labels_separate:
+                return elements, labels
             groups = elements[:]
             if labels:
                 groups.append(f'<g{transform_attr}>{"".join(labels)}</g>')
             return groups
+        if return_labels_separate:
+            return [], []
         return []
 
     if not borders:
+        if return_labels_separate:
+            return [], []
         return []
 
     try:
         horizontal = float(horizontal_span)
         vertical = float(vertical_span)
     except (TypeError, ValueError):
+        if return_labels_separate:
+            return [], []
         return []
 
     if horizontal <= 0 or vertical <= 0:
+        if return_labels_separate:
+            return [], []
         return []
 
     offset = PANEL_BORDER_GAP_RATIO
     max_offset = min(horizontal, vertical) / 3.0
     if offset * 2 >= min(horizontal, vertical):
-        offset = max(1.0, max_offset)
+        offset = max(2, max_offset)
 
     orientation_map = {
         "0": {
@@ -294,7 +308,7 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=
         line_element = (
             f'<line x1="{float(start_x):g}" y1="{float(start_y):g}" '
             f'x2="{float(end_x):g}" y2="{float(end_y):g}" '
-            f'fill="none" stroke="{color}" stroke-width="{float(PANEL_BORDER_STROKE_WIDTH):g}"></line>'
+            f'fill="none" stroke="{color}" stroke-width="{float(PANEL_BORDER_STROKE_WIDTH):g}" vector-effect="non-scaling-stroke"></line>'
         )
         elements.append(line_element)
 
@@ -320,7 +334,12 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=
             )
 
     if not elements:
+        if return_labels_separate:
+            return [], []
         return []
+
+    if return_labels_separate:
+        return elements, labels
 
     groups = elements[:]
     if labels:
@@ -329,7 +348,7 @@ def build_border_elements(horizontal_span, vertical_span, borders, edges, depth=
     return groups
 
 
-def build_panel_svg_group(group, x=0, y=0):
+def build_panel_svg_group(group, x=0, y=0, normalize=True):
     """Construye grupo SVG de un panel sin wrapper <svg>, para insertar en documento mayor"""
     width_val = group.get("depth")
     depth_val = group.get("width")
@@ -342,34 +361,77 @@ def build_panel_svg_group(group, x=0, y=0):
     if horizontal_span <= 0 or vertical_span <= 0:
         return ""
 
+    # Calcular escala para normalizar al viewBox estándar
+    if normalize:
+        scale_x = PANEL_VIEWBOX_WIDTH / horizontal_span
+        scale_y = PANEL_VIEWBOX_HEIGHT / vertical_span
+        scale = min(scale_x, scale_y)  # Mantener aspect ratio
+        # Centrar en el viewBox
+        offset_x = (PANEL_VIEWBOX_WIDTH - horizontal_span * scale) / 2
+        offset_y = (PANEL_VIEWBOX_HEIGHT - vertical_span * scale) / 2
+        transform = f'translate({offset_x:g},{offset_y:g}) scale({scale:g})'
+    else:
+        scale = 1.0
+        offset_x = float(x)
+        offset_y = float(y)
+        transform = f'translate({offset_x:g},{offset_y:g})'
+
     elements = []
     path_data = extract_svg_fragment(group.get("cuts"))
 
-    # Grupo con transform para posicionar
-    group_tag = f'<g transform="translate({float(x):g},{float(y):g})">'
+    # Grupo con transform para posicionar y escalar (solo geometría)
+    group_tag = f'<g transform="{transform}">'
 
     if path_data:
         elements.append(
-            f"<path d=\"{path_data}\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"{float(PANEL_OUTLINE_STROKE_WIDTH):g}\"></path>"
+            f"<path d=\"{path_data}\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"{float(PANEL_OUTLINE_STROKE_WIDTH):g}\" vector-effect=\"non-scaling-stroke\"></path>"
         )
     else:
         elements.append(
             f"<rect x=\"0\" y=\"0\" width=\"{float(horizontal_span):g}\" "
-            f"height=\"{float(vertical_span):g}\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"{float(PANEL_OUTLINE_STROKE_WIDTH):g}\"></rect>"
+            f"height=\"{float(vertical_span):g}\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"{float(PANEL_OUTLINE_STROKE_WIDTH):g}\" vector-effect=\"non-scaling-stroke\"></rect>"
         )
 
-    elements.extend(
-        build_border_elements(
-            horizontal_span,
-            vertical_span,
-            group.get("borders"),
-            group.get("edges"),
-            group.get("depth"),
-            group.get("width"),
-        )
+    # Obtener elementos y labels separados
+    border_elements, labels = build_border_elements(
+        horizontal_span,
+        vertical_span,
+        group.get("borders"),
+        group.get("edges"),
+        group.get("depth"),
+        group.get("width"),
+        return_labels_separate=True,
     )
+    elements.extend(border_elements)
 
-    return group_tag + "" .join(elements) + "</g>"
+    # Cerrar grupo de geometría escalada
+    geometry_svg = group_tag + "".join(elements) + "</g>"
+
+    # Labels fuera del transform, con coordenadas transformadas manualmente
+    if labels and normalize:
+        transformed_labels = []
+        for label in labels:
+            # Extraer x, y del label y transformarlos
+            import re as re_module
+            x_match = re_module.search(r'x="([^"]+)"', label)
+            y_match = re_module.search(r'y="([^"]+)"', label)
+            if x_match and y_match:
+                orig_x = float(x_match.group(1))
+                orig_y = float(y_match.group(1))
+                new_x = offset_x + orig_x * scale
+                new_y = offset_y + orig_y * scale
+                new_label = re_module.sub(r'x="[^"]+"', f'x="{new_x:g}"', label)
+                new_label = re_module.sub(r'y="[^"]+"', f'y="{new_y:g}"', new_label)
+                transformed_labels.append(new_label)
+            else:
+                transformed_labels.append(label)
+        labels_svg = '<g>' + "".join(transformed_labels) + '</g>'
+    elif labels:
+        labels_svg = '<g>' + "".join(labels) + '</g>'
+    else:
+        labels_svg = ""
+
+    return geometry_svg + labels_svg
 
 
 def build_panel_svg(group):
