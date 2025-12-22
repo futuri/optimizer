@@ -20,5 +20,4 @@ urlpatterns = [
     path('screenshot/', ScreenshotView, name='screenshot'),
     path('reboot/', RebootView, name='reboot'),
     path('', include('baropt.urls')),
-
 ]
