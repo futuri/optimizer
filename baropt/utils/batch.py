@@ -1,6 +1,7 @@
 import os
 import shutil
 import time
+import subprocess
 
 from django.db import transaction
 
@@ -126,7 +127,26 @@ class BatchUtil:
         return baropt_batch
 
     @staticmethod
+    def count_baropt_processes():
+        """Cuenta procesos BarOpt.exe activos."""
+        try:
+            result = subprocess.run(
+                ['tasklist', '/FI', 'IMAGENAME eq BarOpt.exe', '/FO', 'CSV', '/NH'],
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+            lines = [l for l in result.stdout.strip().split('\n') if 'BarOpt.exe' in l]
+            return len(lines)
+        except:
+            return 0
+
+    @staticmethod
     def clean(project_id):
+        # No limpiar si hay más de un proceso BarOpt.exe activo
+        if BatchUtil.count_baropt_processes() > 1:
+            return
+
         backup_path = os.getenv("MDB1_DATABASE_BACKUP", "C:\\core\\.bin\\Backup\\Batch.mdb")
         target_path = os.getenv("MDB1_DATABASE")
 

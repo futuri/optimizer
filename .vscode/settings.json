@@ -22,5 +22,11 @@
   "terminal.integrated.env.windows": {
     "PATH": "C:\\core\\.bin\\git\\bin;${env:PATH}"
   },
+  "workbench.colorCustomizations": {
+    "statusBar.background": "#fc6a30",
+    "statusBar.foreground": "#ffffff",
+    "statusBar.noFolderBackground": "#fc6a30",
+    "statusBar.debuggingBackground": "#fc6a30"
+  },
   "python.defaultInterpreterPath": "C:\\core\\.venv\\Scripts\\python.exe"
 }

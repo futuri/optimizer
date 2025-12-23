@@ -15,7 +15,7 @@ from optimization.models.config import Config as ConfigModel
 import uuid
 from project.models.panel import Panel as PanelModel
 from project.models.project import Project as ProjectModel
-from project.utils import PanelsUtil, OrderUtil, delete_panel_key
+from project.utils.panel import PanelsUtil, OrderUtil, delete_panel_key
 import traceback
 
 

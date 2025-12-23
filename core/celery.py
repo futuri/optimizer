@@ -5,7 +5,7 @@ from celery.schedules import schedule
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
 app = Celery('core')
 app.config_from_object('django.conf:settings', namespace='CELERY')
-app.autodiscover_tasks(['haixun'])
+app.autodiscover_tasks(['haixun', 'project'])
 
 # Defino dos colas: default y monitor
 app.conf.task_queues = {

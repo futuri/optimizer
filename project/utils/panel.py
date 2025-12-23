@@ -258,8 +258,6 @@ def PointsUtil(height: float, svg: str) -> List[Dict[str, Any]]:
     return points
 
 
-
-
 def get_machinings(params: Any) -> Dict[str, List[Dict[str, Any]]]:
     slottings: List[Dict[str, Any]] = []
     holes: List[Dict[str, Any]] = []
@@ -545,7 +543,6 @@ def cache_set(key: str, data: Any, timeout: int = 180) -> None:
         timeout: Tiempo de expiración del caché en segundos (por defecto 5 minutos)
     """
     cache.set(key, data, timeout=timeout)
-
 
 def cache_delete(key: str) -> None:
     """

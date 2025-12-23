@@ -715,6 +715,7 @@ class Pedido(models.Model):
     tvalidez = models.TextField(blank=True, null=True)
     tentrega = models.TextField(blank=True, null=True)
     proyecto = models.CharField(max_length=100, blank=True, null=True)
+    proyecto_id = models.CharField(max_length=30, blank=True, null=True)
     archivo = models.TextField(blank=True, null=True)
     proceso = models.CharField(max_length=15, blank=True, null=True)
     subtipo = models.CharField(max_length=1, blank=True, null=True)
