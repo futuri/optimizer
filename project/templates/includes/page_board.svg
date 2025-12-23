@@ -19,28 +19,34 @@
     <!-- Lista de piezas de tablero -->
     <g transform="translate(0, 186)">
       <!-- Encabezados Columna 1 -->
+      {% if board.pieces|slice:":12" %}
       <g transform="translate(0, 0)">
         <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
         <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
         <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
         <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
       </g>
+      {% endif %}
 
       <!-- Encabezados Columna 2 -->
+      {% if board.pieces|slice:"12:24" %}
       <g transform="translate(70, 0)">
         <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
         <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
         <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
         <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
       </g>
+      {% endif %}
 
       <!-- Encabezados Columna 3 -->
+      {% if board.pieces|slice:"24:36" %}
       <g transform="translate(140, 0)">
         <text x="0" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cód.</text>
         <text x="18" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cant.</text>
         <text x="30" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Ancho</text>
         <text x="42" y="0" style="font-size:3.2px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Alto</text>
       </g>
+      {% endif %}
 
       <!-- Columna 1 -->
       {% for piece in board.pieces|slice:":12" %}

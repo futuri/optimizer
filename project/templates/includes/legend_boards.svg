@@ -1,5 +1,6 @@
 {% load utils %}
 <!-- Leyenda de Tableros -->
+{% if boards_legend %}
 <g id="legend-boards-{{ page_data.page_num }}" transform="translate(124, 260)">
   <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Tableros usados:</text>
 
@@ -10,3 +11,4 @@
   </g>
   {% endfor %}
 </g>
+{% endif %}

@@ -1,5 +1,6 @@
 {% load utils %}
 <!-- Leyenda de Cantos -->
+{% if edges_legend %}
 <g id="legend-edges-{{ page_data.page_num }}" transform="translate(5, 260)">
   <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cantos usados:</text>
 
@@ -10,3 +11,4 @@
     </g>
   {% endfor %}
 </g>
+{% endif %}

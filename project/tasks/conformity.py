@@ -14,6 +14,7 @@ import tempfile
 from datetime import timezone, timedelta
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
+from sale.models.bdferreteria import Pedido as PedidoModel
 
 PANEL_BORDER_GAP_MIN = 1
 PANEL_BORDER_GAP_RATIO = 35
@@ -249,6 +250,9 @@ class ConformityTask:
                 })
 
             send_progress(80, "Renderizando SVG")
+
+            pedido = PedidoModel.objects.using("ferretero").filter(proyecto_id=project_id).first()
+
             context = {
                 "fecha": (
                     project.created_at.astimezone(
@@ -263,7 +267,7 @@ class ConformityTask:
                     else f"Proyecto {project.id}"
                 ),
                 "project_id": project.id,
-                "pedido_id": project.id,
+                "pedido_id": f" COT-{pedido.id}" if pedido else None,
                 "pages_list": range(total_pages),
                 "pages_data": pages_list,
                 "edges_legend": edges_legend,

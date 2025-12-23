@@ -1,5 +1,6 @@
 {% load utils %}
 <!-- Leyenda de Bordes -->
+{% if board_edges_legend %}
 <g id="legend-board-edges-{{ page_data.page_num }}" transform="translate(65, 260)">
   <text x="0" y="0" style="font-size:2.8px;font-family:'Google Sans Code';fill:#010101;font-weight:bold;">Cantos usados de Tableros:</text>
 
@@ -10,3 +11,4 @@
   </g>
   {% endfor %}
 </g>
+{% endif %}

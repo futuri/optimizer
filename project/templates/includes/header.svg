@@ -92,5 +92,5 @@
        id="tspan5"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:3.70417px;font-family:'Google Sans Code';-inkscape-font-specification:'Google Sans Code';fill:#010101;fill-opacity:1;stroke:none;stroke-width:1.85208"
        x="33.592129"
-       y="27.814871"></tspan></text>
+       y="27.814871">Cotización: {{ pedido_id }}</tspan></text>
 </g>
