@@ -20,6 +20,7 @@ from django.views.static import serve
 from django.views.generic import TemplateView
 import os
 from project.views.conformity import ConformityPDFView
+from project.views.quotation import QuotationPDFView
 
 BASE_DIR = settings.BASE_DIR
 STATIC_ROOT_CUSTOM = os.path.join(BASE_DIR, 'static')
@@ -29,6 +30,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('api.urls')),
     #path('conformity/<int:id>.pdf', OldConformityPDFView.as_view(), name='conformity_pdf'),#version antigua
+    path('quotation/<int:optimization_id>/<int:project_id>.pdf', QuotationPDFView.as_view(), name='quotation_pdf'),
     path('conformity/<int:optimization_id>/<int:project_id>.pdf', ConformityPDFView.as_view(), name='conformity_pdf'),#version antigua
     re_path(r'^static/(?P<path>.*)$', serve, {
         'document_root': STATIC_ROOT_CUSTOM,
