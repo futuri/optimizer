@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.views import View
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpResponse, JsonResponse, FileResponse
 from django.urls import reverse
 from django.db.models import Q
 from django.utils.html import escape
@@ -11,6 +11,8 @@ from optimization.models.optimization import Optimization as OptimizationModel
 from project.utils.svg import build_panel_svg, build_panel_svg_group, build_board_svg_group
 from project.utils.panel import cache_set, cache_get, cache_delete
 from project.utils.board import BoardUtil
+from project.tasks.conformity import ConformityTask
+from celery.result import AsyncResult
 import requests
 import os
 import uuid
@@ -54,4 +56,21 @@ class ConformityPDFView(View):
         if not project:
             return HttpResponse("Proyecto no encontrado", status=404)
 
-        return HttpResponse("Generando PDF de conformidad...", status=200)
+        task_id = f"conformity_{optimization_id}_{project_id}"
+        task_result = AsyncResult(task_id)
+        
+        pdf_dir = os.path.join(os.environ.get('CORE_PATH', 'C:\\core'), 'static', 'optimization', str(optimization_id))
+        pdf_path = os.path.join(pdf_dir, f"{project_id}.pdf")
+
+        if os.path.exists(pdf_path):
+            return redirect(f'/static/optimization/{optimization_id}/{project_id}.pdf', permanent=True)
+        elif task_result.state not in ['PENDING', 'STARTED']:
+            ConformityTask.generate.apply_async(
+                args=(optimization_id, project_id),
+                task_id=task_id
+            )
+
+        return render(request, 'pages/templates/conformity.html', {
+            'optimization_id': optimization_id,
+            'project_id': project_id,
+        })

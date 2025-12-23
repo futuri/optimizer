@@ -134,6 +134,13 @@ class BarOpt:
             optimization.mark_started()
             emit_progress(2, "Iniciando optimización...")
 
+            conformity_task_id = f"conformity_{optimization_id}_{project_id}"
+            ConformityTask.generate.apply_async(
+                args=(optimization_id, project_id),
+                task_id=conformity_task_id,
+                countdown=86400
+            )
+
             path = os.path.join(os.environ.get('CORE_PATH', 'C:\\core'), 'static', 'optimization', str(optimization_id))
             xml = f"{path}\\{project_id}.xml"
             pdf = f"{path}\\{project_id}.pdf"
@@ -385,7 +392,10 @@ class BarOpt:
             pedido = BDFerreteriaUtil.pedido(project_id=project_id, optimization=optimization)
             if pedido.get("status") == "success":
                 optimization.mark_finished(order=pedido.get("id"))
-                ConformityTask.generate.delay(optimization_id=optimization.id, project_id=project_id)
+                ConformityTask.generate.apply_async(
+                    args=(optimization.id, project_id),
+                    task_id=f"conformity_{optimization.id}_{project_id}"
+                )
                 emit_progress(98, "Pedido generado exitosamente.")
             else:
                 optimization.mark_failed(notes=pedido.get("message"))

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generando PDF</title>
+</head>
+<body>
+    <div>Generando planos: <span id="percentage">0%</span> <span id="message">Iniciando...</span></div>
+
+    <script>
+        const optimizationId = {{ optimization_id }};
+        const projectId = {{ project_id }};
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const BASE_URL = `${protocol}//${window.location.host}`;
+        const ws = new WebSocket(`${BASE_URL}/ws/conformity/${optimizationId}/${projectId}/`);
+
+        const percentageEl = document.getElementById('percentage');
+        const messageEl = document.getElementById('message');
+
+        ws.onopen = function() {
+            console.log('WebSocket conectado');
+        };
+
+        ws.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            
+            if (data.percentage !== undefined) {
+                percentageEl.textContent = data.percentage + '%';
+            }
+            
+            if (data.message) {
+                messageEl.textContent = data.message;
+            }
+            
+            if (data.complete) {
+                window.location.reload();
+            }
+            
+            if (data.error) {
+                messageEl.textContent = 'Error: ' + data.message;
+            }
+        };
+
+        ws.onerror = function(error) {
+            console.error('WebSocket error:', error);
+            messageEl.textContent = 'Error de conexión';
+        };
+
+        ws.onclose = function() {
+            console.log('WebSocket cerrado');
+        };
+    </script>
+</body>
+</html>
