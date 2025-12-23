@@ -251,7 +251,7 @@ class ConformityTask:
 
             send_progress(80, "Renderizando SVG")
 
-            pedido = PedidoModel.objects.using("ferretero").filter(proyecto_id=project_id).first()
+            pedido = PedidoModel.objects.using("ferretero").filter(proyecto_id=f"{optimization_id}-{project_id}").first()
 
             context = {
                 "fecha": (

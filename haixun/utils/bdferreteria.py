@@ -92,7 +92,7 @@ class BDFerreteriaUtil:
                 idcliente=CLIENTE_WEB,
                 idestablecimiento=ESTABLECIMIENTO_PRINCIPAL,
                 proyecto=project.name or f"Proyecto {project.id}",
-                proyecto_id=project_id,
+                proyecto_id=f"{optimization.id}-{project_id}",
                 femision=datetime.now().strftime("%Y-%m-%d"),
                 cliente="CLIENTES WEB",
                 tvalidez=tvalidez,
