@@ -242,6 +242,8 @@ class BarOpt:
 
             emit_progress(40, "Archivo XML cargado.")
 
+            check_error(title='Exception', message="Existe un error en los indices.", timeout=1, retries=3)
+
             # Envio a optimizar
             ##########
             # ACCION
