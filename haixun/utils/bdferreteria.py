@@ -38,7 +38,7 @@ class BDFerreteriaUtil:
 
         return 0
 
-    def pedido(project_id, optimization):
+    def pedido(project_id, optimization, batch=None):
 
         RUC_ID = 6
         DNI_ID = 1
@@ -109,14 +109,16 @@ class BDFerreteriaUtil:
             )
 
             try:
-                BatchUtil.clone(optimization.id)
+                if batch is None:
+                    BatchUtil.clone(optimization.id)
 
-                # CONSULTO DIRECTAMENTE LA BD
-                batch = (
-                    BaroptBatchModel.objects.using("default")
-                    .filter(batchremark=f"OPT{optimization.id}")
-                    .first()
-                )
+                    # CONSULTO DIRECTAMENTE LA BD
+                    batch = (
+                        BaroptBatchModel.objects.using("default")
+                        .filter(batchremark=f"OPT{optimization.id}")
+                        .first()
+                    )
+
                 optsolution = (
                     BaroptOptsolutionModel.objects.using("default")
                     .filter(batchid=batch.id)
@@ -124,7 +126,8 @@ class BDFerreteriaUtil:
                 )
                 # inputpminfo = BaroptInputpminfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
 
-                BatchUtil.clean(optimization.id)
+                if batch is None:
+                    BatchUtil.clean(optimization.id)
             except Exception as e:
                 # INICIO CONSULTA BATCH HAIXUN
                 batch = (
@@ -138,6 +141,8 @@ class BDFerreteriaUtil:
                     .all()
                 )
                 # inputpminfo = InputpminfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
+                if batch is None:
+                    raise Exception("No se encontró el batch para esta optimización")
 
             # Agrupar por color y sumar cantidades
             tableros = {}
@@ -485,10 +490,11 @@ class BDFerreteriaUtil:
             file.append(
                 f"https://optimizer.savec.pe/conformity/{optimization.id}/{project_id}.pdf?v={datetime.now().timestamp()}"
             )
-            file.append(
-                f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.xml?v={datetime.now().timestamp()}"
-            )
-            file.append(f"https://optimiza.savec.pe/project/{project_id}/")
+            if batch is None:
+                file.append(
+                    f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.xml?v={datetime.now().timestamp()}"
+                )
+                file.append(f"https://optimiza.savec.pe/project/{project_id}/")
 
             pedido.archivo = ",".join(file)
 
