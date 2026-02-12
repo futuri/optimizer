@@ -38,7 +38,7 @@ class BDFerreteriaUtil:
 
         return 0
 
-    def pedido(project_id, optimization, batch=None):
+    def pedido(project_id, optimization, clone=True):
 
         RUC_ID = 6
         DNI_ID = 1
@@ -72,9 +72,9 @@ class BDFerreteriaUtil:
         MANUAL_THICKNESS_MAP = {"1": "1212", "2": "1212", "3": "1212", "0.4": "1211"}
 
         try:
-            cliente = (
-                ClienteModel.objects.using("ferretero").filter(id=CLIENTE_WEB).first()
-            )
+            #cliente = (
+            #    ClienteModel.objects.using("ferretero").filter(id=CLIENTE_WEB).first()
+            #)
             project = ProjectModel.objects.filter(id=project_id).first()
             panels = project.panels.all()
 
@@ -109,15 +109,15 @@ class BDFerreteriaUtil:
             )
 
             try:
-                if batch is None:
+                if clone:
                     BatchUtil.clone(optimization.id)
 
-                    # CONSULTO DIRECTAMENTE LA BD
-                    batch = (
-                        BaroptBatchModel.objects.using("default")
-                        .filter(batchremark=f"OPT{optimization.id}")
-                        .first()
-                    )
+                # CONSULTO DIRECTAMENTE LA BD
+                batch = (
+                    BaroptBatchModel.objects.using("default")
+                    .filter(batchremark=f"OPT{optimization.id}")
+                    .first()
+                )
 
                 optsolution = (
                     BaroptOptsolutionModel.objects.using("default")
@@ -126,7 +126,7 @@ class BDFerreteriaUtil:
                 )
                 # inputpminfo = BaroptInputpminfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
 
-                if batch is None:
+                if clone:
                     BatchUtil.clean(optimization.id)
             except Exception as e:
                 # INICIO CONSULTA BATCH HAIXUN
@@ -135,14 +135,16 @@ class BDFerreteriaUtil:
                     .filter(batchremark=f"OPT{optimization.id}")
                     .first()
                 )
+
+                if not batch:
+                    raise Exception("Batch no encontrado para la optimización")
+
                 optsolution = (
                     OptSolutionModel.objects.using("batch")
                     .filter(batchid=batch.id)
                     .all()
                 )
                 # inputpminfo = InputpminfoModel.objects.using('batch').filter(batchid=batch.id).exclude(name__exact='').all()
-                if batch is None:
-                    raise Exception("No se encontró el batch para esta optimización")
 
             # Agrupar por color y sumar cantidades
             tableros = {}
@@ -490,7 +492,7 @@ class BDFerreteriaUtil:
             file.append(
                 f"https://optimizer.savec.pe/conformity/{optimization.id}/{project_id}.pdf?v={datetime.now().timestamp()}"
             )
-            if batch is None:
+            if clone:
                 file.append(
                     f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.xml?v={datetime.now().timestamp()}"
                 )

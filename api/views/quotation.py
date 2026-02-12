@@ -52,7 +52,7 @@ class QuotationView(View):
             opt_solutions_data = data.get("opt_solutions", [])
 
             batch = BaroptBatchModel.objects.create(
-                batchname=batch_data.get("batch_name"),
+                batchname=f"OPT{optimization.id}",
                 batchsavetime=batch_data.get("batch_save_time"),
                 batchremark=batch_data.get("batch_remark"),
                 accountid=batch_data.get("account_id"),
@@ -190,7 +190,7 @@ class QuotationView(View):
             )
 
             pedido = BDFerreteriaUtil.pedido(
-                project_id=project.id, optimization=optimization, batch=batch
+                project_id=project.id, optimization=optimization, clone=False
             )
             if pedido.get("status") == "success":
                 optimization.mark_finished(order=pedido.id)
