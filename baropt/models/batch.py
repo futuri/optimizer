@@ -140,7 +140,7 @@ class Orderinfo(models.Model):
     customeraddress = models.CharField(max_length=50, blank=True, null=True)
     batchid = models.BigIntegerField(blank=True, null=True)
     sglcabinet = models.CharField(max_length=50, blank=True, null=True)
-    installcharturl = models.CharField(max_length=1073741823, blank=True, null=True)
+    installcharturl = models.TextField(blank=True, null=True)
 
     class Meta:
         db_table = "baropt_orderinfo"
