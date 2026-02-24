@@ -69,8 +69,8 @@ copy /Y "C:\core\.bin\HaiXun\Backup\BarOpt.mdb" "C:\core\.bin\HaiXun"
 
 ###USB
 usbipd list
-usbipd bind --busid 1-5
-usbipd unbind --busid 1-5
+usbipd bind --busid 1-6
+usbipd unbind --busid 1-6
 
 C:\core\.venv\Scripts\python.exe manage.py collectstatic --noinput
 

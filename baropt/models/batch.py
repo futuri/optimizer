@@ -1,6 +1,7 @@
 from django.db import models
 from rest_framework import serializers
 
+
 class Batch(models.Model):
     batchname = models.CharField(max_length=255, blank=True, null=True)
     batchsavetime = models.DateTimeField(blank=True, null=True)
@@ -9,6 +10,7 @@ class Batch(models.Model):
 
     class Meta:
         db_table = "baropt_batch"
+
 
 class Outrecs(models.Model):
     orderno = models.BigIntegerField(blank=True, null=True)
@@ -118,40 +120,63 @@ class Pmproduceinfo(models.Model):
     bandingrightaction = models.CharField(max_length=255, blank=True, null=True)
 
     class Meta:
-        db_table = 'baropt_pmproduceinfo'
+        db_table = "baropt_pmproduceinfo"
 
+
+class Orderinfo(models.Model):
+    orderid = models.CharField(max_length=255, blank=True, null=True)
+    ordername = models.CharField(max_length=50, blank=True, null=True)
+    productnumber = models.CharField(max_length=50, blank=True, null=True)
+    filename = models.CharField(max_length=50, blank=True, null=True)
+    dealername = models.CharField(max_length=50, blank=True, null=True)
+    createname = models.CharField(max_length=50, blank=True, null=True)
+    dealeraddress = models.CharField(max_length=50, blank=True, null=True)
+    dealerphone = models.CharField(max_length=50, blank=True, null=True)
+    ordermakedate = models.CharField(max_length=50, blank=True, null=True)
+    targetdeliverydate = models.CharField(max_length=50, blank=True, null=True)
+    customername = models.CharField(max_length=50, blank=True, null=True)
+    customercompany = models.CharField(max_length=50, blank=True, null=True)
+    customerphone = models.CharField(max_length=50, blank=True, null=True)
+    customeraddress = models.CharField(max_length=50, blank=True, null=True)
+    batchid = models.BigIntegerField(blank=True, null=True)
+    sglcabinet = models.CharField(max_length=50, blank=True, null=True)
+    installcharturl = models.CharField(max_length=1073741823, blank=True, null=True)
+
+    class Meta:
+        db_table = "baropt_orderinfo"
 
 
 class BatchSerializer(serializers.ModelSerializer):
     class Meta:
         model = Batch
-        fields = '__all__'
+        fields = "__all__"
+
 
 class BatchSerializer(serializers.ModelSerializer):
     class Meta:
         model = Batch
-        fields = '__all__'
+        fields = "__all__"
 
 
 class OutrecsSerializer(serializers.ModelSerializer):
     class Meta:
         model = Outrecs
-        fields = '__all__'
+        fields = "__all__"
 
 
 class OptsolutionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Optsolution
-        fields = '__all__'
+        fields = "__all__"
 
 
 class InputpminfoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Inputpminfo
-        fields = '__all__'
+        fields = "__all__"
 
 
 class PmproduceinfoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Pmproduceinfo
-        fields = '__all__'
+        fields = "__all__"

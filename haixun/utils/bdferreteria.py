@@ -38,7 +38,7 @@ class BDFerreteriaUtil:
 
         return 0
 
-    def pedido(project_id, optimization, clone=True):
+    def pedido(project_id, optimization, raw=None):
 
         RUC_ID = 6
         DNI_ID = 1
@@ -109,7 +109,10 @@ class BDFerreteriaUtil:
             )
 
             try:
-                if clone:
+
+                if raw is not None:
+                    BatchUtil.create(project, optimization, raw)
+                else:
                     BatchUtil.clone(optimization.id)
 
                 # CONSULTO DIRECTAMENTE LA BD
@@ -126,8 +129,9 @@ class BDFerreteriaUtil:
                 )
                 # inputpminfo = BaroptInputpminfoModel.objects.using('default').filter(batchid=batch.id).exclude(name__exact='').all()
 
-                if clone:
+                if raw is None:
                     BatchUtil.clean(optimization.id)
+
             except Exception as e:
                 # INICIO CONSULTA BATCH HAIXUN
                 batch = (
@@ -492,11 +496,10 @@ class BDFerreteriaUtil:
             file.append(
                 f"https://optimizer.savec.pe/conformity/{optimization.id}/{project_id}.pdf?v={datetime.now().timestamp()}"
             )
-            if clone:
-                file.append(
-                    f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.xml?v={datetime.now().timestamp()}"
-                )
-                file.append(f"https://optimiza.savec.pe/project/{project_id}/")
+            file.append(
+                f"https://optimizer.savec.pe/static/optimization/{optimization.id}/{project_id}.xml?v={datetime.now().timestamp()}"
+            )
+            file.append(f"https://optimiza.savec.pe/project/{project_id}/")
 
             pedido.archivo = ",".join(file)
 

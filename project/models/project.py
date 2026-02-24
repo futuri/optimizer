@@ -20,6 +20,8 @@ class Project(models.Model):
     conformity = models.BooleanField(default=False)
     photos = models.JSONField(default=list, blank=True, null=True)
 
+    optimization = models.CharField(max_length=100, null=True, blank=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

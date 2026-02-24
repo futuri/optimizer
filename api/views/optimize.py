@@ -42,14 +42,14 @@ class OptimizeView(View):
             edge_ids = request.POST.getlist("edges")
 
             if id is not None:
-                project = ProjectModel.objects.filter(id=id).first()
-                project.name = name
-                project.boards = board_ids
-                project.edges = edge_ids
-                project.save(update_fields=["name", "boards", "edges"])
-                project.panels.all().delete()
+                projectModel = ProjectModel.objects.filter(id=id).first()
+                projectModel.name = name
+                projectModel.boards = board_ids
+                projectModel.edges = edge_ids
+                projectModel.save(update_fields=["name", "boards", "edges"])
+                projectModel.panels.all().delete()
             else:
-                project = ProjectModel.objects.create(
+                projectModel = ProjectModel.objects.create(
                     name=name,
                     boards=board_ids,
                     edges=edge_ids,
@@ -59,7 +59,7 @@ class OptimizeView(View):
 
             # Procesar paneles con fallback de material
             # Usar el ID del proyecto creado o el ID existente
-            project_id = project.id
+            project_id = projectModel.id
             panels = PanelsUtil(request.POST, project_id, self.MELAMINA_BLANCO_18MM)
 
             for panel in panels:
@@ -67,7 +67,7 @@ class OptimizeView(View):
                 panel_instances.append(
                     PanelModel(
                         key=panel.get("key"),
-                        project=project,
+                        project=projectModel,
                         material=panel.get("material"),
                         quantity=panel.get("quantity"),
                         depth=panel.get("depth"),
@@ -85,11 +85,11 @@ class OptimizeView(View):
             if panel_instances:
                 PanelModel.objects.bulk_create(panel_instances)
                 # Invalidar el caché de claves de paneles después de guardar
-                delete_panel_key(project.id)
+                delete_panel_key(projectModel.id)
 
             data = OrderUtil(
                 panels=panels,
-                project={"id": project.id, "name": project.name},
+                project={"id": projectModel.id, "name": projectModel.name},
                 customer_id=1,
             )
         except Exception as e:
@@ -144,18 +144,22 @@ class OptimizeView(View):
                 "customerName": customer,
             }
 
-            optimization = OptimizationModel.objects.create(
+            optimizationModel = OptimizationModel.objects.create(
                 project=project_id,
                 name=project.get("name", "")[:1000],
                 customer=customer,
                 params=data,
             )
-            optimization.mark_preparing()
+
+            projectModel.optimization = optimizationModel.id
+            projectModel.save(update_fields=["optimization"])
+
+            optimizationModel.mark_preparing()
 
             xml = XMLGenerator.build(attrs, lines, config)
 
             directory = os.path.join(
-                settings.BASE_DIR, "static", "optimization", str(optimization.id)
+                settings.BASE_DIR, "static", "optimization", str(optimizationModel.id)
             )
             os.makedirs(directory, exist_ok=True)
 
@@ -164,19 +168,19 @@ class OptimizeView(View):
                 f.write(xml)
 
             # if optimization.files is None:
-            optimization.files = []
-            optimization.files.append(file)
-            optimization.save()
+            optimizationModel.files = []
+            optimizationModel.files.append(file)
+            optimizationModel.save()
 
             if action == "optimize":
                 BarOptTask.optimize.delay(
-                    optimization_id=optimization.id, project_id=str(project_id)
+                    optimization_id=optimizationModel.id, project_id=str(project_id)
                 )
                 return JsonResponse(
                     {
                         "status": "success",
                         "project": project_id,
-                        "optimization": optimization.id,
+                        "optimization": optimizationModel.id,
                     },
                     status=202,
                 )
@@ -186,7 +190,7 @@ class OptimizeView(View):
                     {
                         "status": "success",
                         "project": project_id,
-                        "optimization": optimization.id,
+                        "optimization": optimizationModel.id,
                         "file": file,
                     },
                     status=202,
