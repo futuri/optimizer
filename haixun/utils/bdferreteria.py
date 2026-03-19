@@ -11,7 +11,6 @@ from haixun.models.batch import Optsolution as OptSolutionModel
 # from haixun.models.batch import Pmproduceinfo as PmproduceinfoModel
 from haixun.models.batch import Inputpminfo as InputpminfoModel
 
-from api.utils import get_edgebanding_thickness
 from api.utils import edgebanding as EdgebandingUtil
 from baropt.utils.batch import BatchUtil
 import math
@@ -67,9 +66,9 @@ class BDFerreteriaUtil:
 
         DESPERDICIO_CANTOS = 1.10
 
-        AUTO_THICKNESS_MAP = {"1": "260", "2": "260", "3": "260", "0.4": "469"}
-
-        MANUAL_THICKNESS_MAP = {"1": "1212", "2": "1212", "3": "1212", "0.4": "1211"}
+        # los valores son los id de produtos
+        AUTO_THICKNESS_MAP = {"1": "260", "2": "260", "3": "260", "4": "469"}
+        MANUAL_THICKNESS_MAP = {"1": "1212", "2": "1212", "3": "1212", "4": "1211"}
 
         try:
             #cliente = (
@@ -277,7 +276,7 @@ class BDFerreteriaUtil:
                                 cantos_pendientes[canto_id]["mm_total"] += mm_total
 
                                 # Acumular instalaciones por tipo
-                                grosor = get_edgebanding_thickness(canto.descripcion)
+                                grosor = canto.canto
 
                                 # Procesar instalación manual
                                 if mm_manual > 0:

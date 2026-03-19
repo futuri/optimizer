@@ -49,31 +49,6 @@ def edgebanding(data) -> dict:
 
     return result
 
-def get_edgebanding_thickness(descripcion: str) -> str:
-    """
-    Determina el grosor del tapacanto basado en la descripción
-
-    Args:
-        descripcion (str): Descripción del producto tapacanto
-
-    Returns:
-        str: Grosor ('1', '2', '3', o '0.4')
-    """
-    descripcion = descripcion.upper()
-
-    espesores = {
-        '1': ['1MM', '1X22', '22X1MM', '40X1'],
-        '2': ['2X22', '22X2'],
-        '3': ['3X22', '22X3', '3X22MM', '22X3MM', '40X3MM'],
-        '0.4': ['0.40X22', '0.45X22', '0.45', '40X01', '40X0.45', '40*0.45', '40X1.7']
-    }
-
-    for grosor, patrones in espesores.items():
-        for patron in patrones:
-            if patron in descripcion:
-                return grosor
-
-    return '1'  # Default
 
 def json_to_lines(data: dict) -> list:
     """
