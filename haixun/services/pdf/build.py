@@ -40,7 +40,7 @@ class BuildSVG:
 
             product = (
                 ProductoModel.objects.using("ferretero")
-                .filter(id=color_id)
+                .filter(id=color_id, estado=1)
                 .values("largo", "ancho")
                 .first()
             )
