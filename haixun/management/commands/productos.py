@@ -11,8 +11,8 @@ class Command(BaseCommand):
     TAPACANTOS_ID = 2
 
     def handle(self, *args, **kwargs):
-        productos = ProductoModel.objects.using('ferretero').filter(idcategoria=self.TABLEROS_ID, web=True).all()
-        
+        productos = ProductoModel.objects.using('ferretero').filter(idcategoria=self.TABLEROS_ID, web=True, estado=1).all()
+
         OriginmatModel.objects.using('baropt').all().delete()
         #RemainmatModel.objects.using('baropt').all().delete()
 

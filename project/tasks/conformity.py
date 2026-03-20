@@ -145,7 +145,8 @@ class ConformityTask:
                 cached_boards = cache_get(boards_cache_key)
                 if cached_boards is None:
                     boards = ProductoModel.objects.using("ferretero").filter(
-                        clave__in=list(material_ids_set)
+                        clave__in=list(material_ids_set),
+                        estado=1
                     )
                     boards = list(boards)
                     cache_set(boards_cache_key, boards)
@@ -175,7 +176,8 @@ class ConformityTask:
                 cached_edges = cache_get(edges_cache_key)
                 if cached_edges is None:
                     edges = ProductoModel.objects.using("ferretero").filter(
-                        id__in=list(edge_ids_set)
+                        id__in=list(edge_ids_set),
+                        estado=1
                     )
                     edges = list(edges)
                     cache_set(edges_cache_key, edges)
@@ -201,7 +203,8 @@ class ConformityTask:
                 cached_panel_edges = cache_get(panel_edges_cache_key)
                 if cached_panel_edges is None:
                     panel_edges = ProductoModel.objects.using("ferretero").filter(
-                        id__in=list(panel_edge_ids_set)
+                        id__in=list(panel_edge_ids_set),
+                        estado=1
                     )
                     panel_edges = list(panel_edges)
                     cache_set(panel_edges_cache_key, panel_edges)

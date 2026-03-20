@@ -38,7 +38,7 @@ class BoardUtil:
             if cached_product is not None:
                 product = cached_product
             else:
-                product = ProductoModel.objects.using("ferretero").filter(clave=clave).first()
+                product = ProductoModel.objects.using("ferretero").filter(clave=clave, estado=1).first()
 
             if product:
                 cache_set(cache_key, product)
@@ -70,10 +70,10 @@ class BoardUtil:
 
             if cached_materials is None:
                 if clave:
-                    materials = ProductoModel.objects.using("ferretero").filter(clave__in=material_ids)
+                    materials = ProductoModel.objects.using("ferretero").filter(clave__in=material_ids, estado=1)
                     material_map = {str(material.clave): material for material in materials}
                 else:
-                    materials = ProductoModel.objects.using("ferretero").filter(id__in=material_ids)
+                    materials = ProductoModel.objects.using("ferretero").filter(id__in=material_ids, estado=1)
                     material_map = {str(material.id): material for material in materials}
 
                 cache_set(cache_key, material_map)

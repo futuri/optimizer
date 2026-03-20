@@ -171,7 +171,7 @@ class BDFerreteriaUtil:
                 # AGREGO TABLERO POR COLOR
                 producto = (
                     ProductoModel.objects.using("ferretero")
-                    .filter(clave=identifier)
+                    .filter(clave=identifier, estado=1)
                     .first()
                 )
 
@@ -216,7 +216,7 @@ class BDFerreteriaUtil:
 
                 corte = (
                     ProductoModel.objects.using("ferretero")
-                    .filter(clave=SERVICIO_CORTE)
+                    .filter(clave=SERVICIO_CORTE, estado=1)
                     .first()
                 )
 
@@ -261,7 +261,7 @@ class BDFerreteriaUtil:
                         if mm_total > 0:
                             canto = (
                                 ProductoModel.objects.using("ferretero")
-                                .filter(id=canto_id)
+                                .filter(id=canto_id, estado=1)
                                 .first()
                             )
                             if canto:
@@ -285,7 +285,7 @@ class BDFerreteriaUtil:
                                     )
                                     instalacion_manual = (
                                         ProductoModel.objects.using("ferretero")
-                                        .filter(id=instalacion_manual_id)
+                                        .filter(id=instalacion_manual_id, estado=1)
                                         .first()
                                     )
                                     if instalacion_manual:
@@ -312,7 +312,7 @@ class BDFerreteriaUtil:
                                     )
                                     instalacion_auto = (
                                         ProductoModel.objects.using("ferretero")
-                                        .filter(id=instalacion_auto_id)
+                                        .filter(id=instalacion_auto_id, estado=1)
                                         .first()
                                     )
                                     if instalacion_auto:
@@ -427,7 +427,7 @@ class BDFerreteriaUtil:
                 for servicio_key, cantidad in services_dict.items():
                     producto = (
                         ProductoModel.objects.using("ferretero")
-                        .filter(clave=servicio_key)
+                        .filter(clave=servicio_key, estado=1)
                         .first()
                     )
 
